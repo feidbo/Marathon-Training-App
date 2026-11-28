@@ -25,7 +25,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
 /** Bump when there's a new "What's new" note to show once after updating. */
-const val WHATS_NEW_VERSION = 13
+const val WHATS_NEW_VERSION = 14
 
 /** One change from the original plan document, with what it rests on (docs/decisions.md, docs/evidence/). */
 private class Amendment(val title: String, val was: String, val now: String, val evidence: String, val strength: String)
@@ -82,7 +82,7 @@ private val amendments = listOf(
         "Abs block (new; changed Nov 28 2026)",
         "—",
         "Your system: weighted crunch (3 sets, start at 12) and Roman chair leg raise (3 sets, start at 10), twice a " +
-            "week. Sets 1–2 at the target, set 3 to failure; set 3's reps are next week's target. The crunch adds 5 lb when " +
+            "week throughout (from Feb 8, an abs-only day in weeks with one strength day). Sets 1–2 at the target, set 3 to failure; set 3's reps are next week's target. The crunch adds 5 lb when " +
             "set 3 reaches 20. Replaced the weighted curl-up and Russian twist.",
         "The crunch thickened the rectus abdominis more than a leg raise (Gomirato 2023); the hanging knee-up was among " +
             "the highest for ab activity (Escamilla 2006). Growth rises as sets end closer to failure (Robinson 2024); " +
@@ -212,6 +212,8 @@ fun WhatsNewDialog(onDismiss: () -> Unit, onOpenAmendments: () -> Unit) {
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 listOf(
+                    "📆 Abs twice a week all the way to the taper: from Feb 8, weeks with one strength day get a short " +
+                        "abs-only session (about 10 min) on an easy-run day that's followed by a rest day.",
                     "🎯 Your system: calf raises, weighted crunches and Roman chair leg raises are 3 sets, the last to " +
                         "failure. The reps you get on that last set become next week's target for sets 1–2.",
                     "🦵 One calf exercise now: the single-leg calf raise with a weight you can hold (e.g. 40 lb).",

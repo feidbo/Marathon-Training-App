@@ -331,3 +331,14 @@ I re-read each decision against the evidence logs for overstatement:
   (Kinoshita 2023). Failure slows recovery 24–48 h (Morán-Navarro 2017) — every strength day here is an easy run
   followed by a rest day. No study tested this exact system; the starting reps and the crunch weight step are app
   defaults.
+
+### Amendment, Nov 28 2026 (later) — abs twice a week throughout (your request)
+
+- New session type **Abs** (weighted crunch + Roman chair leg raise, 3 sets, last to failure, about 10 min). The app
+  adds one in every week that has a single strength session (weeks 17–26): on the first easy/recovery run day at
+  least 3 days from that week's strength day and followed by a rest day. Dates: Thu Feb 11, Feb 18, Feb 25, Mar 4;
+  Mon Mar 8 (the day after the half — the plan's "no strength" there is about leg work; abs only); Thu Mar 18,
+  Mar 25, Apr 1, Apr 8, Apr 15. Race week (27) has none.
+- The two light sessions (Mar 1, Apr 12) keep 1 set for legs and pull but full abs (3 sets, last to failure).
+- Abs days count as done with both exercises logged; they don't count toward the lift badges. Advice: abs after
+  the run. Basis: abs A13 (frequency), A10 (failure); placement after a rest day follows A15. App defaults otherwise.

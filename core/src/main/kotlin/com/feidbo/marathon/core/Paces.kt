@@ -71,6 +71,7 @@ fun workoutTitle(day: PlannedDay): String = when {
     day.run == RunKind.MARATHON_PACE && day.text.contains("dress rehearsal", ignoreCase = true) -> "Dress rehearsal"
     day.run == RunKind.MARATHON_PACE && day.miles >= 12 -> "Long run, marathon-pace finish"
     day.run == RunKind.LONG && day.miles >= 20 -> "Peak long run"
+    day.run == RunKind.NONE && day.strength == StrengthKind.ABS -> "Abs day"
     day.run == RunKind.NONE && day.strength.isPlanned -> "Strength day"
     day.run == RunKind.REST && day.text.contains("walk") -> "Rest (or an easy walk)"
     else -> day.run.title

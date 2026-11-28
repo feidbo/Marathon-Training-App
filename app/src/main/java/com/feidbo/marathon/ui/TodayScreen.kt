@@ -54,6 +54,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.feidbo.marathon.core.StrengthKind
 import com.feidbo.marathon.core.AdjustmentKind
 import com.feidbo.marathon.core.DayLog
 import com.feidbo.marathon.core.DayStatus
@@ -354,8 +355,11 @@ private fun DayContent(
             }
             Text(session.effort, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Text(
-                (if (calf.flagged && day.run.isRun) "Run first, then lift (calf guidance). " else "Lift first, then run. ") +
-                    "Dumbbells or bodyweight — choose when you log. Tap an exercise to see how.",
+                when {
+                    day.strength == StrengthKind.ABS -> "Abs after the run, or later in the day. Tap an exercise to see how."
+                    else -> (if (calf.flagged && day.run.isRun) "Run first, then lift (calf guidance). " else "Lift first, then run. ") +
+                        "Dumbbells or bodyweight — choose when you log. Tap an exercise to see how."
+                },
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             val moves = state.data.strengthMoves
@@ -429,7 +433,7 @@ private fun QuestsCard(state: UiState, sd: ScheduledDay) {
             add(Quest("🏃", "${workoutTitle(day)} · ${formatMiles(day.miles)} mi", runXp,
                 log?.status != DayStatus.MISSED && (log?.run?.distance ?: 0.0) > 0))
         }
-        if (day.strength.isPlanned) add(Quest("🏋️", "Strength routine", 25, log?.strength?.any { e -> e.sets.any { it.reps > 0 } } == true))
+        if (day.strength.isPlanned) add(Quest("🏋️", if (day.strength == StrengthKind.ABS) "Abs routine" else "Strength routine", 25, log?.strength?.any { e -> e.sets.any { it.reps > 0 } } == true))
         val calf = state.data.calf
         if (calf.flagged) add(Quest("🦵", "Calf exercises", Game.CALF_XP, day.index in state.data.calfDays))
         add(Quest("🧘", "Yoga video (optional mobility)", Game.stretchXp(day), stretched))

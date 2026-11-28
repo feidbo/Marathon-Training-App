@@ -22,7 +22,7 @@ data class ScheduledDay(
 }
 
 object Plan {
-    val days: List<PlannedDay> get() = planDays
+    val days: List<PlannedDay> by lazy { withAbsDays(planDays) }
     val start: LocalDate = LocalDate.of(2026, 10, 16)
     val raceDay: LocalDate = LocalDate.of(2027, 4, 25)
 
@@ -30,6 +30,23 @@ object Plan {
     val protectedWeeks = setOf(20, 25, 26, 27)
     /** Weeks the plan already makes lighter. */
     val lighterWeeks = setOf(4, 8, 12, 16, 20)
+
+    /**
+     * Abs twice a week throughout (your request, Nov 28 2026): in weeks with only one strength session (Phase 3 and
+     * the light weeks), add an abs-only session on an easy day at least 3 days from it and followed by a rest day.
+     */
+    internal fun withAbsDays(days: List<PlannedDay>): List<PlannedDay> {
+        val absDays = days.groupBy { it.week }.values.mapNotNull { week ->
+            val lifts = week.filter { it.strength.isPlanned }
+            val one = lifts.singleOrNull()?.takeIf { it.strength == StrengthKind.PHASE3 || it.strength == StrengthKind.LIGHT }
+                ?: return@mapNotNull null
+            week.firstOrNull { d ->
+                d.run in setOf(RunKind.EASY, RunKind.EASY_STRIDES, RunKind.RECOVERY) && !d.strength.isPlanned &&
+                    kotlin.math.abs(d.index - one.index) >= 3 && days.getOrNull(d.index + 1)?.run == RunKind.REST
+            }?.index
+        }.toSet()
+        return days.map { if (it.index in absDays) it.copy(strength = StrengthKind.ABS) else it }
+    }
 
     fun indexOf(date: LocalDate): Int = ChronoUnit.DAYS.between(start, date).toInt()
     fun dayOn(date: LocalDate): PlannedDay? = days.getOrNull(indexOf(date))

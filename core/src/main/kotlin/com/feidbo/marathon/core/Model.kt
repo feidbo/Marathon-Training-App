@@ -29,9 +29,15 @@ enum class StrengthKind(val title: String) {
     PHASE1("Strength · build"),
     PHASE2("Strength · heavy"),
     PHASE3("Strength · heavy, once a week"),
-    LIGHT("Strength · light");
+    LIGHT("Strength · light"),
+    /** The second ab session of the week in Phase 3 and the light weeks (your request, Nov 28 2026). */
+    ABS("Abs · second session this week");
 
     val isPlanned: Boolean get() = this != NONE
+    /** A full strength session (not the abs-only day): counts toward lift totals and badges. */
+    val isLift: Boolean get() = isPlanned && this != ABS
+    /** Short name for lists: "strength" or "abs". */
+    val short: String get() = if (this == ABS) "abs" else "strength"
 }
 
 enum class Phase(val number: Int, val title: String, val focus: String) {

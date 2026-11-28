@@ -17,6 +17,7 @@ import android.view.View
 import android.widget.RemoteViews
 import com.feidbo.marathon.MainActivity
 import com.feidbo.marathon.R
+import com.feidbo.marathon.core.StrengthKind
 import com.feidbo.marathon.core.DayStatus
 import com.feidbo.marathon.core.Plan
 import com.feidbo.marathon.core.Schedule
@@ -171,7 +172,7 @@ class TodayWidget : AppWidgetProvider() {
             val stretched = day.index in data.stretchDays
             val todo = buildList {
                 if (day.run.isRun && log?.run == null && !missed) add("🏃" to "Run")
-                if (day.strength.isPlanned && log?.strength.isNullOrEmpty() && !missed) add("🏋️" to "Lift")
+                if (day.strength.isPlanned && log?.strength.isNullOrEmpty() && !missed) add("🏋️" to if (day.strength == StrengthKind.ABS) "Abs" else "Lift")
                 if (calf.flagged && day.index !in data.calfDays) add("🦵" to "Calf")
                 if (!stretched) add("🧘" to "Yoga")
             }

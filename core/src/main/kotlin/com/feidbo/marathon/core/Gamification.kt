@@ -213,7 +213,7 @@ fun computeProgress(
                 if (p != null && kotlin.math.abs(p - marathonPaceSec) <= 15) mpLocked++
             }
         }
-        if (d.strength.isPlanned && log.strength.any { e -> e.sets.any { it.reps > 0 } }) {
+        if (d.strength.isLift && log.strength.any { e -> e.sets.any { it.reps > 0 } }) {
             lifts++
             earned += "first_lift"
             for (e in log.strength) {

@@ -10,7 +10,9 @@ fun completionStatus(day: PlannedDay, run: RunLog?, strength: List<ExerciseLog>)
     }
     val ranEnough = !day.run.isRun || (run != null && run.distance >= required - 0.01)
     // The routine is 5 exercises plus the optional pull-up, or 3 while the calf guidance holds back the calf raises.
-    val lifted = !day.strength.isPlanned || strength.count { e -> e.sets.any { it.reps > 0 } } >= 3
+    // The abs-only day has 2 exercises.
+    val lifted = !day.strength.isPlanned ||
+        strength.count { e -> e.sets.any { it.reps > 0 } } >= if (day.strength == StrengthKind.ABS) 2 else 3
     return if (ranEnough && lifted) DayStatus.DONE else DayStatus.PARTIAL
 }
 

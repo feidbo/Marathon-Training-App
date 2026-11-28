@@ -59,9 +59,9 @@ fun progressReport(data: AppData, schedule: Schedule, progress: Progress, today:
         val d = sd.day
         val log = data.logs[d.index]
         val planned = when {
-            d.run.isRun && d.strength.isPlanned -> "${workoutTitle(d)} ${formatMiles(d.miles)} mi + strength"
+            d.run.isRun && d.strength.isPlanned -> "${workoutTitle(d)} ${formatMiles(d.miles)} mi + ${d.strength.short}"
             d.run.isRun -> "${workoutTitle(d)} ${formatMiles(d.miles)} mi"
-            d.strength.isPlanned -> "Strength"
+            d.strength.isPlanned -> d.strength.short.replaceFirstChar { it.uppercase() }
             else -> "Rest"
         } + if (sd.isAdjusted && sd.original.miles != d.miles) " (plan said ${formatMiles(sd.original.miles)})" else ""
         val result = when {
@@ -134,6 +134,6 @@ fun progressReport(data: AppData, schedule: Schedule, progress: Progress, today:
     appendLine("NEXT 14 DAYS")
     for (sd in schedule.days.filter { it.date > today && it.date <= today.plusDays(14) }) {
         val d = sd.day
-        appendLine("${dayFmt.format(d.date)} | ${d.text.replace(STRENGTH_NOTE, "").trim()}" + if (d.strength.isPlanned) " | + strength" else "")
+        appendLine("${dayFmt.format(d.date)} | ${d.text.replace(STRENGTH_NOTE, "").trim()}" + if (d.strength.isPlanned) " | + ${d.strength.short}" else "")
     }
 }

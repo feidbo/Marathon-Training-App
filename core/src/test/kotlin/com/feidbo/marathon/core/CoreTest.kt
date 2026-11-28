@@ -27,9 +27,9 @@ class PlanDataTest {
         assertEquals(StrengthKind.PHASE1, d(2026, 10, 19).strength)
         assertEquals(StrengthKind.PHASE2, d(2026, 12, 14).strength)
         assertEquals(StrengthKind.PHASE3, d(2027, 2, 8).strength)
-        assertEquals(StrengthKind.NONE, d(2027, 2, 11).strength)
+        assertEquals(StrengthKind.ABS, d(2027, 2, 11).strength)   // abs twice a week (Nov 28 2026)
         assertEquals(StrengthKind.LIGHT, d(2027, 3, 1).strength)
-        assertEquals(StrengthKind.NONE, d(2027, 3, 8).strength)
+        assertEquals(StrengthKind.ABS, d(2027, 3, 8).strength)    // abs only; no leg work after the half
         assertEquals(StrengthKind.PHASE3, d(2027, 3, 11).strength)
         assertEquals(StrengthKind.LIGHT, d(2027, 4, 12).strength)
         assertEquals(StrengthKind.NONE, d(2027, 4, 19).strength)
@@ -304,16 +304,20 @@ class ProgressionTest {
             assertTrue(s.items.filter { it.exercise.id in setOf("calf_raise_straight", "crunch_weighted", "roman_chair_leg_raise") }
                 .all { it.sets == 3 && it.toFailure })
         }
-        // Light days: 1 easy set, no failure.
-        assertTrue(strengthSession(StrengthKind.LIGHT)!!.items.none { it.toFailure })
+        // Light days: 1 easy set for legs and pull; abs as usual (twice a week throughout).
+        assertTrue(strengthSession(StrengthKind.LIGHT)!!.items.filter { it.toFailure }.map { it.exercise.id }
+            .containsAll(listOf("crunch_weighted", "roman_chair_leg_raise")))
+        assertEquals(1, strengthSession(StrengthKind.LIGHT)!!.items.first { it.exercise.calf }.sets)
         for (id in listOf("curl_up", "russian_twist", "calf_raise_slow", "calf_raise_seated", "side_abduction", "ab_rollout"))
             assertTrue(id, Exercises.byId(id)!!.retired)   // logged sets still resolve
         // Dumbbells, then bodyweight, then the machine; the pull-up is always last (user request, Nov 2026).
         assertEquals(listOf("split_squat", "calf_raise_straight", "single_leg_rdl", "dumbbell_row",
             "crunch_weighted", "roman_chair_leg_raise", "assisted_pull_up"), p1.items.map { it.exercise.id })
+        assertEquals(listOf("crunch_weighted", "roman_chair_leg_raise"), strengthSession(StrengthKind.ABS)!!.items.map { it.exercise.id })
+        assertTrue(strengthSession(StrengthKind.ABS)!!.items.all { it.sets == 3 && it.toFailure })
         for (k in StrengthKind.entries) strengthSession(k)?.let { s ->
             assertTrue(s.items.none { it.exercise.retired })
-            assertEquals("assisted_pull_up", s.items.last().exercise.id)
+            if (k != StrengthKind.ABS) assertEquals("assisted_pull_up", s.items.last().exercise.id)
             val groups = s.items.map { if (it.exercise.inverted) 2 else if (it.exercise.usesWeight) 0 else 1 }
             assertEquals(groups.sorted(), groups)
         }
@@ -367,6 +371,29 @@ class ProgressionTest {
     private val wk2 = failDays.first { it.week > wk1.week }
     private fun log(day: PlannedDay, vararg ex: ExerciseLog) = day.index to DayLog(day.index, DayStatus.DONE, null, ex.toList(), xp = 10)
     private fun rxOn(day: PlannedDay, id: String) = strengthSession(day.strength)!!.items.first { it.exercise.id == id }
+
+    @Test fun absTwiceAWeekThroughout() {
+        // Every week from the first build week to the last light week has two sessions with the abs (your request).
+        val first = Plan.days.first { it.strength == StrengthKind.PHASE1 }.week
+        for (w in first..26) {
+            val week = Plan.weekDays(w)
+            assertEquals("week $w", 2, week.count { d -> strengthSession(d.strength)?.items?.any { it.exercise.id == "crunch_weighted" } == true })
+        }
+        val absDays = Plan.days.filter { it.strength == StrengthKind.ABS }
+        assertEquals((17..26).toList(), absDays.map { it.week })
+        for (d in absDays) {
+            assertTrue(d.run.isEasyType)
+            assertEquals(RunKind.REST, Plan.days[d.index + 1].run)   // a rest day after the failure sets
+            val lift = Plan.weekDays(d.week).single { it.strength.isLift }
+            assertTrue(kotlin.math.abs(d.index - lift.index) >= 3)
+        }
+        assertTrue(Plan.weekDays(27).none { it.strength.isPlanned })   // race week: nothing
+        // The abs day counts as done with both ab exercises logged, and doesn't count toward lift badges.
+        val d = absDays.first()
+        val sets = listOf(SetLog(15.0, 12), SetLog(15.0, 12), SetLog(15.0, 15))
+        val log = DayLog(d.index, DayStatus.DONE, RunLog(d.miles), listOf(ExerciseLog("crunch_weighted", sets), ExerciseLog("roman_chair_leg_raise", sets)))
+        assertEquals(DayStatus.DONE, completionStatus(d, log.run, log.strength))
+    }
 
     @Test fun failSetRepsBecomeNextWeeksTarget() {
         val logs = mapOf(log(wk1, ExerciseLog("calf_raise_straight", listOf(SetLog(40.0, 20), SetLog(40.0, 20), SetLog(40.0, 27)), perSide = true)))

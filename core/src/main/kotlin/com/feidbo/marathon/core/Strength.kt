@@ -527,14 +527,25 @@ fun strengthSession(kind: StrengthKind, options: SessionOptions = SessionOptions
             rest = "90 s – 2 min between sets", minutes = "About 20 min", restSec = 120, targetRir = 2,
             notes = standardNotes + "One heavy session a week holds your strength (Spiering 2021).",
         )
+        StrengthKind.ABS -> StrengthSession(
+            kind, abs(3, true),
+            effort = "Hard — sets 1–2 at the target, set 3 to failure",
+            rest = "60–90 s between sets", minutes = "About 10 min", restSec = 90, targetRir = 2,
+            notes = listOf(
+                "Your second ab session this week, so the abs get trained twice a week all the way to the taper.",
+                "Do it after the run, or later in the day.",
+                "Same targets as this week's strength day: set 3 from last week sets the reps.",
+            ),
+        )
         StrengthKind.LIGHT -> StrengthSession(
             kind, build(listOf(
                 p(e.splitSquat, 1, 5), calf(1, false),
                 p(e.singleLegRdl, 1, 5), p(e.pullUp, 1, 8),
-            )) + abs(1, false),
-            effort = "Light — about 60% of your working weight",
+            )) + abs(3, true),
+            effort = "Light — about 60% of your working weight (abs as usual)",
             rest = "As needed", minutes = "About 10 min", restSec = 60, targetRir = 5,
-            notes = listOf("A light session: 1 set each. Leave feeling fresh."),
+            notes = listOf("A light session: 1 set each for the legs and pull. Leave feeling fresh.",
+                "Abs stay at 3 sets, the last to failure — they're not the running muscles, and you asked for abs twice a week throughout."),
         )
     }
     // Ordered by equipment block: dumbbells, bodyweight, then the machine (the pull-up is always last).
