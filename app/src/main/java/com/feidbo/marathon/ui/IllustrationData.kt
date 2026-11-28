@@ -234,6 +234,37 @@ internal val illustrations: Map<String, Illustration> = mapOf(
             Chain(floatArrayOf(33.65f, 33.10f, 42.51f, 43.94f, 50.74f, 54.01f), floatArrayOf(33.65f, 33.10f, 42.51f, 43.94f, 50.74f, 54.01f), far = false),
         ),
     ),
+    "crunch_weighted" to Illustration(
+        shapes = listOf(
+            Shape(ShapeKind.LINE, floatArrayOf(4.00f, 92.00f, 96.00f, 92.00f, 4.00f, 92.00f, 96.00f, 92.00f), 2.00f, ShapeStyle.FLOOR),
+        ),
+        head = floatArrayOf(15.01f, 86.65f, 18.47f, 70.36f),
+        headRadius = 6.00f,
+        chains = listOf(
+            Chain(floatArrayOf(54.50f, 84.50f, 71.53f, 72.21f, 85.00f, 87.00f, 92.00f, 87.00f), floatArrayOf(54.50f, 84.50f, 71.53f, 72.21f, 85.00f, 87.00f, 92.00f, 87.00f), far = true),
+            Chain(floatArrayOf(52.00f, 86.00f, 69.43f, 74.29f, 84.00f, 88.00f, 91.00f, 88.00f), floatArrayOf(52.00f, 86.00f, 69.43f, 74.29f, 84.00f, 88.00f, 91.00f, 88.00f), far = false),
+            Chain(floatArrayOf(52.00f, 86.00f, 25.00f, 86.47f), floatArrayOf(52.00f, 86.00f, 27.53f, 74.59f), far = false),
+            Chain(floatArrayOf(25.00f, 86.47f, 23.74f, 72.53f, 17.01f, 83.65f), floatArrayOf(27.53f, 74.59f, 31.98f, 61.32f, 20.47f, 67.36f), far = false),
+        ),
+    ),
+    "roman_chair_leg_raise" to Illustration(
+        shapes = listOf(
+            Shape(ShapeKind.LINE, floatArrayOf(4.00f, 92.00f, 96.00f, 92.00f, 4.00f, 92.00f, 96.00f, 92.00f), 2.00f, ShapeStyle.FLOOR),
+            Shape(ShapeKind.LINE, floatArrayOf(33.00f, 92.00f, 33.00f, 8.00f, 33.00f, 92.00f, 33.00f, 8.00f), 4.00f, ShapeStyle.FRAME),
+            Shape(ShapeKind.RECT, floatArrayOf(34.00f, 12.00f, 4.00f, 40.00f, 34.00f, 12.00f, 4.00f, 40.00f), 0.00f, ShapeStyle.PAD),
+            Shape(ShapeKind.LINE, floatArrayOf(36.00f, 36.00f, 60.00f, 36.00f, 36.00f, 36.00f, 60.00f, 36.00f), 3.50f, ShapeStyle.PAD),
+            Shape(ShapeKind.LINE, floatArrayOf(54.00f, 38.00f, 34.00f, 56.00f, 54.00f, 38.00f, 34.00f, 56.00f), 2.50f, ShapeStyle.FRAME),
+        ),
+        head = floatArrayOf(40.00f, 10.00f, 38.13f, 8.20f),
+        headRadius = 6.00f,
+        chains = listOf(
+            Chain(floatArrayOf(42.50f, 45.50f, 45.69f, 66.26f, 42.50f, 86.00f, 44.89f, 92.58f), floatArrayOf(44.50f, 43.50f, 65.42f, 45.30f, 62.00f, 65.01f, 67.36f, 69.51f), far = true),
+            Chain(floatArrayOf(42.50f, 18.50f, 43.01f, 32.49f, 56.00f, 32.00f), floatArrayOf(41.68f, 16.65f, 43.08f, 30.58f, 56.00f, 32.00f), far = true),
+            Chain(floatArrayOf(40.00f, 47.00f, 44.75f, 67.46f, 40.50f, 87.00f, 42.89f, 93.58f), floatArrayOf(42.00f, 45.00f, 62.96f, 46.22f, 60.00f, 66.00f, 65.36f, 70.50f), far = false),
+            Chain(floatArrayOf(40.00f, 47.00f, 40.00f, 20.00f), floatArrayOf(42.00f, 45.00f, 39.18f, 18.15f), far = false),
+            Chain(floatArrayOf(40.00f, 20.00f, 41.34f, 33.94f, 54.00f, 31.00f), floatArrayOf(39.18f, 18.15f, 41.04f, 32.03f, 54.00f, 31.00f), far = false),
+        ),
+    ),
     "hip_thrust_db" to Illustration(
         shapes = listOf(
             Shape(ShapeKind.LINE, floatArrayOf(4.00f, 92.00f, 96.00f, 92.00f, 4.00f, 92.00f, 96.00f, 92.00f), 2.00f, ShapeStyle.FLOOR),

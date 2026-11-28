@@ -32,6 +32,8 @@ data class Exercise(
     val why: String = "",
     /** Progress by adding reps, not weight (e.g. when grip, not the muscle, limits the load). No load suggestions. */
     val progressByReps: Boolean = false,
+    /** With a failure set: when the failure set reaches this many reps, add 5 lb and start back at the default reps. */
+    val addWeightAt: Int? = null,
     /** What one side is called: "leg" for most, "arm" for the dumbbell row. */
     val sideWord: String = "leg",
 ) {
@@ -43,10 +45,18 @@ data class Exercise(
 }
 
 /** [repsLabel] is shown instead of the number when the plan gives a range (e.g. "8–10"). */
-data class Prescription(val exercise: Exercise, val sets: Int, val reps: Int, val repsLabel: String? = null) {
+/**
+ * [toFailure]: every set but the last at the target reps, the last set to failure; next week's target is the reps
+ * reached on that failure set (your system, Nov 28 2026 — see [failSetTarget]).
+ */
+data class Prescription(
+    val exercise: Exercise, val sets: Int, val reps: Int, val repsLabel: String? = null, val toFailure: Boolean = false,
+) {
     val repsShown: String get() = repsShown(bodyweight = false)
-    fun repsShown(bodyweight: Boolean): String =
-        (repsLabel ?: reps.toString()) + if (exercise.perSideFor(bodyweight)) "/${exercise.sideWord}" else ""
+    fun repsShown(bodyweight: Boolean, target: Int? = null): String =
+        (target?.toString() ?: repsLabel ?: reps.toString()) +
+            (if (exercise.perSideFor(bodyweight)) "/${exercise.sideWord}" else "") +
+            if (toFailure) ", last set to failure" else ""
 }
 
 data class StrengthSession(
@@ -85,30 +95,32 @@ object Exercises {
             "back squats (Speirs 2016), with similar quad activity (Andersen 2014).",
     )
     val calfRaiseStraight = Exercise(
-        id = "calf_raise_straight", name = "Single-leg calf raise — fast", block = "1b", progressByReps = true,
+        id = "calf_raise_straight", name = "Single-leg calf raise", block = "1b", progressByReps = true,
         machine = "A step and dumbbells you can hold comfortably (e.g. 40 lb)",
-        muscles = "Calves — mostly gastrocnemius", perSide = true, calf = true,
+        muscles = "Calves — gastrocnemius and soleus", perSide = true, calf = true,
         weightLabel = "Total weight held (lb)",
         steps = listOf(
-            "Stand on one foot with the ball of the foot on a step edge, a hand on a wall for balance if you need it.",
+            "Stand on one foot with the ball of the foot on a step edge, knee straight, a hand on a wall if you need it.",
             "Hold the same weight every time — one you can hold comfortably for the whole set (e.g. 40 lb).",
-            "Fast: drive up quickly as high as you can, then lower under control to a full stretch — about a second each way.",
-            "Keep going until you have about 2 good reps left (20–30 reps), then switch legs. That's one set.",
-            "When you get to 30 with reps to spare, keep the weight and add a 2-second hold at the top of every rep.",
+            "Rise as high as you can, then lower under control to a full stretch below the step. No bouncing.",
+            "Sets 1 and 2: the target reps on each leg. Set 3: keep going until you can't do another full rep.",
+            "The reps you get on set 3 become next week's target for sets 1 and 2.",
         ),
         cues = listOf(
-            "Full range every rep, even when it's quick.", "Quick up, controlled down — no bouncing off the bottom.",
-            "Calves should burn by the end; if they don't, go closer to failure, not heavier.",
+            "Full range every rep: all the way up, all the way down.",
+            "Failure means no more full-range reps — stop before your form breaks.",
         ),
-        bodyweightName = "Single-leg calf raise — fast (bodyweight)",
+        bodyweightName = "Single-leg calf raise (bodyweight)",
         bodyweightSteps = listOf("Same movement with no dumbbell."),
-        why = "Knee straight shifts a little more of the work to the gastrocnemius (Hébert-Losier 2012; Kovács 2024). " +
-            "More reps with a weight you can hold (Nov 2026, your choice): heavier dumbbells gave out your grip before your " +
-            "calves. Muscle grows across a wide range of loads (≥ ~30% of max) when sets end close to failure (Schoenfeld " +
-            "2021; Refalo 2023). 20–30 reps and the pause progression are app defaults.",
+        why = "One standing exercise (Nov 28 2026, your system). Standing (knee-straight) calf raises grew the whole " +
+            "calf more than seated ones, with similar soleus growth (Kinoshita 2023, MRI, 12 weeks). Muscle growth " +
+            "rises as sets end closer to failure (Robinson 2024) and is similar across loads (Schoenfeld 2021), so a " +
+            "weight you can hold works when the last set goes to failure. Setting next week's target from a max-reps " +
+            "set is a form of autoregulation (APRE, Mann 2010, which adjusts weight instead of reps). Failure slows " +
+            "recovery for 24–48 h (Morán-Navarro 2017); in this plan every strength day is followed by a rest day.",
     )
     val calfRaiseSlow = Exercise(
-        id = "calf_raise_slow", name = "Single-leg calf raise — slow", block = "1c", progressByReps = true,
+        id = "calf_raise_slow", name = "Single-leg calf raise — slow", block = "—", retired = true, progressByReps = true,
         machine = "A step and the same dumbbells as the fast set",
         muscles = "Calves — mostly gastrocnemius", perSide = true, calf = true,
         weightLabel = "Total weight held (lb)",
@@ -275,7 +287,7 @@ object Exercises {
     // ---- Abs block (docs/evidence/abs.md) ---------------------------------------------------------
 
     val curlUp = Exercise(
-        id = "curl_up", name = "Weighted curl-up with a hold", block = "1f",
+        id = "curl_up", name = "Weighted curl-up with a hold", block = "—", retired = true,
         machine = "One dumbbell (or a plate) and floor space",
         muscles = "Abs (rectus abdominis)", load = LoadType.LOWER_SMALL,
         weightLabel = "Dumbbell on chest (lb)",
@@ -310,7 +322,7 @@ object Exercises {
     )
 
     val russianTwist = Exercise(
-        id = "russian_twist", name = "Weighted Russian twist", block = "1g",
+        id = "russian_twist", name = "Weighted Russian twist", block = "—", retired = true,
         machine = "One dumbbell (or a plate) and floor space",
         muscles = "Abs — side abs (obliques) and the front", load = LoadType.LOWER_SMALL,
         weightLabel = "Dumbbell held (lb)",
@@ -327,6 +339,48 @@ object Exercises {
         why = "Your pick, for being easy to learn (Nov 2026); it replaces the towel roll-out. Twisting is the job of the " +
             "side abs: the review of ab exercises calls the external oblique a trunk-rotation muscle (Oliva-Lozano 2020). " +
             "My search found no study measuring the Russian twist itself. Weight added (Nov 2026) because bodyweight sets were too easy. Sets and reps are an app default.",
+    )
+
+    val weightedCrunch = Exercise(
+        id = "crunch_weighted", name = "Weighted crunch", block = "1f",
+        machine = "One dumbbell (or a plate) and floor space",
+        muscles = "Abs (rectus abdominis)", load = LoadType.LOWER_SMALL, addWeightAt = 20,
+        weightLabel = "Dumbbell on chest (lb)",
+        steps = listOf(
+            "Lie on your back, knees bent, feet flat. Hold a dumbbell flat on your chest with both hands.",
+            "Crunch: curl your ribs toward your hips until your shoulder blades are off the floor, then lower under control.",
+            "Sets 1 and 2: the target reps. Set 3: keep going until you can't do another full rep.",
+            "The reps you get on set 3 become next week's target for sets 1 and 2. When set 3 reaches 20, the app " +
+                "adds 5 lb and starts you back at 12.",
+        ),
+        cues = listOf("Curl your spine — don't pull on your neck.", "Keep the dumbbell on your chest.",
+            "Breathe out on the way up; lower slowly."),
+        bodyweightName = "Crunch (bodyweight)",
+        bodyweightSteps = listOf("Same movement with your hands crossed on your chest."),
+        why = "Your pick (Nov 28 2026). In an ultrasound and EMG study the crunch thickened the rectus abdominis about 36% " +
+            "more than a leg raise (Gomirato 2023), so the two cover the muscle differently. Growth rises as sets end " +
+            "closer to failure (Robinson 2024); a last set to failure fits that. Twice a week is fine: for the same " +
+            "weekly sets, frequency makes little difference to growth (Schoenfeld 2019; Pelland 2026). No trial has " +
+            "tested an ab program for growth, and seeing the abs depends mostly on the fat over them (Vispute 2011).",
+    )
+    val legRaise = Exercise(
+        id = "roman_chair_leg_raise", name = "Roman chair leg raise", block = "2c",
+        machine = "A Roman chair (captain's chair)",
+        muscles = "Abs (rectus abdominis, obliques) and hip flexors", load = LoadType.BODYWEIGHT,
+        steps = listOf(
+            "Back against the pad, forearms on the arm pads, legs hanging straight.",
+            "Raise your knees toward your chest, then curl your hips up off the pad a little at the top.",
+            "Lower slowly to a dead hang — no swinging.",
+            "Sets 1 and 2: the target reps. Set 3: keep going until you can't do another clean rep. The reps on set 3 " +
+                "become next week's target for sets 1 and 2.",
+            "Harder later: straighter legs. No Roman chair? Do reverse crunches on the floor or an incline bench and log them here.",
+        ),
+        cues = listOf("Curl the pelvis up — the abs finish the move, not just the hips.", "Control the way down; no momentum.",
+            "Lower-back discomfort: bend the knees more or switch to reverse crunches."),
+        why = "Your pick (Nov 28 2026). The hanging knee-up was among the exercises with the highest rectus abdominis and " +
+            "oblique activity, alongside the inclined reverse crunch (Escamilla 2006). The same study flags high hip-flexor " +
+            "activity in some of these as a possible problem for people with low back pain. Failure set and frequency: " +
+            "see the weighted crunch.",
     )
 
     // ---- Daily stretches (docs/decisions.md §3) --------------------------------------------------
@@ -393,16 +447,16 @@ object Exercises {
     val legCurlMachine = retired("leg_curl", "Seated leg curl (machine)", "Hamstrings")
 
     /** Grouped by equipment: dumbbells (block 1), then bodyweight (block 2), then the machine (block 3, always last). */
-    val routine = listOf(splitSquat, calfRaiseStraight, calfRaiseSlow, singleLegRdl, dumbbellRow, curlUp, russianTwist, pullUp)
+    val routine = listOf(splitSquat, calfRaiseStraight, singleLegRdl, dumbbellRow, weightedCrunch, legRaise, pullUp)
     /** The pulling slot: do one of these — the pull-up with a machine, the row without. */
     val pullChoices = listOf(pullUp, dumbbellRow)
     /** Dropped from the routine but kept so logged sets still show. */
     val retiredOther = listOf(hipThrust)
     /** Not in the strength routine any more, but still used by the calf guidance and kept for history. */
-    val formerRoutine = listOf(calfRaiseBent, calfRaiseSeated, rollOut, sideAbduction)
+    val formerRoutine = listOf(calfRaiseBent, calfRaiseSlow, calfRaiseSeated, curlUp, russianTwist, rollOut, sideAbduction)
     val stretches = listOf(quadStretch, calfStretchStraight, calfStretchBent)
     val retiredMachines = listOf(legPress, legPressCalf, hipThrustMachine, abductionMachine, legCurlMachine)
-    val all = routine + calfRaiseBent + calfRaiseSeated + rollOut + sideAbduction + pogoHops + stretches + calfIsometric + retiredOther + retiredMachines
+    val all = routine + calfRaiseBent + calfRaiseSlow + calfRaiseSeated + curlUp + russianTwist + rollOut + sideAbduction + pogoHops + stretches + calfIsometric + retiredOther + retiredMachines
     fun byId(id: String): Exercise? = all.firstOrNull { it.id == id }
 }
 
@@ -422,40 +476,43 @@ data class SessionOptions(
  */
 fun strengthSession(kind: StrengthKind, options: SessionOptions = SessionOptions()): StrengthSession? {
     val e = Exercises
-    fun p(ex: Exercise, sets: Int, reps: Int, label: String? = null) = Prescription(ex, sets, reps, label)
+    fun p(ex: Exercise, sets: Int, reps: Int, label: String? = null, toFailure: Boolean = false) =
+        Prescription(ex, sets, reps, label, toFailure)
     // The dumbbell row sits beside the pull-up with the same sets (do one of the two).
     fun withRow(items: List<Prescription>) = items.flatMap { rx ->
         if (rx.exercise.id == e.pullUp.id) listOf(rx, p(e.dumbbellRow, rx.sets, 10, "8–10")) else listOf(rx)
     }
     fun build(items: List<Prescription>) = withRow(items).filter { !(options.skipCalfRaises && it.exercise.calf) }
-    // Abs finish the session (after the hops): 2 sets on working days, 1 on light days.
-    fun abs(sets: Int) = listOf(p(e.curlUp, sets, 12, "10–15"), p(e.russianTwist, sets, 20, "20 (10 each side)"))
+    // Abs (your system, Nov 28 2026): 3 sets, the last to failure, on working days; 1 easy set on light days.
+    fun abs(sets: Int, fail: Boolean) = listOf(p(e.weightedCrunch, sets, 12, toFailure = fail), p(e.legRaise, sets, 10, toFailure = fail))
+    // Calves: one exercise, 3 sets, the last to failure (your system, Nov 28 2026).
+    fun calf(sets: Int, fail: Boolean) = p(e.calfRaiseStraight, sets, 20, toFailure = fail)
     val plyo = options.plyometrics
     val session = when (kind) {
         StrengthKind.NONE -> null
         StrengthKind.LEARN -> StrengthSession(
             kind, build(listOf(
-                p(e.splitSquat, 1, 10), p(e.calfRaiseStraight, 1, 25, "20–30"), p(e.calfRaiseSlow, 1, 20, "15–25"),
+                p(e.splitSquat, 1, 10), calf(1, false),
                 p(e.singleLegRdl, 1, 10), p(e.pullUp, 1, 8),
-            )) + abs(1),
+            )) + abs(1, false),
             effort = "Light — learn the movements and pick starting weights",
             rest = "As needed", minutes = "15–20 min", restSec = 60, targetRir = 4,
             notes = listOf("Note a comfortable starting dumbbell for each exercise."),
         )
         StrengthKind.PHASE1 -> StrengthSession(
             kind, build(listOf(
-                p(e.splitSquat, 3, 10, "8–10"), p(e.calfRaiseStraight, 2, 25, "20–30"), p(e.calfRaiseSlow, 2, 20, "15–25"),
+                p(e.splitSquat, 3, 10, "8–10"), calf(3, true),
                 p(e.singleLegRdl, 3, 10, "8–10"), p(e.pullUp, 2, 8),
-            )) + abs(2),
+            )) + abs(3, true),
             effort = "Hard, about 3 reps left in the tank",
             rest = "60–90 s between sets", minutes = "25–30 min", restSec = 90, targetRir = 3,
             notes = standardNotes + "Main lifts 3 sets (was 2 × 12): more weekly sets give a bit more strength (Ralston 2017).",
         )
         StrengthKind.PHASE2 -> StrengthSession(
             kind, build(listOf(
-                p(e.splitSquat, 3, 6, "5–6"), p(e.calfRaiseStraight, 2, 25, "20–30"), p(e.calfRaiseSlow, 2, 20, "15–25"),
+                p(e.splitSquat, 3, 6, "5–6"), calf(3, true),
                 p(e.singleLegRdl, 3, 6, "5–6"), p(e.pullUp, 2, 8),
-            ) + if (plyo) listOf(p(e.pogoHops, 3, 10)) else emptyList()) + abs(2),
+            ) + if (plyo) listOf(p(e.pogoHops, 3, 10)) else emptyList()) + abs(3, true),
             effort = "Heavy, about 2 reps left in the tank",
             rest = "90 s – 2 min between sets", minutes = "25–30 min", restSec = 120, targetRir = 2,
             notes = standardNotes + "Heavy loads (≈ 5–6 hard reps) are what improved runners' economy and race times " +
@@ -463,18 +520,18 @@ fun strengthSession(kind: StrengthKind, options: SessionOptions = SessionOptions
         )
         StrengthKind.PHASE3 -> StrengthSession(
             kind, build(listOf(
-                p(e.splitSquat, 2, 5), p(e.calfRaiseStraight, 1, 25, "20–30"), p(e.calfRaiseSlow, 1, 20, "15–25"),
+                p(e.splitSquat, 2, 5), calf(3, true),
                 p(e.singleLegRdl, 2, 5), p(e.pullUp, 1, 8),
-            ) + if (plyo) listOf(p(e.pogoHops, 2, 10)) else emptyList()) + abs(2),
+            ) + if (plyo) listOf(p(e.pogoHops, 2, 10)) else emptyList()) + abs(3, true),
             effort = "Heavy, about 2 reps left in the tank — keep the loads heavy",
             rest = "90 s – 2 min between sets", minutes = "About 20 min", restSec = 120, targetRir = 2,
             notes = standardNotes + "One heavy session a week holds your strength (Spiering 2021).",
         )
         StrengthKind.LIGHT -> StrengthSession(
             kind, build(listOf(
-                p(e.splitSquat, 1, 5), p(e.calfRaiseStraight, 1, 25, "20–30"), p(e.calfRaiseSlow, 1, 20, "15–25"),
+                p(e.splitSquat, 1, 5), calf(1, false),
                 p(e.singleLegRdl, 1, 5), p(e.pullUp, 1, 8),
-            )) + abs(1),
+            )) + abs(1, false),
             effort = "Light — about 60% of your working weight",
             rest = "As needed", minutes = "About 10 min", restSec = 60, targetRir = 5,
             notes = listOf("A light session: 1 set each. Leave feeling fresh."),
@@ -487,8 +544,9 @@ fun strengthSession(kind: StrengthKind, options: SessionOptions = SessionOptions
 private val standardNotes = listOf(
     "Lift first, then run — or run later in the day (Eddens 2018).",
     "Warm up with one light set of split squats and single-leg RDLs.",
-    "Block 1, dumbbells: split squat, fast calf raise, slow calf raise, single-leg RDL (and the dumbbell row on days without a " +
-        "pull-up machine), weighted curl-ups, weighted Russian twists. Block 2, bodyweight: pogo hops (from mid-December). " +
-        "Block 3, machine: the assisted pull-up, always last. One set of each in a block, then repeat the block.",
+    "Block 1, dumbbells: split squat, calf raise, single-leg RDL (and the dumbbell row on days without a pull-up " +
+        "machine), weighted crunch. Block 2, bodyweight: pogo hops (from mid-December), Roman chair leg raise. Block 3, " +
+        "machine: the assisted pull-up, always last. One set of each in a block, then repeat the block.",
+    "Calf raise, crunch and leg raise: sets 1–2 at the target, set 3 to failure. Set 3's reps are next week's target.",
     "Add weight when every set feels easier than the target effort.",
 )

@@ -60,3 +60,48 @@ runners. ABS = abstract read; FT = full text read.
 - No trial on the sets/reps that grow the abdominal muscles in healthy adults.
 - No meta-analysis settling spot reduction (A1 and A2 disagree).
 - Nothing on diet; out of scope for this log.
+
+## Failure sets, crunch vs leg raise, frequency (added Nov 28 2026, checking your proposed system)
+
+### A10. Robinson ZP, et al. Sports Med 2024;54:2209–2231 (PMID 38970765) — ABS (meta-regressions)
+- "muscle hypertrophy improves as sets are terminated closer to failure"; strength gains "similar across a wide
+  range of RIR". Exploratory; RIR was estimated from study descriptions.
+
+### A11. Gomirato AP, Grenier SG. Int J Exerc Sci 2023;16:1077–1086 (PMC10824285) — ABS (EMG + ultrasound, 15 people)
+- Rectus abdominis thickening was "most pronounced in the abdominal crunch"; mean thickness change during a crunch
+  was greater than during a 90° leg raise "by 36.39 ± 3.21 %".
+
+### A12. Escamilla RF, et al. Phys Ther 2006;86:656–671 (PMID 16649890) — ABS (EMG, 21 adults)
+- Upper and lower rectus abdominis activity "highest for the Power Wheel (pike, knee-up, and roll-out), hanging
+  knee-up with straps, and reverse crunch inclined 30 degrees"; external oblique highest for the Power Wheel and
+  hanging knee-up. High rectus femoris activity in some exercises "may be problematic for some people with low
+  back problems".
+
+### A13. Schoenfeld BJ, Grgic J, Krieger J. J Sports Sci 2019;37:1286–1295 (PMID 30558493) — ABS (meta-analysis, 25 studies)
+- "resistance training frequency does not significantly or meaningfully impact muscle hypertrophy when volume is
+  equated".
+
+### A14. Pelland JC, et al. Sports Med 2026;56:481–505 (PMID 41343037) — ABS (meta-regressions, 67 studies)
+- Growth increases with weekly set volume, with diminishing returns; frequency's effect on hypertrophy is
+  "compatible with negligible effects".
+
+### A15. Morán-Navarro R, et al. Eur J Appl Physiol 2017;117:2387–2399 (PMID 28965198) — ABS (10 trained men)
+- Every set to failure (3 × 10 of 10 possible) "slows down recovery up to 24-48 h" compared with stopping short.
+  Squat and bench press, not calves or abs.
+
+### A16. Varela-Olalla D, et al. J Strength Cond Res 2025;39:e1129 (PMID 40644670) — ABS (systematic review, 51 studies)
+- "Higher fatigue is induced as sets approach failure with high training volumes and densities, especially for
+  protocols using light loads."
+
+### Calves: C4. Kinoshita M, et al. Front Physiol 2023;14:1272106 (PMC10753835) — ABS (12 weeks, 14 adults, MRI)
+- Standing vs seated calf raises (5 × 10 at 70% 1RM, 2×/week): whole triceps surae grew 5.6% vs 2.1%; soleus similar
+  (2.1% vs 2.9%). "Standing calf-raise was by far more effective".
+
+### Progression: P1. Mann JB, et al. J Strength Cond Res 2010;24:1718–1723 (PMID 20543732) — ABS (23 football players, 6 weeks)
+- Autoregulatory progressive resistance exercise (next load set from reps achieved on max-rep sets) improved bench
+  and squat strength more than fixed linear progression. It adjusts weight, not reps; the closest tested relative
+  of your system that I found.
+
+### Verdict on your system
+- Nothing found says it is harmful. No study tested this exact program (three sets, last to failure, next week's
+  reps from the failure set) for abs or calves.

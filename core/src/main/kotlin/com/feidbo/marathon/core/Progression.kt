@@ -77,7 +77,8 @@ fun loadAdvice(rx: Prescription, kind: StrengthKind, date: LocalDate, history: L
     val working = history.lastOrNull { it.strength != StrengthKind.LIGHT && it.strength != StrengthKind.LEARN }
     val last = working ?: history.last()
     val lastDate = Plan.days[last.dayIndex].date
-    if (!ex.usesWeight || ex.progressByReps || last.log.bodyweight) return null  // bodyweight or rep-progressed: no load to suggest
+    // Bodyweight, rep-progressed or failure-set exercises: no load to suggest (failure sets use failSetTarget).
+    if (!ex.usesWeight || ex.progressByReps || rx.toFailure || last.log.bodyweight) return null
     val inv = ex.inverted
     val lastW = workingWeight(last.log, inv)
     if (lastW <= 0.0 && !inv) return null
@@ -195,3 +196,32 @@ fun personalRecords(dayIndex: Int, newLogs: List<ExerciseLog>, logs: Map<Int, Da
 fun loadAdviceFor(rx: Prescription, day: PlannedDay, logs: Map<Int, DayLog>): LoadAdvice? =
     // Bodyweight sessions carry no load, so the dumbbell suggestion builds on the last dumbbell session.
     loadAdvice(rx, day.strength, day.date, exerciseHistory(rx.exercise.id, logs).filter { it.dayIndex < day.index && !it.log.bodyweight })
+
+/** The failure-set system starts with sessions logged from this date; older sets used other weights and targets. */
+val FAIL_SET_START: LocalDate = LocalDate.of(2026, 11, 28)
+
+/** Today's target for sets 1–2 of a failure-set exercise, the weight to use (null: keep yours / none), and why. */
+data class FailSetTarget(val reps: Int, val weight: Double?, val reason: String)
+
+/**
+ * Your system (Nov 28 2026): sets 1–2 at the target, the last set to failure; next week's target for sets 1–2 is
+ * the reps reached on the most recent failure set from an earlier plan week (so both sessions in a week share one
+ * target). With [Exercise.addWeightAt], reaching that many reps on the failure set adds 5 lb and resets the target.
+ */
+fun failSetTarget(rx: Prescription, day: PlannedDay, logs: Map<Int, DayLog>): FailSetTarget? {
+    if (!rx.toFailure) return null
+    val start = Plan.indexOf(FAIL_SET_START)
+    val last = exerciseHistory(rx.exercise.id, logs).lastOrNull {
+        it.dayIndex in start until day.index && Plan.days[it.dayIndex].week < day.week &&
+            it.strength != StrengthKind.LIGHT && it.strength != StrengthKind.LEARN
+    } ?: return FailSetTarget(rx.reps, null,
+        "First week: ${rx.reps} reps on sets 1–2, then set 3 to failure. Set 3's reps become next week's target.")
+    val fail = last.log.sets.last { it.reps > 0 }.reps
+    val weight = if (last.log.bodyweight || !rx.exercise.usesWeight) null else last.log.topWeight.takeIf { it > 0 }
+    val cap = rx.exercise.addWeightAt
+    if (cap != null && weight != null && fail >= cap) {
+        return FailSetTarget(rx.reps, weight + 5,
+            "Set 3 reached $fail last week ($cap+): add 5 lb (${formatMiles(weight + 5)} lb) and start back at ${rx.reps} reps.")
+    }
+    return FailSetTarget(fail, weight, "Last week's set 3: $fail reps — that's the target for sets 1–2 this week.")
+}

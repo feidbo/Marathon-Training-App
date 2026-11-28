@@ -25,7 +25,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
 /** Bump when there's a new "What's new" note to show once after updating. */
-const val WHATS_NEW_VERSION = 12
+const val WHATS_NEW_VERSION = 13
 
 /** One change from the original plan document, with what it rests on (docs/decisions.md, docs/evidence/). */
 private class Amendment(val title: String, val was: String, val now: String, val evidence: String, val strength: String)
@@ -56,14 +56,15 @@ private val amendments = listOf(
     Amendment(
         "Dumbbell / bodyweight routine",
         "Leg press, leg-press calf raise, hip thrust machine, hip abductor, seated leg curl, assisted pull-up.",
-        "Bulgarian split squat · single-leg calf raise, 2 sets fast (20–30) then 2 sets slow (15–25), same comfortable " +
-            "weight (e.g. 40 lb), adding reps and pauses instead of weight · " +
-            "single-leg RDL (or sliding leg curl) · dumbbell row · weighted curl-ups and Russian twists · assisted " +
+        "Bulgarian split squat · single-leg calf raise, 3 sets with a comfortable weight (e.g. 40 lb), last set to " +
+            "failure · single-leg RDL (or sliding leg curl) · dumbbell row · weighted crunch and Roman chair leg raise, " +
+            "3 sets each, last set to failure (set 3's reps are next week's target) · assisted " +
             "pull-up last, only when there's a machine. The hip thrust and side-lying abduction were dropped at your request. Each has a bodyweight version. Your machine history is kept; " +
             "the new exercises start fresh benchmarks.",
         "Matched by muscle. Split squats built strength as well as back squats (Speirs 2016). Knee straight vs bent " +
             "shifts calf work between gastrocnemius and soleus (Hébert-Losier 2012; Kovács 2024). Muscle grows across a " +
-            "wide range of loads when sets end near failure (Schoenfeld 2021; Refalo 2023). Muscle-activity studies " +
+            "wide range of loads (Schoenfeld 2021), more so as sets end closer to failure (Robinson 2024); standing calf " +
+            "raises grew the calf more than seated ones (Kinoshita 2023). Muscle-activity studies " +
             "show what an exercise works, not which builds the most strength (Vigotsky 2017).",
         "Weak to moderate",
     ),
@@ -78,12 +79,15 @@ private val amendments = listOf(
         "Weak",
     ),
     Amendment(
-        "Abs block (new)",
+        "Abs block (new; changed Nov 28 2026)",
         "—",
-        "Two exercises in the bodyweight block: curl-up with a 3-second hold (2 × 12–15) and Russian twists (2 × 20, your pick " +
-            "over the towel roll-out).",
-        "The held curl-up showed high ab activity in a review of 67 studies (Oliva-Lozano 2020); no study of the Russian twist " +
-            "was found. Sets and reps are app defaults: " +
+        "Your system: weighted crunch (3 sets, start at 12) and Roman chair leg raise (3 sets, start at 10), twice a " +
+            "week. Sets 1–2 at the target, set 3 to failure; set 3's reps are next week's target. The crunch adds 5 lb when " +
+            "set 3 reaches 20. Replaced the weighted curl-up and Russian twist.",
+        "The crunch thickened the rectus abdominis more than a leg raise (Gomirato 2023); the hanging knee-up was among " +
+            "the highest for ab activity (Escamilla 2006). Growth rises as sets end closer to failure (Robinson 2024); " +
+            "for the same weekly sets, twice vs more often makes little difference (Schoenfeld 2019). The 12/10 starting " +
+            "reps and the 20-rep weight step are app defaults: " +
             "no trial has tested the dose that grows the abs. Ab work builds the muscle; whether it shows depends mostly " +
             "on body fat — six weeks of ab exercises alone changed no fat measure (Vispute 2011), though one small trial " +
             "found more trunk fat lost with long ab sessions (Brobakken 2023).",
@@ -208,11 +212,13 @@ fun WhatsNewDialog(onDismiss: () -> Unit, onOpenAmendments: () -> Unit) {
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 listOf(
-                    "🦵 Calf raises: 2 fast sets (20–30) then 2 slow sets (15–25), both with a weight you can hold " +
-                        "comfortably (e.g. 40 lb). Go to about 2 reps short of failure and add reps, then pauses — not weight.",
+                    "🎯 Your system: calf raises, weighted crunches and Roman chair leg raises are 3 sets, the last to " +
+                        "failure. The reps you get on that last set become next week's target for sets 1–2.",
+                    "🦵 One calf exercise now: the single-leg calf raise with a weight you can hold (e.g. 40 lb).",
+                    "🏋️ Abs: weighted crunch and Roman chair leg raise replace curl-ups and Russian twists. No Roman chair? " +
+                        "Do reverse crunches and log them there.",
                     "🔆 The screen stays on while you're logging a strength session.",
                     "🧘 Your yoga video replaces the stretch routine (change the link in Settings).",
-                    "🏋️ Abs are weighted now: hold a dumbbell for curl-ups and Russian twists, aiming for about 2 reps left.",
                     "✂️ Side-lying hip abduction is out.",
                     "🔁 Need a rest today? When tomorrow is a rest day, \"Rest today, do this workout tomorrow\" swaps the two days.",
                     "📅 Can't lift today? On a strength day, tap \"Do it tomorrow\" to move the session to the next day " +
@@ -222,7 +228,6 @@ fun WhatsNewDialog(onDismiss: () -> Unit, onOpenAmendments: () -> Unit) {
                         "lunches and dinners. The chicken cabbage stir-fry replaces beef and broccoli to keep protein up.",
                     "🍳 New recipes: all six meals are now kitchen-tested Food Hero recipes (Oregon State University), " +
                         "shown exactly as published, with their own nutrition labels. One cook on Sunday covers the week.",
-                    "🌀 Russian twists replace the towel roll-out.",
                     "📋 Strength order: every dumbbell exercise, then bodyweight, then the pull-up machine last.",
                     "🥗 New Food tab: prep-ahead meals to tick off, a weekly shopping list, daily calorie and protein " +
                         "targets that follow your mileage, and a weekly weigh-in. Turn it on from the Food tab.",

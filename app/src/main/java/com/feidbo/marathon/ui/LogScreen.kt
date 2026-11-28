@@ -83,6 +83,7 @@ import com.feidbo.marathon.core.TipLevel
 import com.feidbo.marathon.core.fmt
 import com.feidbo.marathon.core.formatMiles
 import com.feidbo.marathon.core.lastWorkingSet
+import com.feidbo.marathon.core.failSetTarget
 import com.feidbo.marathon.core.loadAdviceFor
 import com.feidbo.marathon.core.runFeedback
 import com.feidbo.marathon.core.strengthFeedback
@@ -193,13 +194,16 @@ fun LogScreen(
         (session?.items.orEmpty() + extraRx).map { rx ->
             val fromDraft = draft?.exercises?.firstOrNull { it.id == rx.exercise.id }
             val prior = existing?.strength?.firstOrNull { it.exerciseId == rx.exercise.id }
-            val start = loadAdviceFor(rx, day, state.logs)?.weight?.let(::formatMiles) ?: ""
+            val fail = failSetTarget(rx, day, state.logs)
+            // Failure-set weights carry over from last week's failure session (older calf weights were heavier).
+            val start = (fail?.weight ?: loadAdviceFor(rx, day, state.logs)?.weight)?.let(::formatMiles) ?: ""
+            val reps = (fail?.reps ?: rx.reps).toString()
             when {
                 fromDraft != null -> ExerciseEntry(
                     rx,
                     List(maxOf(rx.sets, fromDraft.sets.size)) { i ->
                         fromDraft.sets.getOrNull(i)?.let { SetEntry(it.weight, it.reps, it.done) }
-                            ?: SetEntry(fromDraft.sets.lastOrNull()?.weight ?: start, rx.reps.toString(), false)
+                            ?: SetEntry(fromDraft.sets.lastOrNull()?.weight ?: start, reps, false)
                     },
                     fromDraft.rir, fromDraft.skipped, prior?.feel, fromDraft.bodyweight,
                 )
@@ -208,7 +212,7 @@ fun LogScreen(
                     List(maxOf(rx.sets, prior?.sets?.size ?: 0)) { i ->
                         val p = prior?.sets?.getOrNull(i)
                         if (p != null) SetEntry(formatMiles(p.weight), p.reps.toString(), done = true)
-                        else SetEntry(start, rx.reps.toString(), done = false)
+                        else SetEntry(start, reps, done = false)
                     },
                     prior?.rir, false, prior?.feel, prior?.bodyweight ?: false,
                 )
@@ -471,6 +475,7 @@ private fun ExerciseEditor(
     val last = lastWorkingSet(ex.id, dayIndex, state.logs)
     // Weight suggestions only for dumbbell sets (docs/decisions.md §2).
     val advice = if (e.weighted) loadAdviceFor(rx, day, state.logs) else null
+    val fail = failSetTarget(rx, day, state.logs)
     val targetRir = strengthSession(day.strength)?.targetRir ?: 2
     val allDone = e.sets.all { it.done }
     val perSide = ex.perSideFor(e.bodyweight)
@@ -483,7 +488,7 @@ private fun ExerciseEditor(
             Spacer(Modifier.width(8.dp))
             Column(Modifier.weight(1f)) {
                 Text(
-                    "${if (allDone) "✅ " else ""}${ex.nameFor(e.bodyweight)} · ${rx.sets} × ${rx.repsShown(e.bodyweight)}",
+                    "${if (allDone) "✅ " else ""}${ex.nameFor(e.bodyweight)} · ${rx.sets} × ${rx.repsShown(e.bodyweight, fail?.reps)}",
                     style = MaterialTheme.typography.titleMedium,
                 )
                 Text(
@@ -521,7 +526,12 @@ private fun ExerciseEditor(
                 modifier = Modifier.padding(vertical = 4.dp),
             )
         }
-        if (ex.progressByReps && !e.skipped && e.weighted) {
+        if (fail != null && !e.skipped) {
+            Text("${fail.reason} Last set: go until you can't do another full rep, and log what you got.",
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.padding(vertical = 4.dp))
+        }
+        if (ex.progressByReps && fail == null && !e.skipped && e.weighted) {
             Text("Same weight every time: go to about 2 reps short of failure. Add reps, then a longer hold at the top " +
                 "— not more weight.",
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary,
@@ -569,17 +579,20 @@ private fun ExerciseEditor(
                 }
             }
             Spacer(Modifier.height(6.dp))
-            Text(
-                "Reps left in the tank on your last set (target about $targetRir):",
-                style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                (0..5).forEach { n ->
-                    FilterChip(
-                        selected = e.rir == n,
-                        onClick = { e.rir = if (e.rir == n) null else n; onChange() },
-                        label = { Text(if (n == 5) "5+" else "$n") },
-                    )
+            // A failure set has nothing left in the tank by definition, so there's no effort question.
+            if (!rx.toFailure) {
+                Text(
+                    "Reps left in the tank on your last set (target about $targetRir):",
+                    style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    (0..5).forEach { n ->
+                        FilterChip(
+                            selected = e.rir == n,
+                            onClick = { e.rir = if (e.rir == n) null else n; onChange() },
+                            label = { Text(if (n == 5) "5+" else "$n") },
+                        )
+                    }
                 }
             }
             e.toLog()?.let { log ->

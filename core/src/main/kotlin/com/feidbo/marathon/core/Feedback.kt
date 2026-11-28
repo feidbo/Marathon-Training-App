@@ -210,6 +210,18 @@ fun strengthFeedback(
         }
     }
 
+    if (rx.toFailure && sets.size >= 2) {
+        val first = sets.dropLast(1)
+        val fail = sets.last().reps
+        tips += when {
+            first.any { it.reps < rx.reps } -> Tip(TipLevel.INFO,
+                "Sets 1–${first.size} came in under the ${rx.reps}-rep target. That's fine — next week's target follows set ${sets.size} ($fail).")
+            fail < rx.reps -> Tip(TipLevel.INFO,
+                "Set ${sets.size}: $fail reps, under the target — next week's target drops to $fail. Rest a little longer between sets.")
+            else -> Tip(TipLevel.GREAT, "Set ${sets.size} to failure: $fail reps. That's next week's target for the first sets.")
+        }
+        return tips
+    }
     val targetRir = repsLeft(kind)
     val rir = effectiveRir(log, targetRir)
     when {

@@ -313,3 +313,21 @@ I re-read each decision against the evidence logs for overstatement:
   Refalo 2023). The rep ranges and pause steps are app defaults.
 - **Seated raise retired** (logged sets stay in history). Trade-off: the routine again has no bent-knee
   (soleus-biased) raise (Kovács 2024; Green 2022); the bent-knee raise remains in the calf guidance.
+
+### Amendment, Nov 28 2026 (later) — your failure-set system for abs and calves
+
+- **Abs:** weighted crunch (start 12 reps) and Roman chair leg raise (start 10), 3 sets each, set 3 to failure, on
+  every Phase 1–3 strength day (twice a week in Phases 1–2; once a week in Phase 3, when the plan has one strength
+  day). Curl-ups and Russian twists retired (history kept). Leg raise sits in the bodyweight block, before the
+  pull-up. No Roman chair: reverse crunches, logged under the leg raise.
+- **Calves:** one exercise, the standing single-leg calf raise, 3 sets with a comfortable weight, set 3 to failure.
+  The slow raise retired again.
+- **Progression:** next week's target for sets 1–2 = reps on the most recent failure set from an earlier plan week
+  (both sessions in a week share one target). Only sets logged from Nov 28 count. Crunch: when set 3 reaches 20,
+  +5 lb and back to 12. No reps-in-reserve question and no load suggestion for these. Light days: 1 set, no failure.
+- **Research check** (abs A10–A16, C4, P1): nothing says the system is harmful. Growth rises as sets end closer to
+  failure (Robinson 2024); twice a week is fine (Schoenfeld 2019); the crunch and leg raise cover the rectus
+  abdominis differently (Gomirato 2023; Escamilla 2006); standing calf raises beat seated ones for growth
+  (Kinoshita 2023). Failure slows recovery 24–48 h (Morán-Navarro 2017) — every strength day here is an easy run
+  followed by a rest day. No study tested this exact system; the starting reps and the crunch weight step are app
+  defaults.

@@ -525,6 +525,23 @@ def calf_raise_seated():
     return props, s, e
 
 
+def roman_chair_leg_raise():
+    # Facing right in a Roman chair: back on the pad, forearms on the arm pads; knees rise to the chest.
+    def pose(hip, torso, ankle, foot_deg, far_ankle):
+        return figure(hip, torso, (54, 31), -1, ankle, 1, foot_deg,
+                      far_hand=(56, 32), far_ankle=far_ankle, far_foot_deg=foot_deg)
+    s = pose((40, 47), 90, (40.5, 87), -70, (42.5, 86))
+    e = pose((42, 45), 96, (60, 66), -40, (62, 65))
+    props = [
+        FLOOR,
+        line((33, 92), (33, 8), 4),                      # upright
+        rect(34, 12, 4, 40, "PAD"),                      # back pad
+        line((36, 36), (60, 36), 3.5, "PAD"),            # arm pads
+        line((54, 38), (34, 56), 2.5),                   # brace
+    ]
+    return props, s, e
+
+
 EXERCISES = {
     "leg_press": leg_press,
     "calf_raise": calf_raise,
@@ -538,6 +555,8 @@ EXERCISES = {
     "calf_raise_bent": calf_raise_bent,
     "calf_raise_slow": calf_raise_straight,
     "calf_raise_seated": calf_raise_seated,
+    "crunch_weighted": curl_up,
+    "roman_chair_leg_raise": roman_chair_leg_raise,
     "hip_thrust_db": hip_thrust_db,
     "side_abduction": side_abduction,
     "single_leg_rdl": single_leg_rdl,

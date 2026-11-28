@@ -277,8 +277,9 @@ class ProgressionTest {
     private val p1 = strengthSession(StrengthKind.PHASE1)!!
     private val squat = p1.items.first { it.exercise.id == "split_squat" }
     private val calf = p1.items.first { it.exercise.id == "calf_raise_straight" }
-    private val slow = p1.items.first { it.exercise.id == "calf_raise_slow" }
-    private val curl = p1.items.first { it.exercise.id == "curl_up" }
+    private val crunch = p1.items.first { it.exercise.id == "crunch_weighted" }
+    private val legRaise = p1.items.first { it.exercise.id == "roman_chair_leg_raise" }
+    private val curl = Prescription(Exercises.curlUp, 2, 12, "10–15")   // retired, but load advice still works
     private val pull = p1.items.first { it.exercise.inverted }
     private fun day(y: Int, m: Int, d: Int) = Plan.dayOn(LocalDate.of(y, m, d))!!
     private fun entry(day: PlannedDay, id: String, w: Double, reps: List<Int>, rir: Int? = null, feel: Feel? = null,
@@ -291,33 +292,37 @@ class ProgressionTest {
 
     @Test fun phase1PrescriptionMatchesDecisions() {
         assertEquals(3, squat.sets); assertEquals(10, squat.reps); assertEquals("8–10/leg", squat.repsShown)
-        assertEquals(2, calf.sets); assertEquals(25, calf.reps); assertEquals("20–30/leg", calf.repsShown)
-        // 2 fast + 2 slow with the same comfortable weight (e.g. 40 lb), progressing by reps (user request, Nov 28 2026).
-        assertEquals(2, slow.sets); assertEquals(20, slow.reps); assertEquals("15–25/leg", slow.repsShown)
-        assertTrue(Exercises.calfRaiseStraight.progressByReps && Exercises.calfRaiseSlow.progressByReps)
-        assertTrue(Exercises.byId("calf_raise_seated")!!.retired)   // logged seated raises still resolve
-        // Hip thrust removed; abduction second to last, pull-up last (user request, Nov 2026).
-        // Then the dumbbell row beside the pull-up (do one), and the abs block to finish.
+        // Your system (Nov 28 2026): one calf exercise and two ab exercises, 3 sets, the last to failure.
+        for (rx in listOf(calf, crunch, legRaise)) { assertEquals(3, rx.sets); assertTrue(rx.toFailure) }
+        assertEquals(20, calf.reps); assertEquals("20/leg, last set to failure", calf.repsShown)
+        assertEquals("27/leg, last set to failure", calf.repsShown(bodyweight = false, target = 27))
+        assertEquals(12, crunch.reps); assertEquals(10, legRaise.reps)
+        assertTrue(crunch.exercise.usesWeight && !legRaise.exercise.usesWeight)
+        for (k in listOf(StrengthKind.PHASE1, StrengthKind.PHASE2, StrengthKind.PHASE3)) {
+            val s = strengthSession(k)!!
+            assertEquals(1, s.items.count { it.exercise.calf })
+            assertTrue(s.items.filter { it.exercise.id in setOf("calf_raise_straight", "crunch_weighted", "roman_chair_leg_raise") }
+                .all { it.sets == 3 && it.toFailure })
+        }
+        // Light days: 1 easy set, no failure.
+        assertTrue(strengthSession(StrengthKind.LIGHT)!!.items.none { it.toFailure })
+        for (id in listOf("curl_up", "russian_twist", "calf_raise_slow", "calf_raise_seated", "side_abduction", "ab_rollout"))
+            assertTrue(id, Exercises.byId(id)!!.retired)   // logged sets still resolve
         // Dumbbells, then bodyweight, then the machine; the pull-up is always last (user request, Nov 2026).
-        // Side-lying abduction removed; the abs are weighted now, so they sit with the dumbbell exercises (Nov 2026).
-        assertEquals(listOf("split_squat", "calf_raise_straight", "calf_raise_slow", "single_leg_rdl", "dumbbell_row",
-            "curl_up", "russian_twist", "assisted_pull_up"), p1.items.map { it.exercise.id })
-        for (k in StrengthKind.entries) strengthSession(k)?.let { s -> assertTrue(s.items.none { it.exercise.id == "side_abduction" }) }
-        assertTrue(Exercises.byId("side_abduction")!!.retired)   // logged sets still resolve
-        assertTrue(Exercises.curlUp.usesWeight && Exercises.russianTwist.usesWeight)
+        assertEquals(listOf("split_squat", "calf_raise_straight", "single_leg_rdl", "dumbbell_row",
+            "crunch_weighted", "roman_chair_leg_raise", "assisted_pull_up"), p1.items.map { it.exercise.id })
         for (k in StrengthKind.entries) strengthSession(k)?.let { s ->
+            assertTrue(s.items.none { it.exercise.retired })
             assertEquals("assisted_pull_up", s.items.last().exercise.id)
             val groups = s.items.map { if (it.exercise.inverted) 2 else if (it.exercise.usesWeight) 0 else 1 }
             assertEquals(groups.sorted(), groups)
         }
-        assertEquals(listOf("russian_twist", "pogo_hops", "assisted_pull_up"), strengthSession(StrengthKind.PHASE2)!!.items.map { it.exercise.id }.takeLast(3))
+        assertEquals(listOf("pogo_hops", "roman_chair_leg_raise", "assisted_pull_up"),
+            strengthSession(StrengthKind.PHASE2)!!.items.map { it.exercise.id }.takeLast(3))
         val row = p1.items.first { it.exercise.id == "dumbbell_row" }
         assertEquals(p1.items.first { it.exercise.id == "assisted_pull_up" }.sets, row.sets)
         assertEquals("8–10/arm", row.repsShown)
-        assertEquals("10–15", p1.items.first { it.exercise.id == "curl_up" }.repsShown)
-        assertTrue(strengthSession(StrengthKind.PHASE2)!!.items.map { it.exercise.id }.containsAll(listOf("curl_up", "russian_twist")))
-        assertTrue(Exercises.byId("ab_rollout")!!.retired)   // logged roll-outs still resolve
-        assertNull(loadAdviceFor(p1.items.first { it.exercise.id == "curl_up" }, mon, emptyMap()))
+        assertNull(loadAdviceFor(crunch, mon, emptyMap()))
         for (k in StrengthKind.entries) strengthSession(k)?.let { s -> assertTrue(s.items.none { it.exercise.id == "hip_thrust_db" }) }
         assertTrue(Exercises.byId("hip_thrust_db")!!.retired)   // logged sets still resolve
         val p2 = strengthSession(StrengthKind.PHASE2)!!
@@ -346,7 +351,6 @@ class ProgressionTest {
         // Heavy dumbbells gave out the user's grip first (Nov 2026): no load suggestion, even after 90 lb × 12.
         assertNull(loadAdvice(calf, StrengthKind.PHASE1, thu.date, listOf(entry(mon, "calf_raise_straight", 90.0, listOf(12, 12), rir = 5))))
         assertNull(loadAdvice(calf, StrengthKind.PHASE1, thu.date, listOf(entry(mon, "calf_raise_straight", 40.0, listOf(30, 30), rir = 4))))
-        assertNull(loadAdvice(slow, StrengthKind.PHASE1, thu.date, listOf(entry(mon, "calf_raise_slow", 40.0, listOf(25, 25), rir = 4))))
     }
 
     @Test fun repsFarFromTargetGetANewWeightNotAMissedSet() {
@@ -355,6 +359,54 @@ class ProgressionTest {
         assertEquals(LoadChange.NEW_TARGET, a.change)
         assertTrue(a.weight < 40.0)
         assertTrue(a.reason.contains("New target"))
+    }
+
+    // ---- Failure-set system (your request, Nov 28 2026) ----
+    private val failDays = Plan.days.filter { it.date >= FAIL_SET_START && it.strength == StrengthKind.PHASE1 }
+    private val wk1 = failDays.first()
+    private val wk2 = failDays.first { it.week > wk1.week }
+    private fun log(day: PlannedDay, vararg ex: ExerciseLog) = day.index to DayLog(day.index, DayStatus.DONE, null, ex.toList(), xp = 10)
+    private fun rxOn(day: PlannedDay, id: String) = strengthSession(day.strength)!!.items.first { it.exercise.id == id }
+
+    @Test fun failSetRepsBecomeNextWeeksTarget() {
+        val logs = mapOf(log(wk1, ExerciseLog("calf_raise_straight", listOf(SetLog(40.0, 20), SetLog(40.0, 20), SetLog(40.0, 27)), perSide = true)))
+        val t = failSetTarget(rxOn(wk2, "calf_raise_straight"), wk2, logs)!!
+        assertEquals(27, t.reps); assertEquals(40.0, t.weight!!, 0.0)
+        // Same week as the failure set: the target doesn't change mid-week.
+        val sameWeek = failDays.firstOrNull { it.week == wk1.week && it.index > wk1.index }
+        if (sameWeek != null) assertEquals(20, failSetTarget(rxOn(sameWeek, "calf_raise_straight"), sameWeek, logs)!!.reps)
+        // A worse failure set lowers the target.
+        val low = mapOf(log(wk1, ExerciseLog("calf_raise_straight", listOf(SetLog(40.0, 20), SetLog(40.0, 18), SetLog(40.0, 15)), perSide = true)))
+        assertEquals(15, failSetTarget(rxOn(wk2, "calf_raise_straight"), wk2, low)!!.reps)
+        // Bodyweight leg raises: reps only.
+        val lr = mapOf(log(wk1, ExerciseLog("roman_chair_leg_raise", listOf(SetLog(0.0, 10), SetLog(0.0, 10), SetLog(0.0, 13)))))
+        val l = failSetTarget(rxOn(wk2, "roman_chair_leg_raise"), wk2, lr)!!
+        assertEquals(13, l.reps); assertNull(l.weight)
+        // No load suggestion competes with the failure-set target.
+        assertNull(loadAdviceFor(rxOn(wk2, "calf_raise_straight"), wk2, logs))
+    }
+
+    @Test fun crunchAddsWeightWhenTheFailureSetReaches20() {
+        val logs = mapOf(log(wk1, ExerciseLog("crunch_weighted", listOf(SetLog(15.0, 12), SetLog(15.0, 12), SetLog(15.0, 21)))))
+        val t = failSetTarget(rxOn(wk2, "crunch_weighted"), wk2, logs)!!
+        assertEquals(12, t.reps); assertEquals(20.0, t.weight!!, 0.0)
+        val under = mapOf(log(wk1, ExerciseLog("crunch_weighted", listOf(SetLog(15.0, 12), SetLog(15.0, 12), SetLog(15.0, 17)))))
+        assertEquals(17, failSetTarget(rxOn(wk2, "crunch_weighted"), wk2, under)!!.reps)
+    }
+
+    @Test fun calfLogsFromBeforeTheSwitchDontSetTheTarget() {
+        val before = Plan.days.last { it.date < FAIL_SET_START && it.strength == StrengthKind.PHASE1 }
+        val logs = mapOf(log(before, ExerciseLog("calf_raise_straight", listOf(SetLog(90.0, 12), SetLog(90.0, 12)), perSide = true)))
+        val t = failSetTarget(rxOn(wk1, "calf_raise_straight"), wk1, logs)!!
+        assertEquals(20, t.reps); assertNull(t.weight)
+        assertNull(failSetTarget(strengthSession(StrengthKind.LIGHT)!!.items.first { it.exercise.calf }, wk1, logs))
+    }
+
+    @Test fun failureSetFeedbackNamesNextWeeksTarget() {
+        val tips = strengthFeedback(calf, ExerciseLog("calf_raise_straight", listOf(SetLog(40.0, 20), SetLog(40.0, 20), SetLog(40.0, 26)), perSide = true),
+            null, StrengthKind.PHASE1)
+        assertEquals(TipLevel.GREAT, tips.single().level)
+        assertTrue(tips.single().text.contains("26"))
     }
 
     @Test fun onTargetHoldsAndMissedRepsBacksOff() {
