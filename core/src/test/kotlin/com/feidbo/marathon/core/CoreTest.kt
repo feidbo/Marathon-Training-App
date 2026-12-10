@@ -997,10 +997,15 @@ class AvailabilityTest {
 
     @Test fun everyBlockedDayFromTomorrowIsFree() {
         val blockedDays = plan.filter { it.date >= Availability.FROM && blocked(it) }
-        assertEquals(13, blockedDays.size)   // 9 Tuesdays (already rest days) + 4 second Thursdays
+        assertEquals(14, blockedDays.size)   // 9 Tuesdays (already rest days) + 5 second Thursdays
         assertTrue(blockedDays.all { !it.isTrainingDay })
-        // Before the rule starts nothing changes (Thu Dec 10 2026 is a 2nd Thursday: today, untouched).
-        assertEquals(Plan.days[Plan.indexOf(LocalDate.of(2026, 12, 10))], day(2026, 12, 10))
+        // Thu Dec 10 2026, the day the rules start, is itself a 2nd Thursday: its run + strength moves to Friday.
+        assertEquals(RunKind.REST, day(2026, 12, 10).run)
+        val thu = Plan.days[Plan.indexOf(LocalDate.of(2026, 12, 10))]
+        assertEquals(thu.miles, day(2026, 12, 11).miles, 0.0)
+        assertEquals(StrengthKind.PHASE1, day(2026, 12, 11).strength)
+        // Before the rules start nothing changes (Thu Nov 12 was a 2nd Thursday).
+        assertEquals(Plan.days[Plan.indexOf(LocalDate.of(2026, 11, 12))], day(2026, 11, 12))
     }
 
     @Test fun eachThursdayWorkoutMovesWholeToFriday() {

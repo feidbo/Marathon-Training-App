@@ -345,15 +345,16 @@ I re-read each decision against the evidence logs for overstatement:
 
 ### Amendment, Dec 10 2026 — days you can't train (your request)
 
-**Rule (from Dec 11):** no training on the 1st and 3rd Tuesday of the month, and usually not the 2nd Thursday.
+**Rule (from Dec 10):** no training on the 1st and 3rd Tuesday of the month, and usually not the 2nd Thursday.
 Editable in Settings ("Days I can't train"); a "I'm free — swap back" button undoes it for one day.
 
 **What it touches.** The 9 blocked Tuesdays (Dec 15; Jan 5, 19; Feb 2, 16; Mar 2, 16; Apr 6, 20) are already rest
 days, so the plan is unchanged there; the app now refuses to move a workout or a strength session onto them
-(e.g. Monday's "do it tomorrow"). Four 2nd Thursdays carry training:
+(e.g. Monday's "do it tomorrow"). Five 2nd Thursdays carry training:
 
 | Thursday | Workout | Moves to |
 |---|---|---|
+| Dec 10 | 3 mi easy + strength (Phase 1) | Fri Dec 11 |
 | Jan 14 | 4.5 mi easy + strength (heavy, Phase 2) | Fri Jan 15 |
 | Feb 11 | 5 mi easy + abs | Fri Feb 12 |
 | Mar 11 | 6 mi easy + strength (Phase 3) | Fri Mar 12 |
@@ -373,7 +374,7 @@ days, so the plan is unchanged there; the app now refuses to move a workout or a
   sensible slot. Phase 3 strength is the short maintenance session (Spiering 2021).
 
 **Edge cases handled.** A week that the plan repeats or drops back to (after missed time) is copied by weekday;
-the schedule moves any workout that lands on a blocked day to the rest day after it. Rules only apply from Dec 11.
+the schedule moves any workout that lands on a blocked day to the rest day after it. Rules apply from Dec 10 (first set to Dec 11; moved a day when you said today, a 2nd Thursday, is off too).
 
 ### Amendment, Dec 10 2026 (later) — swipe to pick recipes, shop & cook (your request)
 **Asked:** swipe through lunch/dinner recipes you can meal prep; a pick goes into the next shop and prep session;
