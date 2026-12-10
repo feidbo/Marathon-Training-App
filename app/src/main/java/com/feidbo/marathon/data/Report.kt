@@ -37,6 +37,8 @@ fun progressReport(data: AppData, schedule: Schedule, progress: Progress, today:
     appendLine("- Goal marathon pace: ${formatPace(s.marathonPaceSec)} /mi (finish ≈ ${formatDuration((s.marathonPaceSec * 26.2188).toInt())})")
     s.halfTimeSec?.let { appendLine("- Half-marathon time: ${formatDuration(it)}") }
     appendLine("- Easy heart-rate cap: ${s.easyHrCap?.let { "$it bpm" } ?: "not set"}")
+    appendLine("- Days you can't train: ${com.feidbo.marathon.core.Availability.summary(s.blockedDays)} of each month" +
+        if (s.freeDays.isNotEmpty()) " (free after all on ${s.freeDays.sorted().joinToString(", ") { dayFmt.format(Plan.days[it].date) }})" else "")
     appendLine("- Longest run in the 30 days before the plan: ${formatMiles(s.preplanLongestMiles)} mi")
     appendLine()
 

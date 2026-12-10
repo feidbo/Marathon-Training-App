@@ -342,3 +342,35 @@ I re-read each decision against the evidence logs for overstatement:
 - The two light sessions (Mar 1, Apr 12) keep 1 set for legs and pull but full abs (3 sets, last to failure).
 - Abs days count as done with both exercises logged; they don't count toward the lift badges. Advice: abs after
   the run. Basis: abs A13 (frequency), A10 (failure); placement after a rest day follows A15. App defaults otherwise.
+
+### Amendment, Dec 10 2026 — days you can't train (your request)
+
+**Rule (from Dec 11):** no training on the 1st and 3rd Tuesday of the month, and usually not the 2nd Thursday.
+Editable in Settings ("Days I can't train"); a "I'm free — swap back" button undoes it for one day.
+
+**What it touches.** The 9 blocked Tuesdays (Dec 15; Jan 5, 19; Feb 2, 16; Mar 2, 16; Apr 6, 20) are already rest
+days, so the plan is unchanged there; the app now refuses to move a workout or a strength session onto them
+(e.g. Monday's "do it tomorrow"). Four 2nd Thursdays carry training:
+
+| Thursday | Workout | Moves to |
+|---|---|---|
+| Jan 14 | 4.5 mi easy + strength (heavy, Phase 2) | Fri Jan 15 |
+| Feb 11 | 5 mi easy + abs | Fri Feb 12 |
+| Mar 11 | 6 mi easy + strength (Phase 3) | Fri Mar 12 |
+| Apr 8 | 5 mi easy + abs | Fri Apr 9 |
+
+**Why Thursday ↔ Friday, and the alternatives rejected.**
+- Every week keeps the same miles, runs, quality session, long run, strength and ab sessions (tested).
+- The rest day moves to right after Wednesday's quality session, so a rest day still follows every hard day,
+  and two hard days never touch (the plan's ground rule).
+- Friday strength sits 48 h before Sunday's long run, with an easy run between: the same 48 h the plan already
+  leaves between Monday's strength and Wednesday's quality run every week.
+- Rejected: moving Thursday onto Tuesday (strength on back-to-back days and a run the day before the quality
+  session); lifting on Wednesday before the quality run (would blunt the session); lifting after it (the plan
+  follows Eddens 2018: lift before running for leg strength); dropping or shortening the day (you asked not to).
+- Mar 11 is the tightest: the week after the half, with 17 mi (last 4 at marathon pace) on Sunday. Tuesday Mar 9
+  is only 2 days after the race (the plan already keeps strength off the day after it), so Friday is the earliest
+  sensible slot. Phase 3 strength is the short maintenance session (Spiering 2021).
+
+**Edge cases handled.** A week that the plan repeats or drops back to (after missed time) is copied by weekday;
+the schedule moves any workout that lands on a blocked day to the rest day after it. Rules only apply from Dec 11.

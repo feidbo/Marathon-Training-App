@@ -54,6 +54,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.feidbo.marathon.core.Availability
 import com.feidbo.marathon.core.StrengthKind
 import com.feidbo.marathon.core.AdjustmentKind
 import com.feidbo.marathon.core.DayLog
@@ -283,19 +284,26 @@ private fun DayContent(
     WorkoutHero(state, sd)
 
     // Whole-day swap with a rest day (e.g. train tomorrow instead of today).
-    val swaps = state.data.daySwaps
+    val swaps = state.data.effectiveSwaps
     val swappedHere = (day.index - 1) in swaps
     val swappedAway = day.index in swaps
     if (swappedHere || swappedAway) {
+        val from = if (swappedAway) day.index else day.index - 1
+        // Moved automatically off a day you can't train (Settings → Days I can't train)?
+        val rule = if (from !in state.data.daySwaps) Plan.days.getOrNull(from)?.let { Availability.ruleFor(it.date, state.data.settings) } else null
         SectionCard(container = MaterialTheme.colorScheme.secondaryContainer) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    if (swappedAway) "Rest today — this day's workout moved to tomorrow." else "Workout moved here from yesterday.",
+                    when {
+                        rule != null && swappedAway -> "Rest today — it's the ${rule.label}, a day you can't train. The workout moved to tomorrow."
+                        rule != null -> "Workout moved here from yesterday (the ${rule.label}, a day you can't train)."
+                        swappedAway -> "Rest today — this day's workout moved to tomorrow."
+                        else -> "Workout moved here from yesterday."
+                    },
                     style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f),
                 )
-                val from = if (swappedAway) day.index else day.index - 1
                 if (state.logs[from] == null && state.logs[from + 1] == null) {
-                    TextButton(onClick = { onSwapDay(from, true) }) { Text("Swap back") }
+                    TextButton(onClick = { onSwapDay(from, true) }) { Text(if (rule != null) "I'm free — swap back" else "Swap back") }
                 }
             }
         }
@@ -338,7 +346,7 @@ private fun DayContent(
                 modifier = Modifier.fillMaxWidth().height(48.dp),
                 shape = RoundedCornerShape(16.dp),
             ) { Text("I couldn't do it today") }
-            if (day.date == state.today && Plan.canSwapDay(day.index, state.data.daySwaps, state.data.strengthMoves)) {
+            if (day.date == state.today && Plan.canSwapDay(day.index, state.data.effectiveSwaps, state.data.strengthMoves, state.data.settings)) {
                 TextButton(onClick = { onSwapDay(day.index, false) }, modifier = Modifier.fillMaxWidth()) {
                     Text("Rest today, do this workout tomorrow (swap with the rest day)")
                 }
@@ -371,7 +379,7 @@ private fun DayContent(
                         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary, modifier = Modifier.weight(1f))
                     if (!lifted) TextButton(onClick = { onMoveStrength(movedFrom, true) }) { Text("Move back") }
                 }
-            } else if (!lifted && day.date >= state.today.minusDays(1) && Plan.canMoveStrength(day.index, moves, state.data.daySwaps)) {
+            } else if (!lifted && day.date >= state.today.minusDays(1) && Plan.canMoveStrength(day.index, moves, state.data.effectiveSwaps, state.data.settings)) {
                 TextButton(onClick = { onMoveStrength(day.index, false) }) { Text("Can't lift today? Do it tomorrow") }
             }
             Spacer(Modifier.height(8.dp))

@@ -53,6 +53,8 @@ class OldDataTest {
         assertEquals(618, d.settings.marathonPaceSec)
         assertEquals(4.0, d.settings.preplanLongestMiles, 0.0)
         assertNull(d.settings.easyHrCap)
+        // Files from before Dec 10 2026 get your blocked days: 1st & 3rd Tuesday, 2nd Thursday.
+        assertEquals(com.feidbo.marathon.core.Availability.DEFAULT, d.settings.blockedDays)
         assertEquals(setOf(0, 2, 3), d.stretchDays)
         assertEquals(3, d.logs.size)
         // New fields take safe defaults.
@@ -90,7 +92,8 @@ class OldDataTest {
     @Test fun newFieldsRoundTrip() {
         val d = Store.decode(JSONObject(oldFile))
         val withNew: AppData = d.copy(
-            settings = d.settings.copy(easyHrCap = 152),
+            settings = d.settings.copy(easyHrCap = 152, freeDays = setOf(90),
+                blockedDays = setOf(com.feidbo.marathon.core.BlockedDay(2, java.time.DayOfWeek.THURSDAY))),
             calf = CalfStatus(flagged = true, stage = 2, side = com.feidbo.marathon.core.Side.RIGHT, sinceDay = 20),
             calfTests = listOf(com.feidbo.marathon.core.CalfTest(21, soreReps = 18, otherReps = 31, hops = null)),
             calfDays = setOf(20, 21),

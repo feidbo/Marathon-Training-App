@@ -44,9 +44,12 @@ data class AppData(
     /** Days whose whole workout swapped with the rest day after them. */
     val daySwaps: Set<Int> = emptySet(),
 ) {
+    /** Your swaps plus the automatic ones off days you can't train (Availability). */
+    val effectiveSwaps: Set<Int>
+        get() = com.feidbo.marathon.core.Plan.effectiveSwaps(settings, daySwaps, strengthMoves)
     /** The plan as the runner will actually do it, with swaps and moved strength sessions. */
     val planDays: List<com.feidbo.marathon.core.PlannedDay>
-        get() = com.feidbo.marathon.core.Plan.withStrengthMoves(strengthMoves, daySwaps)
+        get() = com.feidbo.marathon.core.Plan.withStrengthMoves(strengthMoves, effectiveSwaps)
     /** Days with all four meals ticked. */
     val mealDays: Set<Int> get() = mealChecks.filterValues { c -> MealSlot.entries.all { it.name in c } }.keys
 }
@@ -136,6 +139,8 @@ class Store(context: Context) {
                 d.settings.halfTimeSec?.let { put("halfTimeSec", it) }
                 d.settings.easyHrCap?.let { put("easyHrCap", it) }
             put("yogaUrl", d.settings.yogaUrl)
+            put("blockedDays", JSONArray(d.settings.blockedDays.map { it.key }.sorted()))
+            put("freeDays", JSONArray(d.settings.freeDays.sorted()))
             })
             if (d.whatsNewSeen > 0) put("whatsNewSeen", d.whatsNewSeen)
             put("calf", JSONObject().apply {
@@ -214,6 +219,12 @@ class Store(context: Context) {
                 halfTimeSec = s.optIntOrNull("halfTimeSec"),
                 easyHrCap = s.optIntOrNull("easyHrCap"),
             yogaUrl = s.optString("yogaUrl").takeIf { it.startsWith("http") } ?: com.feidbo.marathon.core.DEFAULT_YOGA_URL,
+            // Older files have no blocked days: they get your rule (1st & 3rd Tue, 2nd Thu).
+            blockedDays = s.optJSONArray("blockedDays")?.let { a ->
+                (0 until a.length()).mapNotNull { com.feidbo.marathon.core.BlockedDay.parse(a.optString(it)) }.toSet()
+            } ?: com.feidbo.marathon.core.Availability.DEFAULT,
+            freeDays = s.optJSONArray("freeDays")?.let { a -> (0 until a.length()).mapNotNull { a.optInt(it, -1).takeIf { d -> d >= 0 } }.toSet() }
+                ?: emptySet(),
             )
             val stretch = o.optJSONArray("stretch")?.let { a -> (0 until a.length()).map { a.getInt(it) }.toSet() } ?: emptySet()
             val logs = mutableMapOf<Int, DayLog>()

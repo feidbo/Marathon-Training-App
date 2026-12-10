@@ -25,7 +25,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
 /** Bump when there's a new "What's new" note to show once after updating. */
-const val WHATS_NEW_VERSION = 14
+const val WHATS_NEW_VERSION = 15
 
 /** One change from the original plan document, with what it rests on (docs/decisions.md, docs/evidence/). */
 private class Amendment(val title: String, val was: String, val now: String, val evidence: String, val strength: String)
@@ -212,6 +212,9 @@ fun WhatsNewDialog(onDismiss: () -> Unit, onOpenAmendments: () -> Unit) {
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 listOf(
+                    "🗓️ No training on the 1st and 3rd Tuesday or the 2nd Thursday of the month. Tuesdays were already rest " +
+                        "days; each 2nd-Thursday workout swaps with Friday's rest day, so nothing is lost. Free after all? " +
+                        "Tap \"I'm free — swap back\". Change the days in Settings.",
                     "📆 Abs twice a week all the way to the taper: from Feb 8, weeks with one strength day get a short " +
                         "abs-only session (about 10 min) on an easy-run day that's followed by a rest day.",
                     "🎯 Your system: calf raises, weighted crunches and Roman chair leg raises are 3 sets, the last to " +

@@ -130,6 +130,10 @@ data class Settings(
     val easyHrCap: Int? = null,
     /** The yoga video that replaces the stretch routine (user's choice, Nov 2026). */
     val yogaUrl: String = DEFAULT_YOGA_URL,
+    /** Days of the month you can't train (docs/decisions.md, Dec 10 2026). */
+    val blockedDays: Set<BlockedDay> = Availability.DEFAULT,
+    /** Plan days that match a blocked rule but that you're free on after all ("Swap back"). */
+    val freeDays: Set<Int> = emptySet(),
 )
 
 const val DEFAULT_YOGA_URL = "https://m.youtube.com/watch?v=VT5PpAzb1DA"

@@ -206,7 +206,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun moveStrength(from: Int, back: Boolean = false) {
         update { d ->
             val moves = if (back) d.strengthMoves - from else d.strengthMoves + (from to from + 1)
-            val plan = Plan.withStrengthMoves(moves, d.daySwaps)
+            val plan = Plan.withStrengthMoves(moves, Plan.effectiveSwaps(d.settings, d.daySwaps, moves))
             val logs = d.logs.toMutableMap()
             for (i in listOf(from, from + 1)) {
                 val log = logs[i] ?: continue
@@ -220,11 +220,16 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    /** Swaps a day's whole workout with the rest day after it (or back). */
+    /**
+     * Swaps a day's whole workout with the rest day after it (or back). Swapping back an automatic move off a day
+     * you can't train marks that day as free after all.
+     */
     fun swapDay(from: Int, back: Boolean = false) {
-        update { d ->
-            val swaps = if (back) d.daySwaps - from else d.daySwaps + from
-            val plan = Plan.withStrengthMoves(d.strengthMoves, swaps)
+        update { d0 ->
+            val auto = back && from in Plan.blockedSwaps(d0.settings, d0.daySwaps, d0.strengthMoves)
+            val d = if (auto) d0.copy(settings = d0.settings.copy(freeDays = d0.settings.freeDays + from)) else d0
+            val swaps = when { auto -> d.daySwaps; back -> d.daySwaps - from; else -> d.daySwaps + from }
+            val plan = Plan.withStrengthMoves(d.strengthMoves, Plan.effectiveSwaps(d.settings, swaps, d.strengthMoves))
             val logs = d.logs.toMutableMap()
             for (i in listOf(from, from + 1)) {
                 val log = logs[i] ?: continue

@@ -901,3 +901,85 @@ class DaySwapTest {
         assertEquals(thu.run, s[fri.index]!!.day.run)
     }
 }
+
+
+class AvailabilityTest {
+    private val settings = Settings()
+    private val plan = Plan.withStrengthMoves(emptyMap(), Plan.effectiveSwaps(settings, emptySet(), emptyMap()))
+    private fun day(y: Int, m: Int, d: Int) = plan[Plan.indexOf(LocalDate.of(y, m, d))]
+    private fun blocked(d: PlannedDay) = settings.blockedDays.any { it.matches(d.date) }
+
+    @Test fun rulesMatchTheRightDates() {
+        val thu = BlockedDay(2, java.time.DayOfWeek.THURSDAY)
+        assertTrue(thu.matches(LocalDate.of(2027, 1, 14)) && thu.matches(LocalDate.of(2027, 3, 11)))
+        assertFalse(thu.matches(LocalDate.of(2027, 1, 7)) || thu.matches(LocalDate.of(2027, 1, 21)))
+        assertTrue(BlockedDay(1, java.time.DayOfWeek.TUESDAY).matches(LocalDate.of(2027, 2, 2)))
+        assertTrue(BlockedDay(3, java.time.DayOfWeek.TUESDAY).matches(LocalDate.of(2027, 4, 20)))
+        assertEquals("1st & 3rd Tue, 2nd Thu", Availability.summary(Availability.DEFAULT))
+        assertEquals(BlockedDay(3, java.time.DayOfWeek.TUESDAY), BlockedDay.parse("3-TUESDAY"))
+    }
+
+    @Test fun everyBlockedDayFromTomorrowIsFree() {
+        val blockedDays = plan.filter { it.date >= Availability.FROM && blocked(it) }
+        assertEquals(13, blockedDays.size)   // 9 Tuesdays (already rest days) + 4 second Thursdays
+        assertTrue(blockedDays.all { !it.isTrainingDay })
+        // Before the rule starts nothing changes (Thu Dec 10 2026 is a 2nd Thursday: today, untouched).
+        assertEquals(Plan.days[Plan.indexOf(LocalDate.of(2026, 12, 10))], day(2026, 12, 10))
+    }
+
+    @Test fun eachThursdayWorkoutMovesWholeToFriday() {
+        for ((thu, fri) in listOf(LocalDate.of(2027, 1, 14) to LocalDate.of(2027, 1, 15), LocalDate.of(2027, 2, 11) to LocalDate.of(2027, 2, 12),
+            LocalDate.of(2027, 3, 11) to LocalDate.of(2027, 3, 12), LocalDate.of(2027, 4, 8) to LocalDate.of(2027, 4, 9))) {
+            val orig = Plan.days[Plan.indexOf(thu)]
+            val moved = plan[Plan.indexOf(fri)]
+            assertEquals(orig.miles, moved.miles, 0.0); assertEquals(orig.run, moved.run); assertEquals(orig.strength, moved.strength)
+            assertEquals(RunKind.REST, plan[Plan.indexOf(thu)].run)
+        }
+        assertEquals(StrengthKind.PHASE2, day(2027, 1, 15).strength)
+        assertEquals(StrengthKind.ABS, day(2027, 2, 12).strength)
+        assertEquals(StrengthKind.PHASE3, day(2027, 3, 12).strength)
+        assertEquals(StrengthKind.ABS, day(2027, 4, 9).strength)
+    }
+
+    @Test fun noWeekLosesTraining() {
+        // Same miles, quality runs, long run, strength and ab sessions in every week; nothing just removed.
+        for (w in 0..27) {
+            val before = Plan.weekDays(w); val after = plan.filter { it.week == w }
+            assertEquals("week $w miles", before.sumOf { it.miles }, after.sumOf { it.miles }, 1e-9)
+            assertEquals("week $w runs", before.map { it.run }.sorted(), after.map { it.run }.sorted())
+            assertEquals("week $w strength", before.map { it.strength }.sorted(), after.map { it.strength }.sorted())
+            assertEquals("week $w MP miles", before.sumOf { it.mpMiles }, after.sumOf { it.mpMiles }, 1e-9)
+        }
+        // A rest day still follows every quality session, and two hard days never touch (plan ground rule).
+        for (d in plan.filter { it.date >= Availability.FROM && it.run.isKey && it.run != RunKind.RACE }) {
+            val next = plan[d.index + 1]
+            assertFalse("${d.date}", next.run.isKey || next.run == RunKind.LONG)
+        }
+    }
+
+    @Test fun manualSwapsAndMovesCantLandOnABlockedDay() {
+        val mon = Plan.indexOf(LocalDate.of(2026, 12, 14))   // strength Monday; Tue Dec 15 is the 3rd Tuesday
+        assertFalse(Plan.canSwapDay(mon, emptySet(), emptyMap(), settings))
+        assertFalse(Plan.canMoveStrength(mon, emptyMap(), emptySet(), settings))
+        val free = settings.copy(blockedDays = emptySet())
+        assertTrue(Plan.canSwapDay(mon, emptySet(), emptyMap(), free))
+        assertTrue(Plan.canMoveStrength(mon, emptyMap(), emptySet(), free))
+        // A 2nd Tuesday is fine.
+        val mon2 = Plan.indexOf(LocalDate.of(2027, 1, 11))
+        assertTrue(Plan.canMoveStrength(mon2, emptyMap(), emptySet(), settings))
+    }
+
+    @Test fun freeAfterAllPutsTheWorkoutBack() {
+        val thu = Plan.indexOf(LocalDate.of(2027, 1, 14))
+        val s = settings.copy(freeDays = setOf(thu))
+        assertFalse(thu in Plan.blockedSwaps(s, emptySet(), emptyMap()))
+        assertEquals(Plan.days[thu], Plan.withStrengthMoves(emptyMap(), Plan.effectiveSwaps(s, emptySet(), emptyMap()))[thu])
+    }
+
+    @Test fun scheduleKeepsBlockedDaysFreeEvenFromThePlainPlan() {
+        // The schedule also guards days copied in by a repeated week; here it starts from the unswapped plan.
+        val sched = Schedule(emptyMap(), settings, LocalDate.of(2026, 12, 10), Plan.days)
+        assertFalse(sched.on(LocalDate.of(2027, 1, 14))!!.day.isTrainingDay)
+        assertEquals(StrengthKind.PHASE2, sched.on(LocalDate.of(2027, 1, 15))!!.day.strength)
+    }
+}

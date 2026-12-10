@@ -243,6 +243,8 @@ fun SettingsScreen(
     var longest by remember { mutableStateOf(formatMiles(s.preplanLongestMiles)) }
     var hrCap by remember { mutableStateOf(s.easyHrCap?.toString() ?: "") }
     var yoga by remember { mutableStateOf(s.yogaUrl) }
+    var blocked by remember { mutableStateOf(s.blockedDays) }
+    var pickDay by remember { mutableStateOf(java.time.DayOfWeek.TUESDAY) }
     var confirmReset by remember { mutableStateOf(false) }
 
     Scaffold(
@@ -301,6 +303,37 @@ fun SettingsScreen(
                     decimal = false, suffix = "bpm")
             }
             SectionCard {
+                Text("Days I can't train", style = MaterialTheme.typography.titleMedium)
+                Text(
+                    "A workout on one of these days trades places with the rest day after it. Free after all? Tap " +
+                        "\"I'm free — swap back\" on that day. Now: ${com.feidbo.marathon.core.Availability.summary(blocked)} of each month.",
+                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Spacer(Modifier.height(6.dp))
+                @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+                androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    java.time.DayOfWeek.entries.forEach { w ->
+                        androidx.compose.material3.FilterChip(
+                            selected = pickDay == w, onClick = { pickDay = w },
+                            label = { Text(w.getDisplayName(java.time.format.TextStyle.SHORT, java.util.Locale.US)) },
+                        )
+                    }
+                }
+                Text("Which ${pickDay.getDisplayName(java.time.format.TextStyle.FULL, java.util.Locale.US)}s of the month:",
+                    style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+                androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    (1..5).forEach { n ->
+                        val rule = com.feidbo.marathon.core.BlockedDay(n, pickDay)
+                        androidx.compose.material3.FilterChip(
+                            selected = rule in blocked,
+                            onClick = { blocked = if (rule in blocked) blocked - rule else blocked + rule },
+                            label = { Text(com.feidbo.marathon.core.BlockedDay.ordinalWord(n)) },
+                        )
+                    }
+                }
+            }
+            SectionCard {
                 Text("Yoga video", style = MaterialTheme.typography.titleMedium)
                 Text("The Today screen's daily yoga opens this link.", style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -323,6 +356,7 @@ fun SettingsScreen(
                             // Blank clears the cap; out-of-range numbers keep the old value.
                             easyHrCap = if (hrCap.isBlank()) null else hrCap.toIntOrNull()?.takeIf { it in 90..210 } ?: s.easyHrCap,
                             yogaUrl = yoga.takeIf { it.startsWith("http") } ?: s.yogaUrl,
+                            blockedDays = blocked,
                         ),
                     )
                     onSaved()

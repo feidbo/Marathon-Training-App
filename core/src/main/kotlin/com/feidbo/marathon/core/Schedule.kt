@@ -77,23 +77,49 @@ object Plan {
         return out
     }
 
-    /** Whether day [from]'s whole workout can swap with the next day: that day is a rest day, and nothing's moved yet. */
-    fun canSwapDay(from: Int, swaps: Set<Int>, moves: Map<Int, Int>): Boolean {
+    /**
+     * Whether day [from]'s whole workout can swap with the next day: that day is a rest day, nothing's moved yet,
+     * and (with [settings]) the next day isn't one you can't train.
+     */
+    fun canSwapDay(from: Int, swaps: Set<Int>, moves: Map<Int, Int>, settings: Settings? = null): Boolean {
         if (from in swaps || from - 1 in swaps || from + 1 in swaps) return false
         if (from in moves || moves.values.any { it == from || it == from + 1 }) return false
         val plan = withStrengthMoves(moves, swaps)
         val a = plan.getOrNull(from) ?: return false
         val b = plan.getOrNull(from + 1) ?: return false
+        if (settings != null && Availability.isBlocked(b, settings)) return false
         return a.isTrainingDay && !b.isTrainingDay
     }
 
-    /** Whether [from]'s strength can move to the next day: it has strength, and tomorrow doesn't. */
-    fun canMoveStrength(from: Int, moves: Map<Int, Int>, swaps: Set<Int> = emptySet()): Boolean {
+    /** Whether [from]'s strength can move to the next day: it has strength, tomorrow doesn't, and you can train then. */
+    fun canMoveStrength(from: Int, moves: Map<Int, Int>, swaps: Set<Int> = emptySet(), settings: Settings? = null): Boolean {
         val plan = withStrengthMoves(moves, swaps)
         val a = plan.getOrNull(from) ?: return false
         val b = plan.getOrNull(from + 1) ?: return false
+        if (settings != null && Availability.isBlocked(b, settings)) return false
         return a.strength.isPlanned && !b.strength.isPlanned && from !in moves
     }
+
+    /**
+     * Days you can't train that have a workout: each trades places with the rest day after it (Availability).
+     * Days already swapped by hand, or next to one, are left alone; so is a blocked day not followed by a free rest day.
+     */
+    fun blockedSwaps(settings: Settings, swaps: Set<Int>, moves: Map<Int, Int>): Set<Int> {
+        val base = withStrengthMoves(moves, swaps)
+        val out = mutableSetOf<Int>()
+        for (d in base) {
+            if (!d.isTrainingDay || !Availability.isBlocked(d, settings)) continue
+            if (d.index in swaps || d.index - 1 in swaps || d.index + 1 in swaps || d.index - 1 in out) continue
+            val next = base.getOrNull(d.index + 1) ?: continue
+            if (next.isTrainingDay || Availability.isBlocked(next, settings)) continue
+            out += d.index
+        }
+        return out
+    }
+
+    /** Your swaps plus the automatic ones for days you can't train. */
+    fun effectiveSwaps(settings: Settings, swaps: Set<Int>, moves: Map<Int, Int>): Set<Int> =
+        swaps + blockedSwaps(settings, swaps, moves)
 }
 
 /**
@@ -121,6 +147,7 @@ class Schedule(
     init {
         val working = plan.map { ScheduledDay(it, it) }.toMutableList()
         applyMissedTime(working, plan)
+        keepBlockedDaysFree(working)
         applyLighterWeeks(working)
         applyLongRunRule(working)
         days = working
@@ -224,6 +251,23 @@ class Schedule(
             val newDay = sd.day.copy(text = text, miles = src.miles, run = src.run, mpMiles = src.mpMiles)
             if (newDay.miles == sd.day.miles && newDay.run == sd.day.run && newDay.text == sd.day.text) continue
             working[i] = sd.copy(day = newDay, adjustments = sd.adjustments + Adjustment(kind, message))
+        }
+    }
+
+    /**
+     * A repeated or dropped-back week copies another week's days by weekday, which can put a workout back on a day
+     * you can't train. Move it to the rest day after it, as the plan itself does.
+     */
+    private fun keepBlockedDaysFree(working: MutableList<ScheduledDay>) {
+        for (i in working.indices) {
+            val a = working[i]
+            val b = working.getOrNull(i + 1) ?: continue
+            if (!a.day.isTrainingDay || !Availability.isBlocked(a.day, settings) || logs[i] != null) continue
+            if (b.day.isTrainingDay || Availability.isBlocked(b.day, settings) || logs[i + 1] != null) continue
+            working[i] = a.copy(day = a.day.copy(text = b.day.text, miles = b.day.miles, run = b.day.run, strength = b.day.strength,
+                mpMiles = b.day.mpMiles))
+            working[i + 1] = b.copy(day = b.day.copy(text = a.day.text, miles = a.day.miles, run = a.day.run,
+                strength = a.day.strength, mpMiles = a.day.mpMiles))
         }
     }
 
