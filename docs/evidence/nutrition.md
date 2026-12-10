@@ -64,6 +64,23 @@ dietitian/nutritionist for a personalized nutrition plan").
 - Protein, carbohydrate, fat and calories per food come from USDA FoodData Central (SR Legacy), fetched
   through its public API; the FDC id of each food is stored with the app's food list.
 
+## Recipes and portions (updated Dec 10 2026)
+- Recipes: 35 lunch/dinner recipes and the breakfast muffins from Food Hero (Oregon State University
+  Extension, foodhero.org), copied from the current pages: ingredients, directions and notes as published.
+  Nutrition per serving is transcribed from each recipe's own label image and checked against
+  4 × protein + 4 × carbohydrate + 9 × fat. Left out: anything listing pork or fish, recipes with no serving size,
+  recipes Food Hero says to serve immediately (they don't suit a week of prep), and ones too low in protein or too
+  bulky to make a ~650 kcal meal.
+- Rice with a meal only where Food Hero's own serving note says to serve it over rice (chicken creole, chicken
+  mole, pineapple veggie chicken, sweet and sour chicken), plus the chicken cabbage stir-fry, which has almost no
+  carbohydrate of its own (an app decision, marked in the recipe).
+- Shopping amounts convert Food Hero's "1 cup chopped onion (about 1 medium)" equivalence as published.
+- App decisions, not from a source: each lunch/dinner is sized to about 650 kcal and 60 g protein (in half
+  servings for cup-measured recipes), topped up with plain grilled chicken breast (USDA values) in whole ounces
+  when the recipe alone is short of protein; 2–4 recipes share a week's 14 meals; batches round up to the half
+  batch. Your ingredient edits change the shopping list and cook view but not the nutrition, which stays the
+  published label (the app says so).
+
 ## When to eat (added Nov 17 2026)
 
 ### T1. Helms ER, Aragon AA, Fitschen PJ. J Int Soc Sports Nutr 2014;11:20 (PMC4033492) — ABS (review)

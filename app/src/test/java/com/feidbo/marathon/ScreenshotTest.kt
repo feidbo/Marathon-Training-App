@@ -147,18 +147,32 @@ class ScreenshotTest {
         }
     }
 
-@Test fun foodTab() {
+@Test fun foodTab() = food(com.feidbo.marathon.ui.FoodTab.TODAY, 6400)
+
+    @Test fun foodRecipes() = food(com.feidbo.marathon.ui.FoodTab.RECIPES, 3400, picks = true)
+
+    @Test fun foodShopAndCook() = food(com.feidbo.marathon.ui.FoodTab.PREP, 9200, picks = true)
+
+    private fun food(tab: com.feidbo.marathon.ui.FoodTab, height: Int, picks: Boolean = false) {
         val d = runAndLift
+        val next = d.week + 1
         val data = base().copy(
             nutrition = com.feidbo.marathon.core.NutritionProfile(enabled = true),
             mealChecks = mapOf(d.index to setOf("BREAKFAST", "fuel1")),
             weighIns = listOf(com.feidbo.marathon.core.WeighIn(d.index - 7, 184.0), com.feidbo.marathon.core.WeighIn(d.index, 183.0)),
+            prepPicks = if (picks) mapOf(next to listOf(
+                com.feidbo.marathon.core.PrepPick("salsa-chicken", 7),
+                com.feidbo.marathon.core.PrepPick("beef-and-broccoli", 7),
+            )) else emptyMap(),
+            recipeEdits = if (picks) mapOf("salsa-chicken" to com.feidbo.marathon.core.RecipeEdit(note = "Extra lime; freezes well")) else emptyMap(),
+            shopChecks = if (picks) mapOf(next to setOf("r:Onions")) else emptyMap(),
         )
-        paparazzi.unsafeUpdateConfig(DeviceConfig.PIXEL_5.copy(screenHeight = 6400, softButtons = false))
+        paparazzi.unsafeUpdateConfig(DeviceConfig.PIXEL_5.copy(screenHeight = height, softButtons = false))
         paparazzi.snapshot {
             MarathonTheme {
                 Box(Modifier.background(androidx.compose.material3.MaterialTheme.colorScheme.background)) {
-                    com.feidbo.marathon.ui.FoodScreen(state(d.date, data), com.feidbo.marathon.ui.FoodActions({}, { _, _ -> }, { _, _ -> }, { _, _ -> }))
+                    com.feidbo.marathon.ui.FoodScreen(state(d.date, data),
+                        com.feidbo.marathon.ui.FoodActions({}, { _, _ -> }, { _, _ -> }, { _, _ -> }), initialTab = tab)
                 }
             }
         }

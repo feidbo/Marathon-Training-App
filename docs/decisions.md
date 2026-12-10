@@ -374,3 +374,24 @@ days, so the plan is unchanged there; the app now refuses to move a workout or a
 
 **Edge cases handled.** A week that the plan repeats or drops back to (after missed time) is copied by weekday;
 the schedule moves any workout that lands on a blocked day to the rest day after it. Rules only apply from Dec 11.
+
+### Amendment, Dec 10 2026 (later) — swipe to pick recipes, shop & cook (your request)
+**Asked:** swipe through lunch/dinner recipes you can meal prep; a pick goes into the next shop and prep session;
+easy ingredient changes and notes that are saved for next time; no breakfast, snack or dessert recipes.
+
+**Now.** The Food tab has three pages:
+- **Recipes** — a card deck of 35 Food Hero lunch and dinner recipes (Tex-Mex & Latin, Asian-style, roasted &
+  baked, pasta & comfort, soups). Swipe right (or ✓) to add to next week's prep, left (or ✕) to skip, with undo,
+  cuisine filters and a list view. Up to 4 recipes share the week's 14 lunches and dinners (2 → 7 + 7, 3 → 5 + 5 + 4);
+  − / + moves meals between them. Tapping a card opens the whole recipe, where you can change any amount, unit or
+  ingredient, leave one out, add your own, and keep notes. All of it is saved per recipe and reused every week.
+- **Shop & cook** — the week's picks, one shopping list by aisle (your changes applied, spices last with
+  "check the cupboard first"), and a cooking view per recipe with the amounts already multiplied for the batches
+  needed, tick-off steps and the screen kept on.
+- **Today** — the day's meals from that week's picks.
+
+Breakfast stays the fixed quiche muffins + yogurt; it isn't in the deck. Weeks with no picks keep the previous
+default menu, so past weeks and calorie targets don't change. Lunch and dinner are different recipes each day
+whenever no recipe has more than 7 of the 14 meals (with 8 or more, one day must repeat).
+Sources and app decisions: docs/evidence/nutrition.md, "Recipes and portions". Saved data: three new optional
+fields (prepPicks, recipeEdits, cookChecks); files from older versions load with them empty (tested).

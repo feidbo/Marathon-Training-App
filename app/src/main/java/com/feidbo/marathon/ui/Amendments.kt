@@ -25,7 +25,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
 /** Bump when there's a new "What's new" note to show once after updating. */
-const val WHATS_NEW_VERSION = 15
+const val WHATS_NEW_VERSION = 16
 
 /** One change from the original plan document, with what it rests on (docs/decisions.md, docs/evidence/). */
 private class Amendment(val title: String, val was: String, val now: String, val evidence: String, val strength: String)
@@ -96,8 +96,9 @@ private val amendments = listOf(
     Amendment(
         "Meal plan (new, optional)",
         "—",
-        "Food tab: three meals a day (no snacks, light breakfast) from kitchen-tested Food Hero recipes (Oregon State University Extension), cooked once " +
-            "a week, plus carbohydrate \"fuel servings\" that scale with the day's miles. About " +
+        "Food tab: three meals a day (no snacks, light breakfast). You swipe to pick 2–4 lunch/dinner recipes a week " +
+            "from 35 kitchen-tested Food Hero recipes (Oregon State University Extension), cooked once a week; each meal " +
+            "is sized to about 650 kcal and 60 g protein (topped up with plain chicken breast when the recipe is short), plus carbohydrate \"fuel servings\" that scale with the day's miles. About " +
             "18% under maintenance (roughly 1 lb a week) and about 2 g of protein per kg; no deficit in the taper or on " +
             "race days. Shows a warning when a day falls under the low-energy line.",
         "Slow loss kept muscle better than fast loss in athletes (Garthe 2011); 1.6–2.4 g/kg protein while losing " +
@@ -212,6 +213,13 @@ fun WhatsNewDialog(onDismiss: () -> Unit, onOpenAmendments: () -> Unit) {
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 listOf(
+                    "🍽️ Food → Recipes: swipe through 35 Food Hero lunch and dinner recipes (Tex-Mex, Asian-style, " +
+                        "roasted, pasta, soups). Swipe right to add one to next week's prep — 2 to 4 recipes share the week's " +
+                        "14 meals — or left to skip.",
+                    "✎ Tap a recipe to change an amount, swap or leave out an ingredient, add your own, and write notes. " +
+                        "Your version and notes are saved and come back every time you pick or cook it.",
+                    "🛒 Food → Shop & cook: one shopping list by aisle with your changes, then a cooking view for each " +
+                        "recipe with the amounts already multiplied, steps to tick off, and the screen kept on.",
                     "🗓️ No training on the 1st and 3rd Tuesday or the 2nd Thursday of the month. Tuesdays were already rest " +
                         "days; each 2nd-Thursday workout swaps with Friday's rest day, so nothing is lost. Free after all? " +
                         "Tap \"I'm free — swap back\". Change the days in Settings.",

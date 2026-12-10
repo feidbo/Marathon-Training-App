@@ -769,83 +769,159 @@ class NutritionTest {
         assertEquals((run.kcal - 4 * 117) / (83.46 * 0.79), run.energyAvailability, 0.3)
     }
 
-    @Test fun everyWeeklyMenuHitsProteinAndSitsNearTheRestDayTarget() {
-        for (week in 0..1) {
-            val m = MealSlot.entries.map { Nutrition.scheduled(it, week).macros }.reduce { a, b -> a + b }
+    @Test fun defaultMenusHitProteinAndSitNearTheRestDayTarget() {
+        for (week in 0..1) for (dow in java.time.DayOfWeek.entries) {
+            val menu = MealPrep.menu(week, null)
+            val m = MealSlot.entries.map { menu.meal(it, dow).macros }.reduce { a, b -> a + b }
             assertTrue("protein ${m.protein}", m.protein >= 165)
-            assertTrue("kcal ${m.kcal}", m.kcal in 1750.0..2100.0)
+            assertTrue("kcal ${m.kcal}", m.kcal in 1650.0..2100.0)
             assertTrue("fat share", m.fat * 9 / m.kcal >= 0.15)
         }
         assertTrue(Nutrition.fuelOptions.all { it.macros.kcal in 215.0..275.0 })
     }
 
+    @Test fun everyDeckRecipeMakesAMealNearTheTargets() {
+        assertEquals(35, MealPrep.deck.size)
+        for (r in MealPrep.deck) {
+            val m = MealPrep.portion(r).macros
+            assertTrue("${r.title}: ${m.kcal} kcal", m.kcal in 480.0..800.0)
+            assertTrue("${r.title}: ${m.protein} g protein", m.protein in 54.0..80.0)
+        }
+        // Across the deck the meals average the protein target, so any two picks land near 165 g a day with breakfast.
+        assertTrue(MealPrep.deck.map { MealPrep.portion(it).macros.protein }.average() >= MealPrep.MEAL_PROTEIN)
+        // A recipe rich in protein gets no top-up; the stir-fry keeps its cup of rice.
+        assertEquals(0, MealPrep.portion(foodHeroRecipes.getValue("chicken-pepper-bake")).chickenGrams)
+        assertEquals(158, MealPrep.portion(foodHeroRecipes.getValue("chicken-cabbage-stir-fry")).riceGrams)
+        assertEquals("2 cups (506 g)", MealPrep.portion(foodHeroRecipes.getValue("chicken-pepper-bake")).amount)
+        assertTrue(MealPrep.portion(foodHeroRecipes.getValue("chicken-and-black-bean-salsa-burritos")).amount.startsWith("1 burrito"))
+    }
+
     @Test fun recipesAreFoodHerosAsPublished() {
-        val recipes = Nutrition.meals.mapNotNull { it.recipe }
-        assertEquals(5, recipes.toSet().size)   // quiche muffins (both weeks) + 2 lunches + 2 dinners
-        for (r in recipes) {
+        assertEquals(36, foodHeroRecipes.size)   // 35 lunch/dinner recipes + the breakfast quiche muffins
+        for (r in foodHeroRecipes.values) {
             assertTrue(r.url, r.url.startsWith("https://foodhero.org/recipes/"))
             assertTrue(r.ingredients.isNotEmpty() && r.steps.isNotEmpty())
             // Label energy roughly matches its own macros (4/4/9 kcal per g), so a transcription slip would show.
             val m = r.perServing
             assertEquals(r.title, m.kcal, 4 * m.protein + 4 * m.carbs + 9 * m.fat, 0.15 * m.kcal + 10)
+            assertFalse(r.title, r.style == "Breakfast" && r in MealPrep.deck)
         }
-        // As published: the stir-fry starts with 3 chicken breast halves.
+        // As published: the stir-fry starts with 3 chicken breast halves; section headings are kept.
         assertEquals("3 chicken breast halves, cut into strips", foodHeroRecipes.getValue("chicken-cabbage-stir-fry").ingredients.first().line)
-        // Three meals, no snack; a light breakfast.
+        assertTrue(foodHeroRecipes.getValue("cheesy-polenta-pie").ingredients.first().isHeading)
+        // No breakfast, snack or dessert on the deck; three meals a day, and a light breakfast.
         assertEquals(3, MealSlot.entries.size)
-        for (w in 0..1) assertTrue(Nutrition.scheduled(MealSlot.BREAKFAST, w).macros.kcal < 500)
+        assertTrue(Nutrition.breakfast.macros.kcal < 500)
+        assertEquals(setOf("Tex-Mex & Latin", "Asian-style", "Roasted & baked", "Pasta & comfort", "Soups"), MealPrep.styles.toSet())
+    }
+
+    @Test fun picksShareTheWeeksFourteenMeals() {
+        var picks = MealPrep.add(emptyList(), "salsa-chicken")
+        assertEquals(listOf(14), picks.map { it.meals })
+        picks = MealPrep.add(picks, "beef-and-broccoli")
+        assertEquals(listOf(7, 7), picks.map { it.meals })
+        picks = MealPrep.add(picks, "quick-lasagna")
+        assertEquals(listOf(5, 5, 4), picks.map { it.meals })
+        assertEquals(picks, MealPrep.add(picks, "quick-lasagna"))            // already in
+        picks = MealPrep.adjust(picks, "quick-lasagna", +1)                     // takes one from the biggest
+        assertEquals(14, picks.sumOf { it.meals }); assertEquals(5, picks.last().meals)
+        picks = MealPrep.add(MealPrep.add(picks, "salsa-chicken"), "chicken-creole")
+        assertEquals(4, picks.size)
+        assertEquals(picks, MealPrep.add(picks, "white-chicken-chili"))        // four is the limit
+        picks = MealPrep.remove(picks, "salsa-chicken")
+        assertEquals(listOf(5, 5, 4), picks.map { it.meals })
+        // Lunch and dinner differ every day with two recipes, and each covers its share.
+        val menu = MealPrep.menu(10, MealPrep.add(MealPrep.add(emptyList(), "salsa-chicken"), "beef-and-broccoli"))
+        assertTrue(menu.chosen)
+        val days = java.time.DayOfWeek.entries
+        assertTrue(days.all { menu.recipeFor(MealSlot.LUNCH, it) != menu.recipeFor(MealSlot.DINNER, it) })
+        assertEquals(7, days.count { menu.recipeFor(MealSlot.LUNCH, it)?.id == "salsa-chicken" } +
+            days.count { menu.recipeFor(MealSlot.DINNER, it)?.id == "salsa-chicken" })
+        // Uneven splits still keep lunch and dinner apart when no recipe has more than 7 meals …
+        for (split in listOf(listOf(7, 4, 3), listOf(6, 5, 3), listOf(7, 6, 1), listOf(5, 3, 3, 3), listOf(4, 4, 3, 3))) {
+            val ids = listOf("salsa-chicken", "beef-and-broccoli", "quick-lasagna", "chicken-creole")
+            val m = MealPrep.menu(10, split.mapIndexed { i, n -> PrepPick(ids[i], n) })
+            assertTrue("$split", days.all { m.recipeFor(MealSlot.LUNCH, it) != m.recipeFor(MealSlot.DINNER, it) })
+            split.forEachIndexed { i, n ->
+                assertEquals(n, days.count { m.recipeFor(MealSlot.LUNCH, it)?.id == ids[i] } +
+                    days.count { m.recipeFor(MealSlot.DINNER, it)?.id == ids[i] })
+            }
+        }
+        // … and with 8 of 14 one day has to repeat (7 days, 8 meals).
+        val eight = MealPrep.menu(10, listOf(PrepPick("salsa-chicken", 8), PrepPick("beef-and-broccoli", 6)))
+        assertEquals(1, days.count { eight.recipeFor(MealSlot.LUNCH, it) == eight.recipeFor(MealSlot.DINNER, it) })
+        // Nothing picked (or a recipe id that no longer exists): the week falls back to the default menu.
+        assertFalse(MealPrep.menu(10, listOf(PrepPick("gone", 14))).chosen)
     }
 
     @Test fun shoppingListScalesTheRecipesForOneCookPerWeek() {
         val weekDays = Plan.weekDays(5)
-        val list = Nutrition.shoppingList(p, weekDays)
+        val menu = MealPrep.menu(5, null)
+        val list = MealPrep.shoppingList(p, weekDays, menu, emptyMap())
         assertEquals(list.size, list.map { it.key }.toSet().size)
         assertEquals(list.map { it.dept.ordinal }.sorted(), list.map { it.dept.ordinal })
-        // Every recipe batch covers 7 days of its meal.
-        for (b in Nutrition.prepBatches(5)) assertTrue(b.recipe.title, b.batches * b.recipe.servings >= 7 * b.forMeal.recipeServings)
-        val batches = Nutrition.prepBatches(5).associate { it.recipe.id to it.batches }
-        val week5Ids = batches.keys
-        if ("chicken-pepper-bake" in week5Ids) {
-            assertEquals(3.0, batches.getValue("chicken-pepper-bake"), 0.0)          // 14 cups needed / 5 per batch
-            assertTrue(list.any { it.label == "Boneless chicken breast" && it.amount.startsWith("3") })
+        // Every recipe batch covers its meals.
+        for (b in menu.batches) {
+            val per = b.portion?.servings ?: Nutrition.breakfast.recipeServings
+            assertTrue(b.recipe.title, b.batches * b.recipe.servings >= b.meals * per)
         }
-        assertEquals(listOf(4.0, 3.0), listOf(amountText(4.0), amountText(3.0)).map { it.toDouble() })
         assertEquals("2¼ lb", unitAmount(2.25, "lb"))
         assertEquals("1 cup", unitAmount(1.0, "cups"))
         assertEquals("2½ cans (15 oz)", unitAmount(2.5, "can (15 oz)"))
-        // One line per item: no "Oil" in both tsp and Tbsp, and whole counts for things bought whole — both menus.
+        assertEquals("3 cups chopped", unitAmount(3.0, "cup chopped"))
+        assertEquals("2 breasts", unitAmount(2.0, "breast"))
+        // One line per item, whole counts for things bought whole, and the recipes that need each item.
         assertEquals(list.size, list.map { it.label }.toSet().size)
-        val other = Nutrition.shoppingList(p, Plan.weekDays(6))
-        assertEquals(other.size, other.map { it.label }.toSet().size)
-        for (n in listOf("Onion, medium", "Garlic", "Carrot, large", "Green bell pepper")) {
-            list.firstOrNull { it.label == n }?.let { assertFalse(n, it.amount.contains("½")) }
-        }
+        val onions = list.first { it.label == "Onions" }
+        assertFalse(onions.amount, onions.amount.contains("½"))
+        assertTrue(list.first { it.label == "Cornstarch" }.forRecipes.isNotEmpty())
+        // Your edits carry into the list: drop the cornstarch, swap the chicken for thighs, add a lime.
+        val r = foodHeroRecipes.getValue("chicken-cabbage-stir-fry")
+        val cs = r.ingredients.indexOfFirst { it.item == "Cornstarch" }
+        val edit = RecipeEdit(
+            lines = mapOf(cs to IngredientEdit(1.0, "Tbsp", "Cornstarch", removed = true),
+                0 to IngredientEdit(1.5, "lb", "Chicken thighs (boneless)")),
+            added = listOf(RecipeIngredient("1 lime", 1.0, "", "Lime", Dept.PRODUCE)),
+        )
+        val edited = MealPrep.shoppingList(p, Plan.weekDays(5), MealPrep.menu(5, null), mapOf(r.id to edit))
+        assertTrue(edited.any { it.label == "Lime" })
+        assertTrue(edited.any { it.label == "Chicken thighs (boneless)" && it.amount.endsWith("lb") })
+        assertTrue(edited.none { it.label == "Cornstarch" })   // the stir-fry was the week's only use
+        assertTrue(r.cookLines(edit).first().edited)
+        assertEquals("1½ lb Chicken thighs (boneless)", r.cookLines(edit).first().text)
     }
 
     @Test fun noFishOrPorkAnywhere() {
-        val words = listOf("pork", "fish", "salmon", "tuna", "bacon", "ham ", "sausage")
-        for (m in Nutrition.meals + Nutrition.fuelOptions) {
-            val text = (m.items.map { it.food.usdaName + " " + it.label } + listOfNotNull(m.recipe?.title) +
-                m.recipe?.ingredients.orEmpty().map { it.line } + m.name).joinToString(" ")
+        val words = listOf("pork", "fish", "salmon", "tuna", "bacon", "ham ", "sausage", "shrimp")
+        for (r in foodHeroRecipes.values) {
+            val text = (listOf(r.title) + r.ingredients.map { it.line + " " + it.item }).joinToString(" ")
+            for (w in words) assertFalse("$w in ${r.title}", text.contains(w, ignoreCase = true))
+        }
+        for (m in Nutrition.fuelOptions + Nutrition.breakfast) {
+            val text = (m.items.map { it.food.usdaName + " " + it.label } + m.name).joinToString(" ")
             for (w in words) assertFalse("$w in ${m.name}", text.contains(w, ignoreCase = true))
         }
     }
 
     @Test fun theMenuActuallyDeliversTheDeficit() {
-        // Over every cutting day of the plan: what the menu provides (that week's four meals + fuel servings at 250 kcal)
-        // against maintenance. Rounding to whole fuel servings must not eat the deficit or deepen it.
-        val days = Plan.days.filter { it.date >= LocalDate.of(2026, 11, 16) && Nutrition.cuttingDay(it) }
-        var eaten = 0.0; var maintenance = 0.0; var protein = 0.0
-        for (d in days) {
-            val t = Nutrition.target(p, d)
-            val meals = MealSlot.entries.map { Nutrition.scheduled(it, d.week).macros }
-            eaten += meals.sumOf { it.kcal } + t.fuelServings * Nutrition.FUEL_KCAL
-            protein += meals.sumOf { it.protein }
-            maintenance += t.maintenanceKcal
+        // Over every cutting day of the plan: what the menu provides (that day's three meals + fuel servings at 250 kcal)
+        // against maintenance — with the default menus and with a deck pick. Rounding to whole fuel servings must not
+        // eat the deficit or deepen it.
+        for (picks in listOf(null, listOf(PrepPick("one-pan-spaghetti", 7), PrepPick("white-chicken-chili", 7)))) {
+            val days = Plan.days.filter { it.date >= LocalDate.of(2026, 11, 16) && Nutrition.cuttingDay(it) }
+            var eaten = 0.0; var maintenance = 0.0; var protein = 0.0
+            for (d in days) {
+                val menu = MealPrep.menu(d.week, picks)
+                val t = Nutrition.target(p, d, menu)
+                val meals = MealSlot.entries.map { menu.meal(it, d.date.dayOfWeek).macros }
+                eaten += meals.sumOf { it.kcal } + t.fuelServings * Nutrition.FUEL_KCAL
+                protein += meals.sumOf { it.protein }
+                maintenance += t.maintenanceKcal
+            }
+            val deficit = 1 - eaten / maintenance
+            assertTrue("deficit $deficit", deficit in 0.16..0.20)
+            assertTrue("protein ${protein / days.size}", protein / days.size >= 160)
         }
-        val deficit = 1 - eaten / maintenance
-        assertTrue("deficit $deficit", deficit in 0.16..0.20)
-        assertTrue("protein ${protein / days.size}", protein / days.size >= 165)
     }
 
     @Test fun weighInAdvice() {

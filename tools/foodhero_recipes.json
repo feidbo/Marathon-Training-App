@@ -1,323 +1,12 @@
 {
- "chicken-pepper-bake": {
-  "title": "Chicken Pepper Bake",
-  "url": "https://foodhero.org/recipes/chicken-pepper-bake",
-  "makes": "5 Cups",
-  "prep": "15 minutes",
-  "cook": "45 minutes",
-  "label": {
-   "servings": 5,
-   "size": "1 cup (253 g)",
-   "kcal": 280,
-   "fat": 9,
-   "carbs": 20,
-   "protein": 31
-  },
-  "label_image": "https://foodhero.org/sites/foodhero-prod/files/labels/ChickenPepperBakeNF20.png",
-  "ingredients": [
-   {
-    "line": "1 pound boneless chicken breast",
-    "amount": 1,
-    "unit": "lb",
-    "item": "Boneless chicken breast",
-    "dept": "MEAT"
-   },
-   {
-    "line": "2 bell peppers (any color)",
-    "amount": 2,
-    "unit": "",
-    "item": "Bell peppers",
-    "dept": "PRODUCE"
-   },
-   {
-    "line": "3 cups small potatoes",
-    "amount": 3,
-    "unit": "cups",
-    "item": "Small potatoes",
-    "dept": "PRODUCE"
-   },
-   {
-    "line": "2 Tablespoons oil",
-    "amount": 2,
-    "unit": "Tbsp",
-    "item": "Oil",
-    "dept": "PANTRY"
-   },
-   {
-    "line": "1 teaspoon Cajun seasoning (see Notes)",
-    "amount": 1,
-    "unit": "tsp",
-    "item": "Cajun seasoning",
-    "dept": "PANTRY"
-   },
-   {
-    "line": "1 teaspoon dry Italian herbs",
-    "amount": 1,
-    "unit": "tsp",
-    "item": "Dry Italian herbs",
-    "dept": "PANTRY"
-   },
-   {
-    "line": "⅛ teaspoon salt",
-    "amount": 0.125,
-    "unit": "tsp",
-    "item": "Salt",
-    "dept": "PANTRY"
-   },
-   {
-    "line": "¼ teaspoon black pepper",
-    "amount": 0.25,
-    "unit": "tsp",
-    "item": "Black pepper",
-    "dept": "PANTRY"
-   }
-  ],
-  "steps": [
-   "Wash hands with soap and water.",
-   "Rinse or scrub fresh vegetables under running water before preparing.",
-   "Preheat oven to 425 degrees F. Lightly grease a baking sheet.",
-   "Cut the chicken, peppers and potatoes into bite-sized pieces. Put into a large bowl. Wash hands, cutting board and knife after touching and cutting raw chicken.",
-   "Sprinkle chicken and vegetables with the rest of the ingredients. Stir to coat evenly.",
-   "Place the chicken and vegetables on the baking sheet. Roast for 35 to 45 minutes or until potatoes are soft and chicken is no longer pink. A food thermometer will read 165 degrees F when the chicken is done. Toss a couple times while roasting.",
-   "Refrigerate leftovers within 2 hours. Recipe adapted from Nutrition Matters."
-  ],
-  "notes": [
-   "Try with tofu, pork or beef instead of chicken.",
-   "Try Food Hero Creole or Soulful or Southern Seasonings",
-   "Roasting time will vary depending on size of pieces; smaller pieces will cook through sooner."
-  ]
- },
- "sweet-and-sour-chicken": {
-  "title": "Sweet and Sour Chicken",
-  "url": "https://foodhero.org/recipes/sweet-and-sour-chicken",
-  "makes": "6 Cups",
-  "prep": "20 minutes",
-  "cook": "30 minutes",
-  "label": {
-   "servings": 6,
-   "size": "1 cup (258 g)",
-   "kcal": 190,
-   "fat": 2.5,
-   "carbs": 23,
-   "protein": 19
-  },
-  "label_image": "https://foodhero.org/sites/foodhero-prod/files/labels/SweetAndSourChickenNF20.png",
-  "ingredients": [
-   {
-    "line": "1 can (8 ounces) unsweetened pineapple chunks",
-    "amount": 1,
-    "unit": "can (8 oz)",
-    "item": "Pineapple chunks, unsweetened",
-    "dept": "PANTRY"
-   },
-   {
-    "line": "1 pound skinless, boneless chicken breast, cut into 1-inch pieces",
-    "amount": 1,
-    "unit": "lb",
-    "item": "Boneless chicken breast",
-    "dept": "MEAT"
-   },
-   {
-    "line": "1 cup chicken broth (see Notes)",
-    "amount": 1,
-    "unit": "cup",
-    "item": "Chicken broth",
-    "dept": "PANTRY"
-   },
-   {
-    "line": "¼ cup rice wine vinegar",
-    "amount": 0.25,
-    "unit": "cup",
-    "item": "Rice wine vinegar",
-    "dept": "PANTRY"
-   },
-   {
-    "line": "¼ cup packed brown sugar",
-    "amount": 0.25,
-    "unit": "cup",
-    "item": "Brown sugar",
-    "dept": "PANTRY"
-   },
-   {
-    "line": "2 Tablespoons low-sodium soy sauce",
-    "amount": 2,
-    "unit": "Tbsp",
-    "item": "Low-sodium soy sauce",
-    "dept": "PANTRY"
-   },
-   {
-    "line": "1 clove garlic, minced, or ¼ teaspoon garlic powder",
-    "amount": 1,
-    "unit": "clove",
-    "item": "Garlic",
-    "dept": "PRODUCE"
-   },
-   {
-    "line": "1 cup celery",
-    "amount": 1,
-    "unit": "cup",
-    "item": "Celery",
-    "dept": "PRODUCE"
-   },
-   {
-    "line": "1 medium onion, cut in eighths",
-    "amount": 1,
-    "unit": "",
-    "item": "Onion, medium",
-    "dept": "PRODUCE"
-   },
-   {
-    "line": "1 green bell pepper, sliced into strips",
-    "amount": 1,
-    "unit": "",
-    "item": "Green bell pepper",
-    "dept": "PRODUCE"
-   },
-   {
-    "line": "1 large carrot, sliced diagonally ¼\" thick",
-    "amount": 1,
-    "unit": "",
-    "item": "Carrot, large",
-    "dept": "PRODUCE"
-   },
-   {
-    "line": "3 Tablespoons cornstarch",
-    "amount": 3,
-    "unit": "Tbsp",
-    "item": "Cornstarch",
-    "dept": "PANTRY"
-   },
-   {
-    "line": "¼ cup cold water",
-    "amount": null,
-    "unit": "",
-    "item": "(water)",
-    "dept": null
-   }
-  ],
-  "steps": [
-   "Wash hands with soap and water.",
-   "Rinse fresh vegetables under running water before preparing.",
-   "Drain pineapple and reserve juice.",
-   "Place chicken in a large skillet on low heat (250 degrees F in an electric skillet).",
-   "Add reserved pineapple juice, chicken broth, vinegar, brown sugar, soy sauce and garlic. Cover and simmer for 10 minutes or until chicken is no longer pink when cut.",
-   "Add vegetables and pineapple. Cook until vegetables are crisp-tender, about 5 minutes.",
-   "In a small bowl, combine cornstarch with water and stir until smooth. Slowly pour into hot mixture, stirring constantly until thickened, about 1 minute.",
-   "Refrigerate leftovers within 2 hours."
-  ],
-  "notes": [
-   "Serve over cooked rice or pasta.",
-   "Broth can be homemade, canned or made using bouillon. For each cup of broth use 1 cup very hot water and 1 teaspoon or 1 cube bouillon."
-  ]
- },
- "veggie-quiche-muffins": {
-  "title": "Veggie Quiche Muffins",
-  "url": "https://foodhero.org/recipes/veggie-quiche-muffins",
-  "makes": "12 muffins",
-  "prep": "10 minutes",
-  "cook": "45 minutes",
-  "label": {
-   "servings": 12,
-   "size": "1 muffin (104 g)",
-   "kcal": 110,
-   "fat": 4.5,
-   "carbs": 11,
-   "protein": 6
-  },
-  "label_image": "https://foodhero.org/sites/foodhero-prod/files/labels/VeggieQuicheMuffinNF20.png",
-  "ingredients": [
-   {
-    "line": "¾ cup shredded cheddar cheese",
-    "amount": 0.75,
-    "unit": "cup",
-    "item": "Shredded cheddar cheese",
-    "dept": "DAIRY"
-   },
-   {
-    "line": "1 cup chopped onion (any type)",
-    "amount": 1,
-    "unit": "cup",
-    "item": "Onion, chopped",
-    "dept": "PRODUCE"
-   },
-   {
-    "line": "1 cup chopped broccoli",
-    "amount": 1,
-    "unit": "cup",
-    "item": "Broccoli, chopped",
-    "dept": "PRODUCE"
-   },
-   {
-    "line": "1 cup diced tomato (fresh)",
-    "amount": 1,
-    "unit": "cup",
-    "item": "Tomato, diced",
-    "dept": "PRODUCE"
-   },
-   {
-    "line": "2 cups nonfat or 1% milk",
-    "amount": 2,
-    "unit": "cups",
-    "item": "Nonfat or 1% milk",
-    "dept": "DAIRY"
-   },
-   {
-    "line": "4 eggs",
-    "amount": 4,
-    "unit": "",
-    "item": "Eggs",
-    "dept": "DAIRY"
-   },
-   {
-    "line": "1 cup baking mix (for biscuits or pancakes)",
-    "amount": 1,
-    "unit": "cup",
-    "item": "Baking mix (biscuit or pancake)",
-    "dept": "PANTRY"
-   },
-   {
-    "line": "1 teaspoon Italian seasoning (or basil and oregano)",
-    "amount": 1,
-    "unit": "tsp",
-    "item": "Italian seasoning",
-    "dept": "PANTRY"
-   },
-   {
-    "line": "½ teaspoon salt",
-    "amount": 0.5,
-    "unit": "tsp",
-    "item": "Salt",
-    "dept": "PANTRY"
-   },
-   {
-    "line": "½ teaspoon pepper",
-    "amount": 0.5,
-    "unit": "tsp",
-    "item": "Black pepper",
-    "dept": "PANTRY"
-   }
-  ],
-  "steps": [
-   "Wash hands with soap and water.",
-   "Rinse fresh vegetables under running water before preparing.",
-   "Preheat oven to 375 degrees F. Lightly grease 12 muffin cups.",
-   "Sprinkle the cheese, onion, broccoli and tomato into the muffin cups.",
-   "Place remaining ingredients in a bowl and mix until smooth. Pour mixture over ingredients in the muffin cups.",
-   "Bake until golden brown or until a knife inserted into the center comes out clean, 35 to 40 minutes. Cool 5 minutes.",
-   "Refrigerate leftovers within 2 hours."
-  ],
-  "notes": [
-   "Try chopped zucchini or mushrooms as part of the vegetables.",
-   "Use any variety of cheese your family likes.",
-   "Bake in a pie pan instead of muffin cups (baking time will be longer)."
-  ]
- },
  "chicken-and-black-bean-salsa-burritos": {
   "title": "Chicken and Black Bean Salsa Burritos",
   "url": "https://foodhero.org/recipes/chicken-and-black-bean-salsa-burritos",
   "makes": "4 Burritos",
   "prep": "20 minutes",
   "cook": "30 minutes",
+  "style": "Tex-Mex & Latin",
+  "side": null,
   "label": {
    "servings": 8,
    "size": "½ burrito (161 g)",
@@ -354,20 +43,20 @@
     "amount": 0.25,
     "unit": "tsp",
     "item": "Ground cumin",
-    "dept": "PANTRY"
+    "dept": "SPICES"
    },
    {
     "line": "½ teaspoon salt, divided",
     "amount": 0.5,
     "unit": "tsp",
     "item": "Salt",
-    "dept": "PANTRY"
+    "dept": "SPICES"
    },
    {
     "line": "4 boneless, skinless chicken breasts",
     "amount": 4,
-    "unit": "",
-    "item": "Boneless, skinless chicken breasts",
+    "unit": "breast",
+    "item": "Chicken breast (boneless, skinless)",
     "dept": "MEAT"
    },
    {
@@ -375,27 +64,27 @@
     "amount": 0.25,
     "unit": "tsp",
     "item": "Chili powder",
-    "dept": "PANTRY"
+    "dept": "SPICES"
    },
    {
     "line": "¼ teaspoon black pepper",
     "amount": 0.25,
     "unit": "tsp",
     "item": "Black pepper",
-    "dept": "PANTRY"
+    "dept": "SPICES"
    },
    {
     "line": "1 cup shredded cheese (try cheddar, pepper jack, or Mexican blend)",
     "amount": 1,
     "unit": "cup",
-    "item": "Shredded cheese (cheddar, pepper jack or Mexican blend)",
+    "item": "Shredded cheese (cheddar or Mexican blend)",
     "dept": "DAIRY"
    },
    {
     "line": "4 (9-inch) flour tortillas",
     "amount": 4,
     "unit": "",
-    "item": "Flour tortillas, 9-inch",
+    "item": "Flour tortillas (9-inch)",
     "dept": "BAKERY"
    }
   ],
@@ -418,12 +107,1420 @@
    "Try adding cilantro on top for more flavor."
   ]
  },
+ "cheesy-polenta-pie": {
+  "title": "Cheesy Polenta Pie",
+  "url": "https://foodhero.org/recipes/cheesy-polenta-pie",
+  "makes": "12 Cups",
+  "prep": "30 minutes",
+  "cook": "30 minutes",
+  "style": "Tex-Mex & Latin",
+  "side": null,
+  "label": {
+   "servings": 8,
+   "size": "1½ cups (248 g)",
+   "kcal": 260,
+   "fat": 10,
+   "carbs": 28,
+   "protein": 15
+  },
+  "label_image": "https://foodhero.org/sites/foodhero-prod/files/labels/CheesyPolentaPieNF20.png",
+  "ingredients": [
+   {
+    "line": "FILLING",
+    "amount": null,
+    "unit": "",
+    "item": "",
+    "dept": null
+   },
+   {
+    "line": "½ pound lean ground beef (15% fat)",
+    "amount": 0.5,
+    "unit": "lb",
+    "item": "Lean ground beef (15% fat)",
+    "dept": "MEAT"
+   },
+   {
+    "line": "½ medium onion, chopped (about ½ cup)",
+    "amount": 0.5,
+    "unit": "",
+    "item": "Onions",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "1 can (15.5 ounces) kidney beans, drained and rinsed",
+    "amount": 1,
+    "unit": "can (15.5 oz)",
+    "item": "Kidney beans",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "1 can (14.5 ounces) diced tomatoes with juice",
+    "amount": 1,
+    "unit": "can (14.5 oz)",
+    "item": "Diced tomatoes",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "1 ½ cups corn (canned and drained, frozen, or fresh cooked)",
+    "amount": 1.5,
+    "unit": "cup",
+    "item": "Corn (frozen or canned)",
+    "dept": "FROZEN"
+   },
+   {
+    "line": "1 Tablespoon chili powder",
+    "amount": 1,
+    "unit": "Tbsp",
+    "item": "Chili powder",
+    "dept": "SPICES"
+   },
+   {
+    "line": "½ teaspoon cumin",
+    "amount": 0.5,
+    "unit": "tsp",
+    "item": "Cumin",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 teaspoon garlic powder or 4 cloves of garlic, minced",
+    "amount": 1,
+    "unit": "tsp",
+    "item": "Garlic powder",
+    "dept": "SPICES"
+   },
+   {
+    "line": "½ teaspoon oregano",
+    "amount": 0.5,
+    "unit": "tsp",
+    "item": "Oregano",
+    "dept": "SPICES"
+   },
+   {
+    "line": "½ teaspoon each salt and black pepper",
+    "amount": 0.5,
+    "unit": "tsp each",
+    "item": "Salt & black pepper",
+    "dept": "SPICES"
+   },
+   {
+    "line": "TOPPING",
+    "amount": null,
+    "unit": "",
+    "item": "",
+    "dept": null
+   },
+   {
+    "line": "1 cup yellow cornmeal",
+    "amount": 1,
+    "unit": "cup",
+    "item": "Yellow cornmeal",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "½ teaspoon salt",
+    "amount": 0.5,
+    "unit": "tsp",
+    "item": "Salt",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 teaspoon sugar",
+    "amount": 1,
+    "unit": "tsp",
+    "item": "Sugar",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 teaspoon chili powder",
+    "amount": 1,
+    "unit": "tsp",
+    "item": "Chili powder",
+    "dept": "SPICES"
+   },
+   {
+    "line": "2 ½ cups water",
+    "amount": null,
+    "unit": "",
+    "item": "",
+    "dept": null
+   },
+   {
+    "line": "1 cup grated cheddar cheese",
+    "amount": 1,
+    "unit": "cup",
+    "item": "Cheddar cheese (shredded)",
+    "dept": "DAIRY"
+   }
+  ],
+  "steps": [
+   "Wash hands with soap and water.",
+   "Rinse or scrub fresh vegetables under running water before preparing.",
+   "Brown meat and onion in a large skillet over medium-high heat (350 degrees F in an electric skillet). Drain fat (see Notes).",
+   "Add the rest of the filling ingredients.",
+   "Reduce heat to low (250 degrees F in an electric skillet) and cover the pan.",
+   "As the filling heats, mix cornmeal, salt, sugar and 1 teaspoon chili powder with water in a small saucepan.",
+   "Cook over medium heat, stirring constantly until thickened, about 2 minutes. Stir in cheese.",
+   "Spread topping over the filling.",
+   "Cover and cook over low heat, with lid slightly ajar, until topping is set, about 10 minutes.",
+   "Refrigerate leftovers within 2 hours."
+  ],
+  "notes": [
+   "Substitute 1-2 Tablespoons taco seasoning mix for the last 6 ingredients in the filling.",
+   "Cook your own dry beans. One can (15 ounces) is about 1 ½ to 1 ¾ cups drained beans.",
+   "One large ear of corn makes about 1 cup of cut corn.",
+   "Pour fat from cooked meat into a metal container. Let it cool, then dispose of it into a garbage can."
+  ]
+ },
+ "chicken-mole-mole-de-pollo": {
+  "title": "Chicken Mole",
+  "url": "https://foodhero.org/recipes/chicken-mole-mole-de-pollo",
+  "makes": "7 cups",
+  "prep": "20 minutes",
+  "cook": "45 minutes",
+  "style": "Tex-Mex & Latin",
+  "side": "Food Hero's note: make this a meal with a vegetable and grain or beans.",
+  "label": {
+   "servings": 7,
+   "size": "1 cup (265 g)",
+   "kcal": 180,
+   "fat": 6,
+   "carbs": 10,
+   "protein": 21
+  },
+  "label_image": "https://foodhero.org/sites/foodhero-prod/files/labels/ChickenMoleNF20.png",
+  "ingredients": [
+   {
+    "line": "1 whole chicken (3 to 4 pounds)",
+    "amount": 1,
+    "unit": "",
+    "item": "Whole chicken (3–4 lb)",
+    "dept": "MEAT"
+   },
+   {
+    "line": "1 onion, chopped",
+    "amount": 1,
+    "unit": "",
+    "item": "Onions",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "4 cloves garlic, chopped or 1 teaspoon garlic powder",
+    "amount": 4,
+    "unit": "clove",
+    "item": "Garlic",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "5 cups water, divided",
+    "amount": null,
+    "unit": "",
+    "item": "",
+    "dept": null
+   },
+   {
+    "line": "¼ cup chili powder or ground (see Notes)",
+    "amount": 0.25,
+    "unit": "cup",
+    "item": "Chili powder",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 teaspoon oregano",
+    "amount": 1,
+    "unit": "tsp",
+    "item": "Oregano",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 Tablespoon unsweetened cocoa powder (100% cacao)",
+    "amount": 1,
+    "unit": "Tbsp",
+    "item": "Unsweetened cocoa powder",
+    "dept": "SPICES"
+   },
+   {
+    "line": "½ cup all-purpose flour",
+    "amount": 0.5,
+    "unit": "cup",
+    "item": "All-purpose flour",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 Tablespoon sugar",
+    "amount": 1,
+    "unit": "Tbsp",
+    "item": "Sugar",
+    "dept": "SPICES"
+   },
+   {
+    "line": "½ teaspoon salt",
+    "amount": 0.5,
+    "unit": "tsp",
+    "item": "Salt",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 teaspoon black pepper",
+    "amount": 1,
+    "unit": "tsp",
+    "item": "Black pepper",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 Tablespoon peanut butter",
+    "amount": 1,
+    "unit": "Tbsp",
+    "item": "Peanut butter",
+    "dept": "PANTRY"
+   }
+  ],
+  "steps": [
+   "Wash hands with soap and water.",
+   "Rinse or scrub fresh vegetables under running water before preparing.",
+   "Remove whole chicken from packaging and remove organs from cavity. Do not rinse chicken; cooking will kill all bacteria.",
+   "Cut chicken into pieces: thighs, legs, breast, wings and back. Remove fat and skin from all but the wings and back. Save wings and back for making broth, if desired. Cut breast pieces in half.",
+   "Wash hands, cutting board and knife with soap and water after handling raw chicken.",
+   "In a large pot, put chicken pieces, onion, garlic cloves and 4 ½ cups of water. Bring to a boil, then turn heat to low and simmer for 30 minutes or until chicken is cooked through (165 degrees F using a food thermometer).",
+   "While chicken is cooking, mix chili powder, oregano, cocoa, flour, sugar, salt and pepper in a medium bowl. Add the remaining ½ cup of water and stir until smooth. Stir in peanut butter and set aside.",
+   "When chicken is cooked, move pieces from the broth to a large bowl.",
+   "Slowly add the seasoning mix to the pot, stirring to avoid lumps. Bring to a boil, then reduce the heat to medium-low. Cook for 15 minutes or longer until you like the flavor and thickness. Stir a few times.",
+   "While the sauce is cooking, add the chicken pieces back to the pot, or cut or shred the chicken into smaller pieces and add them to the pot. Cook until heated through.",
+   "Refrigerate leftovers within 2 hours."
+  ],
+  "notes": [
+   "Make this a meal with a vegetable and grain or beans of your choice. It is traditional to sprinkle sesame seeds on the top of the chicken and sauce.",
+   "Chili powder is often a mix of dried cayenne pepper, salt, oregano and cumin that is usually mild to medium spicy. Ground hot pepper can be made from any variety of dried hot pepper without other ingredients. Ancho, California, New Mexico and Colorado ground peppers have a mild flavor; cayenne and chile de arbol powders are spicier.",
+   "No whole chicken? Use uncooked chicken pieces (with or without bones), such as 7 chicken thighs or 2 chicken breasts. Remove extra fat and skin, then continue with step 5.",
+   "Want to use cooked chicken? Pour 4 ½ cups low-sodium chicken broth into a large pot. Add the seasoning mixture from step 6. Bring to a boil, then reduce the heat to medium-low (step 8). Add 3 ½ cups chopped or shredded cooked chicken (step 9)."
+  ]
+ },
+ "chicken-soup-with-tortilla": {
+  "title": "Chicken Soup with Tortilla",
+  "url": "https://foodhero.org/recipes/chicken-soup-with-tortilla",
+  "makes": "12 Cups",
+  "prep": "10 minutes",
+  "cook": "30 minutes",
+  "style": "Tex-Mex & Latin",
+  "side": null,
+  "label": {
+   "servings": 12,
+   "size": "1 cup (280 g)",
+   "kcal": 200,
+   "fat": 6,
+   "carbs": 22,
+   "protein": 15
+  },
+  "label_image": "https://foodhero.org/sites/foodhero-prod/files/labels/chickenenchiladasoupnf19_0.jpg",
+  "ingredients": [
+   {
+    "line": "2 teaspoons vegetable oil",
+    "amount": 2,
+    "unit": "tsp",
+    "item": "Vegetable oil",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 cup chopped onion (about 1 medium)",
+    "amount": 1,
+    "unit": "",
+    "item": "Onions",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "2 cloves garlic, minced or ½ teaspoon garlic powder",
+    "amount": 2,
+    "unit": "clove",
+    "item": "Garlic",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "1 teaspoon cumin",
+    "amount": 1,
+    "unit": "tsp",
+    "item": "Cumin",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 can (15 ounces) navy beans, drained and rinsed",
+    "amount": 1,
+    "unit": "can (15 oz)",
+    "item": "Navy beans",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "1 can (28 ounces) diced tomatoes with juice",
+    "amount": 1,
+    "unit": "can (28 oz)",
+    "item": "Diced tomatoes",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "4 cups low-sodium chicken broth (see Notes)",
+    "amount": 4,
+    "unit": "cup",
+    "item": "Low-sodium chicken broth",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "1 cup tomato sauce",
+    "amount": 1,
+    "unit": "cup",
+    "item": "Tomato sauce",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "2 cans (4 ounces each) chopped green chiles",
+    "amount": 2,
+    "unit": "can (4 oz)",
+    "item": "Chopped green chiles",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "2 teaspoons oregano",
+    "amount": 2,
+    "unit": "tsp",
+    "item": "Oregano",
+    "dept": "SPICES"
+   },
+   {
+    "line": "2 cups chopped cooked chicken",
+    "amount": 2,
+    "unit": "cup chopped",
+    "item": "Cooked chicken",
+    "dept": "MEAT"
+   },
+   {
+    "line": "½ cup chopped fresh cilantro",
+    "amount": 0.5,
+    "unit": "cup chopped",
+    "item": "Fresh cilantro",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "1 cup shredded cheese",
+    "amount": 1,
+    "unit": "cup",
+    "item": "Shredded cheese (cheddar or Mexican blend)",
+    "dept": "DAIRY"
+   },
+   {
+    "line": "10 corn tortillas",
+    "amount": 10,
+    "unit": "",
+    "item": "Corn tortillas",
+    "dept": "BAKERY"
+   }
+  ],
+  "steps": [
+   "Wash hands with soap and water.",
+   "Rinse or scrub fresh vegetables under running water before preparing.",
+   "In a large saucepan on medium heat, add oil and sauté onion until softened. Stir in garlic and cumin.",
+   "Add beans, tomatoes and broth. Heat to a boil, then reduce heat to simmer.",
+   "Stir in tomato sauce, chiles, oregano and chicken. Simmer 15 minutes.",
+   "When ready to serve, stir in cilantro and 1 cup cheese until melted. Serve tortilla strips on the side as soup toppings.",
+   "Refrigerate leftovers within 2 hours."
+  ],
+  "notes": [
+   "Broth can be made at home, purchased in a can or box, or made using bouillon. For each cup of broth use 1 cup very hot water and 1 teaspoon or 1 cube bouillon.",
+   "Cook your own dry beans. One can (15 ounces) is about 1 ½ to 1 ¾ cups drained beans.",
+   "To make tortilla strips, stack tortillas and cut in half. Cut each half-stack into thin strips. Spread strips on a baking sheet. Bake at 350 degrees F, tossing frequently, for 15 minutes or until crispy and starting to lightly brown."
+  ]
+ },
+ "potato-nachos": {
+  "title": "Potato Nachos",
+  "url": "https://foodhero.org/recipes/potato-nachos",
+  "makes": "5 cups",
+  "prep": "30 minutes",
+  "cook": "30 minutes",
+  "style": "Tex-Mex & Latin",
+  "side": null,
+  "label": {
+   "servings": 5,
+   "size": "1 cup (238 g)",
+   "kcal": 220,
+   "fat": 9,
+   "carbs": 21,
+   "protein": 14
+  },
+  "label_image": "https://foodhero.org/sites/foodhero-prod/files/labels/PotatoNachosNF20_0.png",
+  "ingredients": [
+   {
+    "line": "1 pound potatoes, skins on",
+    "amount": 1,
+    "unit": "lb",
+    "item": "Potatoes",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "2 teaspoons vegetable oil or cooking spray",
+    "amount": 2,
+    "unit": "tsp",
+    "item": "Vegetable oil",
+    "dept": "SPICES"
+   },
+   {
+    "line": "8 ounces lean ground turkey (15% fat or less)",
+    "amount": 0.5,
+    "unit": "lb",
+    "item": "Lean ground turkey",
+    "dept": "MEAT"
+   },
+   {
+    "line": "½ teaspoon chili powder",
+    "amount": 0.5,
+    "unit": "tsp",
+    "item": "Chili powder",
+    "dept": "SPICES"
+   },
+   {
+    "line": "½ cup shredded cheddar cheese",
+    "amount": 0.5,
+    "unit": "cup",
+    "item": "Cheddar cheese (shredded)",
+    "dept": "DAIRY"
+   },
+   {
+    "line": "1 cup shredded lettuce",
+    "amount": 1,
+    "unit": "cup shredded",
+    "item": "Lettuce",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "1 medium tomato, diced",
+    "amount": 1,
+    "unit": "",
+    "item": "Tomatoes (medium)",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "¾ cup peeled and diced cucumber",
+    "amount": 0.75,
+    "unit": "cup diced",
+    "item": "Cucumber",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "1 Tablespoon chopped cilantro",
+    "amount": 1,
+    "unit": "Tbsp chopped",
+    "item": "Fresh cilantro",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "¾ cup salsa (try Food Hero's Salsa Roja or Salsa Verde)",
+    "amount": 0.75,
+    "unit": "cup",
+    "item": "Salsa",
+    "dept": "PANTRY"
+   }
+  ],
+  "steps": [
+   "Wash hands with soap and water.",
+   "Rinse or scrub fresh vegetables under running water before preparing.",
+   "Slice potatoes into small circles about ¼ inch thick.",
+   "Lightly coat the potato slices with oil (or spray for 3 seconds with cooking spray).",
+   "Arrange slices on a baking sheet in a single layer. Bake in the oven at 450 degrees F for 25 to 30 minutes, depending on desired darkness.",
+   "Meanwhile, add ground turkey and chili powder to a skillet. Cook, stirring over medium heat (300 degrees F in an electric skillet) for 8 to10 minutes or until turkey browns.",
+   "Remove potatoes from the oven.",
+   "Transfer baked potatoes to an oven-safe dish. Top with turkey and sprinkle with cheese. Put back in the oven to melt the cheese, about 2 minutes.",
+   "Remove from oven and top with lettuce, tomato, cucumber, cilantro and salsa.",
+   "Refrigerate leftovers within 2 hours."
+  ],
+  "notes": [
+   "No ground turkey? Use beans, scrambled tofu or any ground meat or poultry.",
+   "Try other toppings, such as guacamole or reduced-fat sour cream or plain yogurt.",
+   "Try using Food Hero salsa recipes provided by the Latinx workgroup: Salsa Roja and Salsa Verde."
+  ]
+ },
+ "rice-chicken-and-vegetables": {
+  "title": "Rice with Chicken and Vegetables",
+  "url": "https://foodhero.org/recipes/rice-chicken-and-vegetables",
+  "makes": "7 cups",
+  "prep": "20 to 30 minutes",
+  "cook": "35 minutes",
+  "style": "Tex-Mex & Latin",
+  "side": null,
+  "label": {
+   "servings": 7,
+   "size": "1 cup (276 g)",
+   "kcal": 220,
+   "fat": 4.5,
+   "carbs": 29,
+   "protein": 17
+  },
+  "label_image": "https://foodhero.org/sites/foodhero-prod/files/labels/ArrozconPolloyVegetales%28ChickenwithRiceandVegetablesNF20.png",
+  "ingredients": [
+   {
+    "line": "1 Tablespoon vegetable oil",
+    "amount": 1,
+    "unit": "Tbsp",
+    "item": "Vegetable oil",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 cup chopped onion",
+    "amount": 1,
+    "unit": "",
+    "item": "Onions",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "1 pound boneless, skinless chicken breast, cut into bite-sized pieces",
+    "amount": 1,
+    "unit": "lb",
+    "item": "Chicken breast (boneless, skinless)",
+    "dept": "MEAT"
+   },
+   {
+    "line": "3 cloves garlic, minced or ¾ teaspoon garlic powder",
+    "amount": 3,
+    "unit": "clove",
+    "item": "Garlic",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "2 Tablespoons minced jalapeño pepper",
+    "amount": 2,
+    "unit": "Tbsp minced",
+    "item": "Jalapeño pepper",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "1 ½ cups chopped bell pepper",
+    "amount": 1.5,
+    "unit": "cup chopped",
+    "item": "Bell peppers",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "3 cups (28-oz can) diced or crushed tomatoes, including juice",
+    "amount": 1,
+    "unit": "can (28 oz)",
+    "item": "Diced or crushed tomatoes",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "½ cup corn or other vegetables (fresh, frozen, or canned, drained and rinsed)",
+    "amount": 0.5,
+    "unit": "cup",
+    "item": "Corn (frozen or canned)",
+    "dept": "FROZEN"
+   },
+   {
+    "line": "1 ½ teaspoon cumin",
+    "amount": 1.5,
+    "unit": "tsp",
+    "item": "Cumin",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 teaspoon chili powder",
+    "amount": 1,
+    "unit": "tsp",
+    "item": "Chili powder",
+    "dept": "SPICES"
+   },
+   {
+    "line": "¼ teaspoon salt",
+    "amount": 0.25,
+    "unit": "tsp",
+    "item": "Salt",
+    "dept": "SPICES"
+   },
+   {
+    "line": "2 cups cooked brown rice",
+    "amount": 2,
+    "unit": "cup cooked",
+    "item": "Brown rice",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "⅓ cup chopped fresh cilantro",
+    "amount": 0.3333,
+    "unit": "cup chopped",
+    "item": "Fresh cilantro",
+    "dept": "PRODUCE"
+   }
+  ],
+  "steps": [
+   "Wash hands with soap and water.",
+   "Rinse or scrub fresh vegetables under running water before preparing.",
+   "In a large skillet, saute onion in oil over medium heat until softened, about 5 minutes. Add chicken and cook until no longer pink, about 10 minutes.",
+   "Add garlic, jalapeño pepper and bell pepper and stir until softened, about 5 minutes. Add remaining vegetables, cumin, chili powder and salt. Simmer until heated through and vegetables are cooked.",
+   "Add cooked rice (or serve over rice) and sprinkle cilantro over the top before serving.",
+   "Refrigerate leftovers within 2 hours."
+  ],
+  "notes": [
+   "Add ½ cup shredded mozzarella cheese over the top with cilantro before serving.",
+   "Use 4 cups chopped fresh tomatoes instead of canned."
+  ]
+ },
+ "salsa-chicken": {
+  "title": "Salsa Chicken",
+  "url": "https://foodhero.org/recipes/salsa-chicken",
+  "makes": "6 cups",
+  "prep": "5 minutes",
+  "cook": "6 to 8 hours",
+  "style": "Tex-Mex & Latin",
+  "side": null,
+  "label": {
+   "servings": 12,
+   "size": "½ cup (109 g)",
+   "kcal": 110,
+   "fat": 3.5,
+   "carbs": 3,
+   "protein": 16
+  },
+  "label_image": "https://foodhero.org/sites/foodhero-prod/files/labels/SalsaChickenNF20.png",
+  "ingredients": [
+   {
+    "line": "2 pounds boneless, skinless chicken (try a mix of dark and light pieces)",
+    "amount": 2,
+    "unit": "lb",
+    "item": "Chicken, boneless & skinless (breasts or thighs)",
+    "dept": "MEAT"
+   },
+   {
+    "line": "2 cups salsa (any type, red or green; see Notes)",
+    "amount": 2,
+    "unit": "cup",
+    "item": "Salsa",
+    "dept": "PANTRY"
+   }
+  ],
+  "steps": [
+   "Wash hands with soap and water.",
+   "Place chicken in the slow cooker. Pour salsa over chicken and stir until pieces are coated.",
+   "Place lid on slow cooker. Cook on HIGH for 4 hours or on LOW for 6 to 8 hours. When ready, the chicken will fall apart easily.",
+   "Shred the chicken with 2 forks while in the slow cooker. Stir until mixed well.",
+   "Serve right away, refrigerate for up to 4 days or freeze for up to 6 months."
+  ],
+  "notes": [
+   "Try Food Hero Quick Tomato Salsa, Salsa Roja or Salsa Verde.",
+   "For different flavors, use 1 cup of broth (any type) with seasonings of your choice, such as onion powder, garlic powder, salt and pepper."
+  ]
+ },
+ "spicy-rice-and-ground-beef-casserole": {
+  "title": "Spicy Rice and Ground Beef Casserole",
+  "url": "https://foodhero.org/recipes/spicy-rice-and-ground-beef-casserole",
+  "makes": "8 cups",
+  "prep": "10 minutes",
+  "cook": "45 minutes",
+  "style": "Tex-Mex & Latin",
+  "side": null,
+  "label": {
+   "servings": 8,
+   "size": "1 cup (258 g)",
+   "kcal": 240,
+   "fat": 9,
+   "carbs": 26,
+   "protein": 15
+  },
+  "label_image": "https://foodhero.org/sites/foodhero-prod/files/labels/SpicyRiceCasseroleNF20.png",
+  "ingredients": [
+   {
+    "line": "1 pound lean ground beef (15% fat)",
+    "amount": 1,
+    "unit": "lb",
+    "item": "Lean ground beef (15% fat)",
+    "dept": "MEAT"
+   },
+   {
+    "line": "1 medium onion, chopped",
+    "amount": 1,
+    "unit": "",
+    "item": "Onions",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "1 small bell pepper or jalapeño pepper, chopped",
+    "amount": 1,
+    "unit": "",
+    "item": "Bell pepper (small) or jalapeño",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "1 cup rice, uncooked",
+    "amount": 1,
+    "unit": "cup",
+    "item": "White rice (uncooked)",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "2 cups chopped tomato, fresh or canned, with juice",
+    "amount": 2,
+    "unit": "cup chopped",
+    "item": "Tomatoes (fresh or canned)",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "2 cups water",
+    "amount": null,
+    "unit": "",
+    "item": "",
+    "dept": null
+   },
+   {
+    "line": "1 Tablespoon chili powder (or more to taste)",
+    "amount": 1,
+    "unit": "Tbsp",
+    "item": "Chili powder",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 Tablespoon oregano",
+    "amount": 1,
+    "unit": "Tbsp",
+    "item": "Oregano",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 teaspoon salt",
+    "amount": 1,
+    "unit": "tsp",
+    "item": "Salt",
+    "dept": "SPICES"
+   },
+   {
+    "line": "½ cup (2 ounces) shredded cheddar cheese",
+    "amount": 0.5,
+    "unit": "cup",
+    "item": "Cheddar cheese (shredded)",
+    "dept": "DAIRY"
+   }
+  ],
+  "steps": [
+   "Wash hands with soap and water.",
+   "Rinse or scrub fresh vegetables under running water before preparing.",
+   "Brown meat in a large skillet over medium-high heat (350 degrees F in an electric skillet). Drain fat (see Notes).",
+   "Add onion and peppers and cook for 8 to 10 minutes until vegetables are soft.",
+   "Add rice, tomato, 2 cups water, and spices. Mix well and bring to a boil.",
+   "Reduce heat to medium low, cover and simmer for 20 minutes. Add more water if needed.",
+   "Sprinkle with cheese and serve.",
+   "Refrigerate leftovers within 2 hours."
+  ],
+  "notes": [
+   "Try brown rice and simmer for 10 more minutes.",
+   "If using instant rice, reduce water to 1 cup.",
+   "Try ground turkey in place of beef.",
+   "Try adding cilantro on top for more flavor.",
+   "Pour fat from cooked meat into a metal container. Let it cool, then dispose of it in a garbage can."
+  ]
+ },
+ "tasty-hamburger-skillet": {
+  "title": "Tasty Hamburger Skillet",
+  "url": "https://foodhero.org/recipes/tasty-hamburger-skillet",
+  "makes": "9 cups",
+  "prep": "10 minutes",
+  "cook": "30 minutes",
+  "style": "Tex-Mex & Latin",
+  "side": null,
+  "label": {
+   "servings": 9,
+   "size": "1 cup (246 g)",
+   "kcal": 280,
+   "fat": 8,
+   "carbs": 36,
+   "protein": 16
+  },
+  "label_image": "https://foodhero.org/sites/foodhero-prod/files/labels/TastyHamburgerSkilletNF20.png",
+  "ingredients": [
+   {
+    "line": "1 pound lean ground beef (15% fat or less)",
+    "amount": 1,
+    "unit": "lb",
+    "item": "Lean ground beef (15% fat)",
+    "dept": "MEAT"
+   },
+   {
+    "line": "⅓ cup chopped onion",
+    "amount": 0.3333,
+    "unit": "",
+    "item": "Onions",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "⅓ cup chopped green bell pepper",
+    "amount": 0.3333,
+    "unit": "cup chopped",
+    "item": "Green bell peppers",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "2 cups water",
+    "amount": null,
+    "unit": "",
+    "item": "",
+    "dept": null
+   },
+   {
+    "line": "1 cup white rice, uncooked",
+    "amount": 1,
+    "unit": "cup",
+    "item": "White rice (uncooked)",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "1 teaspoon garlic powder or 4 cloves garlic, minced",
+    "amount": 1,
+    "unit": "tsp",
+    "item": "Garlic powder",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 Tablespoon chili powder",
+    "amount": 1,
+    "unit": "Tbsp",
+    "item": "Chili powder",
+    "dept": "SPICES"
+   },
+   {
+    "line": "¼ teaspoon salt",
+    "amount": 0.25,
+    "unit": "tsp",
+    "item": "Salt",
+    "dept": "SPICES"
+   },
+   {
+    "line": "¼ teaspoon black pepper",
+    "amount": 0.25,
+    "unit": "tsp",
+    "item": "Black pepper",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 can (15 ounces) diced tomatoes with juice",
+    "amount": 1,
+    "unit": "can (15 oz)",
+    "item": "Diced tomatoes",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "1 ½ cups corn (canned and drained, frozen, or fresh cooked)",
+    "amount": 1.5,
+    "unit": "cup",
+    "item": "Corn (frozen or canned)",
+    "dept": "FROZEN"
+   },
+   {
+    "line": "1 can (15 ounces) red kidney beans, drained and rinsed",
+    "amount": 1,
+    "unit": "can (15 oz)",
+    "item": "Kidney beans",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "½ cup grated cheddar cheese",
+    "amount": 0.5,
+    "unit": "cup",
+    "item": "Cheddar cheese (shredded)",
+    "dept": "DAIRY"
+   }
+  ],
+  "steps": [
+   "Wash hands with soap and water.",
+   "Rinse fresh vegetables under running water before preparing.",
+   "Cook ground beef, onion and green bell pepper in large skillet over medium heat (300 degrees F in an electric skillet) until hamburger is no longer pink. Drain excess fat from pan (see Notes).",
+   "Add water, rice, garlic powder, chili powder, salt, black pepper, tomatoes with juice, corn and beans.",
+   "Cover the pan and cook for about 20 minutes or until rice is soft.",
+   "Remove from heat, sprinkle with grated cheese and serve hot.",
+   "Refrigerate leftovers within 2 hours."
+  ],
+  "notes": [
+   "Garnish this dish with a tablespoon of low-fat sour cream.",
+   "Flavor boosters: green chiles, jalapeño peppers, more garlic, and other seasonings.",
+   "Make extra! Leftovers make a great filling for tacos, burritos, filling for stuffed bell peppers, or as a topping for baked potatoes.",
+   "Use whole grains! Use brown rice instead of white rice and increase cooking time to 45 minutes or until rice is cooked.",
+   "Cook your own dry beans. One can (15 ounces) is about 1 ½ to 1 ¾ cups drained beans.",
+   "Pour fat from cooked meat into a metal container. Let it cool, then dispose of it in a garbage can."
+  ]
+ },
+ "turkey-pumpkin-chili": {
+  "title": "Turkey Pumpkin Chili",
+  "url": "https://foodhero.org/recipes/turkey-pumpkin-chili",
+  "makes": "10 cups",
+  "prep": "5 minutes",
+  "cook": "90 minutes",
+  "style": "Tex-Mex & Latin",
+  "side": null,
+  "label": {
+   "servings": 10,
+   "size": "1 cup (295 g)",
+   "kcal": 240,
+   "fat": 7,
+   "carbs": 29,
+   "protein": 15
+  },
+  "label_image": "https://foodhero.org/sites/foodhero-prod/files/labels/TurkeyPumpkinChiliNF20.png",
+  "ingredients": [
+   {
+    "line": "1 teaspoon vegetable oil",
+    "amount": 1,
+    "unit": "tsp",
+    "item": "Vegetable oil",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 pound lean ground turkey (15% fat)",
+    "amount": 1,
+    "unit": "lb",
+    "item": "Lean ground turkey",
+    "dept": "MEAT"
+   },
+   {
+    "line": "⅔ cup chopped onion (about ½ medium onion)",
+    "amount": 0.5,
+    "unit": "",
+    "item": "Onions",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "½ cup chopped green pepper (about 1 small pepper)",
+    "amount": 1,
+    "unit": "",
+    "item": "Green bell peppers",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "2 cloves garlic, minced or ½ teaspoon garlic powder",
+    "amount": 2,
+    "unit": "clove",
+    "item": "Garlic",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "1 can (15 ounces) kidney beans, drained and rinsed",
+    "amount": 1,
+    "unit": "can (15 oz)",
+    "item": "Kidney beans",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "1 can (15 ounces ) great northern beans, drained and rinsed",
+    "amount": 1,
+    "unit": "can (15 oz)",
+    "item": "Great northern beans",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "1 can (16 ounces) pumpkin",
+    "amount": 1,
+    "unit": "can (16 oz)",
+    "item": "Pumpkin (canned)",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "1 can (15 ounces) crushed tomatoes",
+    "amount": 1,
+    "unit": "can (15 oz)",
+    "item": "Crushed tomatoes",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "1 can (15 ounces) low-sodium broth",
+    "amount": 1,
+    "unit": "can (15 oz)",
+    "item": "Low-sodium broth (any type)",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "½ cup water",
+    "amount": null,
+    "unit": "",
+    "item": "",
+    "dept": null
+   },
+   {
+    "line": "2 Tablespoons packed brown sugar (optional)",
+    "amount": 2,
+    "unit": "Tbsp",
+    "item": "Brown sugar",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 package taco seasoning mix (1.25 ounces)",
+    "amount": 1,
+    "unit": "package (1.25 oz)",
+    "item": "Taco seasoning mix",
+    "dept": "SPICES"
+   },
+   {
+    "line": "To make gluten-free, choose gluten-free options for broth and taco seasoning.",
+    "amount": null,
+    "unit": "",
+    "item": "",
+    "dept": null
+   }
+  ],
+  "steps": [
+   "Wash hands with soap and water.",
+   "Rinse fresh vegetables under running water before preparing.",
+   "In a large saucepan, heat oil on medium heat.",
+   "Add ground turkey, onion, green pepper and garlic.",
+   "Cook and stir, breaking meat apart until it is brown and vegetables are tender.",
+   "Stir in the beans, pumpkin, tomatoes, broth, water, brown sugar and taco seasoning.",
+   "Bring to a boil. Reduce heat, then cover and simmer for 1 hour.",
+   "Refrigerate leftovers within 2 hours."
+  ],
+  "notes": [
+   "Broth can be made at home, purchased in a can or box, or made using bouillon. For each cup of broth use 1 cup very hot water and 1 teaspoon or 1 cube of bouillon.",
+   "Use leftover turkey cut in bite-size pieces instead of ground turkey. Sauté the vegetables, then add the turkey with the other ingredients.",
+   "No Taco Seasoning? Mix together 1 Tablespoon chili powder and 1 teaspoon each cumin and oregano. Add some red pepper flakes if you like it spicier.",
+   "This recipe can be made in a 5-quart or larger slow cooker for extra convenience. Put cooked ground turkey mixture and all other ingredients into the cooker, cover and cook on LOW for 7 to 9 hours or on HIGH for 4 to 5 hours."
+  ]
+ },
+ "white-chicken-chili": {
+  "title": "White Chicken Chili",
+  "url": "https://foodhero.org/recipes/white-chicken-chili",
+  "makes": "8 cups",
+  "prep": "20 minutes",
+  "cook": "30 minutes",
+  "style": "Tex-Mex & Latin",
+  "side": null,
+  "label": {
+   "servings": 8,
+   "size": "1 cup (307 g)",
+   "kcal": 300,
+   "fat": 10,
+   "carbs": 30,
+   "protein": 23
+  },
+  "label_image": "https://foodhero.org/sites/foodhero-prod/files/labels/WhiteChickenChiliNF20.png",
+  "ingredients": [
+   {
+    "line": "1 Tablespoon vegetable oil",
+    "amount": 1,
+    "unit": "Tbsp",
+    "item": "Vegetable oil",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 pound boneless, skinless chicken breast, cut to bite-size pieces",
+    "amount": 1,
+    "unit": "lb",
+    "item": "Chicken breast (boneless, skinless)",
+    "dept": "MEAT"
+   },
+   {
+    "line": "1 onion, chopped",
+    "amount": 1,
+    "unit": "",
+    "item": "Onions",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "1 ½ teaspoons garlic powder or 6 cloves garlic, minced",
+    "amount": 1.5,
+    "unit": "tsp",
+    "item": "Garlic powder",
+    "dept": "SPICES"
+   },
+   {
+    "line": "2 cans (15.5 ounces each) white beans, drained and rinsed",
+    "amount": 2,
+    "unit": "can (15.5 oz)",
+    "item": "White beans",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "2 cups (or 14.5 ounce can) low-sodium chicken broth",
+    "amount": 2,
+    "unit": "cup",
+    "item": "Low-sodium chicken broth",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "2 cans (4 ounces each) chopped green chiles",
+    "amount": 2,
+    "unit": "can (4 oz)",
+    "item": "Chopped green chiles",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "1 teaspoon cumin",
+    "amount": 1,
+    "unit": "tsp",
+    "item": "Cumin",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 teaspoon oregano",
+    "amount": 1,
+    "unit": "tsp",
+    "item": "Oregano",
+    "dept": "SPICES"
+   },
+   {
+    "line": "½ teaspoon black pepper",
+    "amount": 0.5,
+    "unit": "tsp",
+    "item": "Black pepper",
+    "dept": "SPICES"
+   },
+   {
+    "line": "¼ teaspoon cayenne pepper or chili powder (optional)",
+    "amount": 0.25,
+    "unit": "tsp",
+    "item": "Cayenne pepper",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 cup low-fat sour cream or plain yogurt",
+    "amount": 1,
+    "unit": "cup",
+    "item": "Light sour cream or plain yogurt",
+    "dept": "DAIRY"
+   },
+   {
+    "line": "½ cup nonfat or 1% milk",
+    "amount": 0.5,
+    "unit": "cup",
+    "item": "Milk (nonfat or 1%)",
+    "dept": "DAIRY"
+   }
+  ],
+  "steps": [
+   "Wash hands with soap and water.",
+   "In a large saucepan, heat oil on medium heat. Sauté the chicken, onion and garlic until chicken is no longer pink.",
+   "Add the beans, broth, chiles and seasonings.",
+   "Bring to a boil. Reduce heat and simmer uncovered for 30 minutes.",
+   "Remove from the heat and let cool for about a minute. Stir in sour cream and milk.",
+   "Refrigerate leftovers within 2 hours."
+  ],
+  "notes": [
+   "Broth can be made at home, purchased in a can or box, or made using bouillon. For each cup of broth use 1 cup very hot water and 1 teaspoon or 1 cube of bouillon.",
+   "Instead of chicken use turkey or another 2 cups of cooked beans.",
+   "Cook your own dry beans. One can (15 ounces) is about 1 ½ to 1 ¾ cups drained beans.",
+   "Serve with hot sauce or black pepper.",
+   "Try adding cilantro on top for more flavor."
+  ]
+ },
+ "vegetable-and-beef-skillet-meal": {
+  "title": "Vegetable and Beef Skillet Meal",
+  "url": "https://foodhero.org/recipes/vegetable-and-beef-skillet-meal",
+  "makes": "8 cups",
+  "prep": "10 minutes",
+  "cook": "45 minutes",
+  "style": "Tex-Mex & Latin",
+  "side": null,
+  "label": {
+   "servings": 8,
+   "size": "1 cup (190 g)",
+   "kcal": 210,
+   "fat": 7,
+   "carbs": 25,
+   "protein": 11
+  },
+  "label_image": "https://foodhero.org/sites/foodhero-prod/files/labels/MexicanVegetable%26BeefSkilletMealNF20.png",
+  "ingredients": [
+   {
+    "line": "½ pound lean ground beef (15% fat)",
+    "amount": 0.5,
+    "unit": "lb",
+    "item": "Lean ground beef (15% fat)",
+    "dept": "MEAT"
+   },
+   {
+    "line": "¾ cup chopped onion",
+    "amount": 0.75,
+    "unit": "",
+    "item": "Onions",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "1 cup uncooked white rice",
+    "amount": 1,
+    "unit": "cup",
+    "item": "White rice (uncooked)",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "1 can (15 ounces) diced tomatoes (about 2 medium fresh tomatoes)",
+    "amount": 1,
+    "unit": "can (15 oz)",
+    "item": "Diced tomatoes",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "1 ½ cups vegetables (try any mix of fresh, frozen or canned, such as zucchini, bell pepper, broccoli, corn, cauliflower)",
+    "amount": 1.5,
+    "unit": "cup",
+    "item": "Mixed vegetables (fresh or frozen)",
+    "dept": "FROZEN"
+   },
+   {
+    "line": "1 ¾ cups water",
+    "amount": null,
+    "unit": "",
+    "item": "",
+    "dept": null
+   },
+   {
+    "line": "1 ½ teaspoons chili powder",
+    "amount": 1.5,
+    "unit": "tsp",
+    "item": "Chili powder",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 Tablespoon oregano",
+    "amount": 1,
+    "unit": "Tbsp",
+    "item": "Oregano",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 teaspoon salt",
+    "amount": 1,
+    "unit": "tsp",
+    "item": "Salt",
+    "dept": "SPICES"
+   },
+   {
+    "line": "½ cup (2 ounces) shredded cheese",
+    "amount": 0.5,
+    "unit": "cup",
+    "item": "Shredded cheese (cheddar or Mexican blend)",
+    "dept": "DAIRY"
+   }
+  ],
+  "steps": [
+   "Wash hands with soap and water",
+   "Rinse or scrub fresh vegetables under running water before preparing.",
+   "Cook beef in a large skillet over medium-high heat (350 degrees F in an electric skillet) until no longer pink. Drain fat (see Notes).",
+   "Add onion and cook until soft, about 3 to 5 minutes.",
+   "Add rice, tomatoes, vegetables, water, and spices. Stir and bring to a boil.",
+   "Reduce heat to medium-low (250 degrees F in an electric skillet). Cover, and simmer for 20 minutes or until rice is cooked. Add more water if needed.",
+   "Remove from heat. Sprinkle with cheese and cover for 1 to 2 minutes to allow cheese to melt. Serve warm.",
+   "Refrigerate leftovers within 2 hours."
+  ],
+  "notes": [
+   "Try brown rice and simmer for 20 more minutes.",
+   "Try ground turkey or 1 ½ cups of cooked beans (a 15-ounce can, drained and rinsed) in place of beef.",
+   "For extra flavor, in step 3 add ¼ teaspoon pepper and 1 teaspoon garlic powder or 4 cloves of minced garlic.",
+   "No oregano? Try chopped cilantro.",
+   "Pour fat from cooked meat into a metal container. Let it cool, then dispose of it in a garbage can."
+  ]
+ },
+ "beef-and-broccoli": {
+  "title": "Beef and Broccoli",
+  "url": "https://foodhero.org/recipes/beef-and-broccoli",
+  "makes": "7 Cups",
+  "prep": "15 minutes",
+  "cook": "30 minutes",
+  "style": "Asian-style",
+  "side": null,
+  "label": {
+   "servings": 7,
+   "size": "1 cup (178 g)",
+   "kcal": 210,
+   "fat": 7,
+   "carbs": 23,
+   "protein": 13
+  },
+  "label_image": "https://foodhero.org/sites/foodhero-prod/files/labels/BeefandBroccoliNF20.png",
+  "ingredients": [
+   {
+    "line": "¾ pound lean ground beef",
+    "amount": 0.75,
+    "unit": "lb",
+    "item": "Lean ground beef (15% fat)",
+    "dept": "MEAT"
+   },
+   {
+    "line": "¼ teaspoon ground ginger",
+    "amount": 0.25,
+    "unit": "tsp",
+    "item": "Ground ginger",
+    "dept": "SPICES"
+   },
+   {
+    "line": "¾ teaspoon garlic powder",
+    "amount": 0.75,
+    "unit": "tsp",
+    "item": "Garlic powder",
+    "dept": "SPICES"
+   },
+   {
+    "line": "2 Tablespoons packed brown sugar",
+    "amount": 2,
+    "unit": "Tbsp",
+    "item": "Brown sugar",
+    "dept": "SPICES"
+   },
+   {
+    "line": "¼ cup low-sodium soy sauce",
+    "amount": 0.25,
+    "unit": "cup",
+    "item": "Low-sodium soy sauce",
+    "dept": "SPICES"
+   },
+   {
+    "line": "2 teaspoons cornstarch",
+    "amount": 2,
+    "unit": "tsp",
+    "item": "Cornstarch",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 Tablespoon sesame oil",
+    "amount": 1,
+    "unit": "Tbsp",
+    "item": "Sesame oil",
+    "dept": "SPICES"
+   },
+   {
+    "line": "¼ teaspoon red pepper flakes",
+    "amount": 0.25,
+    "unit": "tsp",
+    "item": "Red pepper flakes",
+    "dept": "SPICES"
+   },
+   {
+    "line": "½ cup water",
+    "amount": null,
+    "unit": "",
+    "item": "",
+    "dept": null
+   },
+   {
+    "line": "4 cups chopped broccoli (fresh or frozen)",
+    "amount": 4,
+    "unit": "cup chopped",
+    "item": "Broccoli (fresh or frozen)",
+    "dept": "FROZEN"
+   },
+   {
+    "line": "3 cups cooked bulgur",
+    "amount": 3,
+    "unit": "cup cooked",
+    "item": "Bulgur",
+    "dept": "PANTRY"
+   }
+  ],
+  "steps": [
+   "Wash hands with soap and water.",
+   "Rinse fresh vegetables under running water before preparing.",
+   "Cook beef, ginger and garlic powder in a skillet over medium-high heat (325 degrees F in an electric skillet) until meat is browned.",
+   "In a medium bowl, mix sugar, soy sauce, cornstarch, sesame oil, pepper flakes and water.",
+   "Add sauce to beef and cook for 5 minutes. Add broccoli and cook until tender.",
+   "Serve over cooked bulgur.",
+   "Refrigerate leftovers within 2 hours."
+  ],
+  "notes": [
+   "Try Food Hero Baked Tofu instead of beef.",
+   "No bulgur? Use brown rice or another whole grain."
+  ]
+ },
  "chicken-cabbage-stir-fry": {
   "title": "Chicken Cabbage Stir-Fry",
   "url": "https://foodhero.org/recipes/chicken-cabbage-stir-fry",
   "makes": "6 Cups",
   "prep": "15 minutes",
   "cook": "20 minutes",
+  "style": "Asian-style",
+  "side": "Added by the app: the stir-fry has almost no carbohydrate of its own.",
   "label": {
    "servings": 6,
    "size": "1 cup (125 g)",
@@ -437,16 +1534,16 @@
    {
     "line": "3 chicken breast halves, cut into strips",
     "amount": 3,
-    "unit": "",
-    "item": "Chicken breast halves",
+    "unit": "breast",
+    "item": "Chicken breast (boneless, skinless)",
     "dept": "MEAT"
    },
    {
-    "line": "1 teaspoon oil",
+    "line": "1 teaspoon vegetable oil",
     "amount": 1,
     "unit": "tsp",
-    "item": "Oil",
-    "dept": "PANTRY"
+    "item": "Vegetable oil",
+    "dept": "SPICES"
    },
    {
     "line": "3 cups shredded green cabbage (½ head)",
@@ -460,35 +1557,35 @@
     "amount": 1,
     "unit": "Tbsp",
     "item": "Cornstarch",
-    "dept": "PANTRY"
+    "dept": "SPICES"
    },
    {
     "line": "½ teaspoon ground ginger",
     "amount": 0.5,
     "unit": "tsp",
     "item": "Ground ginger",
-    "dept": "PANTRY"
+    "dept": "SPICES"
    },
    {
     "line": "¼ teaspoon garlic powder or 1 clove garlic, finely chopped",
     "amount": 0.25,
     "unit": "tsp",
     "item": "Garlic powder",
-    "dept": "PANTRY"
+    "dept": "SPICES"
    },
    {
     "line": "½ cup water",
     "amount": null,
     "unit": "",
-    "item": "(water)",
+    "item": "",
     "dept": null
    },
    {
-    "line": "1 Tablespoon soy sauce",
+    "line": "1 Tablespoon low-sodium soy sauce",
     "amount": 1,
     "unit": "Tbsp",
-    "item": "Soy sauce",
-    "dept": "PANTRY"
+    "item": "Low-sodium soy sauce",
+    "dept": "SPICES"
    }
   ],
   "steps": [
@@ -506,6 +1603,2464 @@
    "Add bell peppers or carrots to stir fry for color.",
    "Try stir fry with broccoli.",
    "Make this dish vegetarian by using Food Hero Baked Tofu, instead of chicken."
+  ]
+ },
+ "pineapple-veggie-chicken": {
+  "title": "Pineapple Veggie Chicken",
+  "url": "https://foodhero.org/recipes/pineapple-veggie-chicken",
+  "makes": "10 cups",
+  "prep": "20 minutes",
+  "cook": "30 minutes",
+  "style": "Asian-style",
+  "side": "Food Hero's note: serve with brown rice.",
+  "label": {
+   "servings": 10,
+   "size": "1 cup (151 g)",
+   "kcal": 100,
+   "fat": 2,
+   "carbs": 11,
+   "protein": 9
+  },
+  "label_image": "https://foodhero.org/sites/foodhero-prod/files/labels/PineappleVeggieChickenNF20.png",
+  "ingredients": [
+   {
+    "line": "2 teaspoons vegetable oil",
+    "amount": 2,
+    "unit": "tsp",
+    "item": "Vegetable oil",
+    "dept": "SPICES"
+   },
+   {
+    "line": "3 chicken breasts, boned, skinned, and cut into 2-inch pieces",
+    "amount": 3,
+    "unit": "breast",
+    "item": "Chicken breast (boneless, skinless)",
+    "dept": "MEAT"
+   },
+   {
+    "line": "2 slices fresh ginger, peeled and minced or ½ teaspoon ground ginger",
+    "amount": 2,
+    "unit": "slice",
+    "item": "Fresh ginger",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "1 clove garlic, minced or ¼ teaspoon garlic powder",
+    "amount": 1,
+    "unit": "clove",
+    "item": "Garlic",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "1 can (8 ounce) pineapple chunks, drained (save juice)",
+    "amount": 1,
+    "unit": "can (8 oz)",
+    "item": "Pineapple chunks",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "½ cup chicken broth or water (see Notes)",
+    "amount": 0.5,
+    "unit": "cup",
+    "item": "Chicken broth",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "2 Tablespoons vinegar",
+    "amount": 2,
+    "unit": "Tbsp",
+    "item": "Vinegar",
+    "dept": "SPICES"
+   },
+   {
+    "line": "4 cups sliced vegetables, such as celery, green peppers, onions, and mushrooms",
+    "amount": 4,
+    "unit": "cup sliced",
+    "item": "Vegetables: celery, green pepper, onion, mushrooms",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "½ cup orange juice",
+    "amount": 0.5,
+    "unit": "cup",
+    "item": "Orange juice",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "2 Tablespoons low-sodium soy sauce",
+    "amount": 2,
+    "unit": "Tbsp",
+    "item": "Low-sodium soy sauce",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 Tablespoon sugar",
+    "amount": 1,
+    "unit": "Tbsp",
+    "item": "Sugar",
+    "dept": "SPICES"
+   },
+   {
+    "line": "3 Tablespoons cornstarch",
+    "amount": 3,
+    "unit": "Tbsp",
+    "item": "Cornstarch",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 medium tomato, cut in wedges",
+    "amount": 1,
+    "unit": "",
+    "item": "Tomatoes (medium)",
+    "dept": "PRODUCE"
+   }
+  ],
+  "steps": [
+   "Wash hands with soap and water.",
+   "Rinse or scrub fresh vegetables under running water before preparing.",
+   "Heat oil in a large skillet over medium-high heat (350 degrees F in an electric skillet).",
+   "Add chicken, ginger and garlic, and cook 5 minutes or until chicken is no longer pink.",
+   "Add pineapple juice, chicken broth and vinegar. Cover and simmer for 5 minutes.",
+   "Add sliced vegetables. Cover and cook 3 minutes.",
+   "Mix orange juice, soy sauce, sugar and cornstarch together in a small bowl. Stir until smooth. Add to skillet and cook, stirring constantly, until mixture comes to a boil and thickens.",
+   "Add tomato wedges and pineapple chunks.",
+   "Refrigerate leftovers within 2 hours."
+  ],
+  "notes": [
+   "Broth can be made at home or purchased in a can or box or made using bouillon. For each cup of broth use 1 cup very hot water and 1 teaspoon or 1 cube bouillon.",
+   "Serve with brown rice for more whole grains."
+  ]
+ },
+ "sesame-noodles-broccoli-and-chicken": {
+  "title": "Sesame Noodles with Broccoli and Chicken",
+  "url": "https://foodhero.org/recipes/sesame-noodles-broccoli-and-chicken",
+  "makes": "8 cups",
+  "prep": "10 minutes",
+  "cook": "30 minutes",
+  "style": "Asian-style",
+  "side": null,
+  "label": {
+   "servings": 8,
+   "size": "1 cup (120 g)",
+   "kcal": 240,
+   "fat": 9,
+   "carbs": 27,
+   "protein": 13
+  },
+  "label_image": "https://foodhero.org/sites/foodhero-prod/files/labels/SesameNoodleswithBroccoliChickenNF20.png",
+  "ingredients": [
+   {
+    "line": "8 ounces whole-wheat spaghetti noodles",
+    "amount": 8,
+    "unit": "oz",
+    "item": "Whole-wheat spaghetti",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "1 Tablespoon sesame seeds",
+    "amount": 1,
+    "unit": "Tbsp",
+    "item": "Sesame seeds",
+    "dept": "SPICES"
+   },
+   {
+    "line": "2 Tablespoons sugar",
+    "amount": 2,
+    "unit": "Tbsp",
+    "item": "Sugar",
+    "dept": "SPICES"
+   },
+   {
+    "line": "3 Tablespoons low-sodium soy sauce",
+    "amount": 3,
+    "unit": "Tbsp",
+    "item": "Low-sodium soy sauce",
+    "dept": "SPICES"
+   },
+   {
+    "line": "2 Tablespoons vinegar (try rice or cider)",
+    "amount": 2,
+    "unit": "Tbsp",
+    "item": "Vinegar",
+    "dept": "SPICES"
+   },
+   {
+    "line": "¼ cup vegetable oil",
+    "amount": 0.25,
+    "unit": "cup",
+    "item": "Vegetable oil",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 ½ cups bite-size cut broccoli (fresh or frozen)",
+    "amount": 1.5,
+    "unit": "cup chopped",
+    "item": "Broccoli (fresh or frozen)",
+    "dept": "FROZEN"
+   },
+   {
+    "line": "3 cloves minced garlic or ¾ teaspoon garlic powder",
+    "amount": 3,
+    "unit": "clove",
+    "item": "Garlic",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "1 ½ cups diced cooked chicken",
+    "amount": 1.5,
+    "unit": "cup chopped",
+    "item": "Cooked chicken",
+    "dept": "MEAT"
+   }
+  ],
+  "steps": [
+   "Wash hands with soap and water.",
+   "Rinse or scrub fresh vegetables under running water before preparing.",
+   "Cook pasta according to package directions. Set aside.",
+   "While pasta is cooking, toast sesame seeds in a small skillet over medium heat. Stir often until they turn light brown.",
+   "In a small bowl, mix together sugar, soy sauce and vinegar. Set aside.",
+   "Heat oil in large skillet over medium heat (300 degrees F in an electric skillet). Add broccoli and cook for a few minutes. Add garlic and then cook until broccoli is done.",
+   "Add chicken and cook until heated through.",
+   "Add drained pasta and soy sauce mixture and mix well. Sprinkle sesame seeds on top.",
+   "Refrigerate leftovers within 2 hours."
+  ],
+  "notes": [
+   "Substitute diced firm tofu or a can of drained and rinsed garbanzo beans for chicken. When using tofu, add to skillet in step 5.",
+   "Try with other vegetables such as peas or green beans or a mixture of any you have on hand.",
+   "Flavor boosters: red chili flakes, sliced green onions, and a teaspoon of sesame oil. Try any or all!"
+  ]
+ },
+ "sweet-and-sour-chicken": {
+  "title": "Sweet and Sour Chicken",
+  "url": "https://foodhero.org/recipes/sweet-and-sour-chicken",
+  "makes": "6 Cups",
+  "prep": "20 minutes",
+  "cook": "30 minutes",
+  "style": "Asian-style",
+  "side": "Food Hero's note: serve over cooked rice or pasta.",
+  "label": {
+   "servings": 6,
+   "size": "1 cup (258 g)",
+   "kcal": 190,
+   "fat": 2.5,
+   "carbs": 23,
+   "protein": 19
+  },
+  "label_image": "https://foodhero.org/sites/foodhero-prod/files/labels/SweetAndSourChickenNF20.png",
+  "ingredients": [
+   {
+    "line": "1 can (8 ounces) unsweetened pineapple chunks",
+    "amount": 1,
+    "unit": "can (8 oz)",
+    "item": "Pineapple chunks",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "1 pound skinless, boneless chicken breast, cut into 1-inch pieces",
+    "amount": 1,
+    "unit": "lb",
+    "item": "Chicken breast (boneless, skinless)",
+    "dept": "MEAT"
+   },
+   {
+    "line": "1 cup low-sodium chicken broth (see Notes)",
+    "amount": 1,
+    "unit": "cup",
+    "item": "Low-sodium chicken broth",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "¼ cup rice wine vinegar",
+    "amount": 0.25,
+    "unit": "cup",
+    "item": "Rice wine vinegar",
+    "dept": "SPICES"
+   },
+   {
+    "line": "¼ cup packed brown sugar",
+    "amount": 0.25,
+    "unit": "cup",
+    "item": "Brown sugar",
+    "dept": "SPICES"
+   },
+   {
+    "line": "2 Tablespoons low-sodium soy sauce",
+    "amount": 2,
+    "unit": "Tbsp",
+    "item": "Low-sodium soy sauce",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 clove garlic, minced, or ¼ teaspoon garlic powder",
+    "amount": 1,
+    "unit": "clove",
+    "item": "Garlic",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "1 cup sliced celery",
+    "amount": 1,
+    "unit": "cup sliced",
+    "item": "Celery",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "1 medium onion, cut in eighths",
+    "amount": 1,
+    "unit": "",
+    "item": "Onions",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "1 green bell pepper, sliced into strips",
+    "amount": 1,
+    "unit": "",
+    "item": "Green bell peppers",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "1 large carrot, sliced diagonally ¼\" thick",
+    "amount": 1,
+    "unit": "",
+    "item": "Carrots",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "3 Tablespoons cornstarch",
+    "amount": 3,
+    "unit": "Tbsp",
+    "item": "Cornstarch",
+    "dept": "SPICES"
+   },
+   {
+    "line": "¼ cup cold water",
+    "amount": null,
+    "unit": "",
+    "item": "",
+    "dept": null
+   }
+  ],
+  "steps": [
+   "Wash hands with soap and water.",
+   "Rinse fresh vegetables under running water before preparing.",
+   "Drain pineapple and reserve juice.",
+   "Place chicken in a large skillet on low heat (250 degrees F in an electric skillet).",
+   "Add reserved pineapple juice, chicken broth, vinegar, brown sugar, soy sauce and garlic. Cover and simmer for 10 minutes or until chicken is no longer pink when cut.",
+   "Add vegetables and pineapple. Cook until vegetables are crisp-tender, about 5 minutes.",
+   "In a small bowl, combine cornstarch with water and stir until smooth. Slowly pour into hot mixture, stirring constantly until thickened, about 1 minute.",
+   "Refrigerate leftovers within 2 hours."
+  ],
+  "notes": [
+   "Serve over cooked rice or pasta.",
+   "Broth can be homemade, canned or made using bouillon. For each cup of broth use 1 cup very hot water and 1 teaspoon or 1 cube bouillon."
+  ]
+ },
+ "turkey-ginger-rice-lettuce-wraps": {
+  "title": "Turkey Ginger Rice Lettuce Wraps",
+  "url": "https://foodhero.org/recipes/turkey-ginger-rice-lettuce-wraps",
+  "makes": "6 cups",
+  "prep": "20 minutes",
+  "cook": "15 minutes",
+  "style": "Asian-style",
+  "side": null,
+  "label": {
+   "servings": 8,
+   "size": "¾ cup filling (147 g)",
+   "kcal": 150,
+   "fat": 5,
+   "carbs": 17,
+   "protein": 10
+  },
+  "label_image": "https://foodhero.org/sites/foodhero-prod/files/labels/asianturkeylettucewrapnf19.png",
+  "ingredients": [
+   {
+    "line": "3 Tablespoons low-sodium soy sauce",
+    "amount": 3,
+    "unit": "Tbsp",
+    "item": "Low-sodium soy sauce",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 Tablespoon sugar, granulated or brown",
+    "amount": 1,
+    "unit": "Tbsp",
+    "item": "Sugar",
+    "dept": "SPICES"
+   },
+   {
+    "line": "2 teaspoons sesame oil",
+    "amount": 2,
+    "unit": "tsp",
+    "item": "Sesame oil",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 teaspoon hot sauce",
+    "amount": 1,
+    "unit": "tsp",
+    "item": "Hot sauce",
+    "dept": "SPICES"
+   },
+   {
+    "line": "¾ pound lean ground turkey (15% fat)",
+    "amount": 0.75,
+    "unit": "lb",
+    "item": "Lean ground turkey",
+    "dept": "MEAT"
+   },
+   {
+    "line": "2 stalks celery, sliced",
+    "amount": 2,
+    "unit": "stalk",
+    "item": "Celery",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "2 medium carrots, shredded",
+    "amount": 2,
+    "unit": "",
+    "item": "Carrots",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "1 Tablespoon minced fresh ginger or ¾ teaspoon ground ginger",
+    "amount": 1,
+    "unit": "Tbsp minced",
+    "item": "Fresh ginger",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "¼ teaspoon garlic powder or 1 clove of garlic, minced",
+    "amount": 0.25,
+    "unit": "tsp",
+    "item": "Garlic powder",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 can (8 ounces) water chestnuts, drained and chopped",
+    "amount": 1,
+    "unit": "can (8 oz)",
+    "item": "Water chestnuts",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "2 cups cooked brown rice",
+    "amount": 2,
+    "unit": "cup cooked",
+    "item": "Brown rice",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "8 large lettuce leaves",
+    "amount": 8,
+    "unit": "leaf",
+    "item": "Lettuce (large leaves)",
+    "dept": "PRODUCE"
+   }
+  ],
+  "steps": [
+   "Wash hands with soap and water.",
+   "Rinse or scrub fresh vegetables under running water before preparing.",
+   "In a small bowl, blend the soy sauce, sugar, sesame oil and hot sauce.",
+   "In a large skillet, sauté turkey, celery and carrot until the turkey begins to brown, 10 minutes. Break turkey into crumbles as it cooks.",
+   "Add ginger and garlic. Cook 2 minutes.",
+   "Stir in soy sauce mixture and water chestnuts. Cook 2 minutes longer.",
+   "Stir in cooked rice. Heat through.",
+   "Serve in lettuce leaves.",
+   "Refrigerate leftovers within 2 hours."
+  ],
+  "notes": [
+   "No water chestnuts? Use chopped celery instead.",
+   "No sesame oil? Use any type of vegetable oil."
+  ]
+ },
+ "chicken-pepper-bake": {
+  "title": "Chicken Pepper Bake",
+  "url": "https://foodhero.org/recipes/chicken-pepper-bake",
+  "makes": "5 Cups",
+  "prep": "15 minutes",
+  "cook": "45 minutes",
+  "style": "Roasted & baked",
+  "side": null,
+  "label": {
+   "servings": 5,
+   "size": "1 cup (253 g)",
+   "kcal": 280,
+   "fat": 9,
+   "carbs": 20,
+   "protein": 31
+  },
+  "label_image": "https://foodhero.org/sites/foodhero-prod/files/labels/ChickenPepperBakeNF20.png",
+  "ingredients": [
+   {
+    "line": "1 pound boneless chicken breast",
+    "amount": 1,
+    "unit": "lb",
+    "item": "Chicken breast (boneless, skinless)",
+    "dept": "MEAT"
+   },
+   {
+    "line": "2 bell peppers (any color)",
+    "amount": 2,
+    "unit": "",
+    "item": "Bell peppers",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "3 cups small potatoes",
+    "amount": 3,
+    "unit": "cup",
+    "item": "Small potatoes",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "2 Tablespoons vegetable oil",
+    "amount": 2,
+    "unit": "Tbsp",
+    "item": "Vegetable oil",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 teaspoon Cajun seasoning (see Notes)",
+    "amount": 1,
+    "unit": "tsp",
+    "item": "Cajun seasoning",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 teaspoon dry Italian herbs",
+    "amount": 1,
+    "unit": "tsp",
+    "item": "Italian seasoning",
+    "dept": "SPICES"
+   },
+   {
+    "line": "⅛ teaspoon salt",
+    "amount": 0.125,
+    "unit": "tsp",
+    "item": "Salt",
+    "dept": "SPICES"
+   },
+   {
+    "line": "¼ teaspoon black pepper",
+    "amount": 0.25,
+    "unit": "tsp",
+    "item": "Black pepper",
+    "dept": "SPICES"
+   }
+  ],
+  "steps": [
+   "Wash hands with soap and water.",
+   "Rinse or scrub fresh vegetables under running water before preparing.",
+   "Preheat oven to 425 degrees F. Lightly grease a baking sheet.",
+   "Cut the chicken, peppers and potatoes into bite-sized pieces. Put into a large bowl. Wash hands, cutting board and knife after touching and cutting raw chicken.",
+   "Sprinkle chicken and vegetables with the rest of the ingredients. Stir to coat evenly.",
+   "Place the chicken and vegetables on the baking sheet. Roast for 35 to 45 minutes or until potatoes are soft and chicken is no longer pink. A food thermometer will read 165 degrees F when the chicken is done. Toss a couple times while roasting.",
+   "Refrigerate leftovers within 2 hours. Recipe adapted from Nutrition Matters."
+  ],
+  "notes": [
+   "Try with tofu, pork or beef instead of chicken.",
+   "Try Food Hero Creole or Soulful or Southern Seasonings",
+   "Roasting time will vary depending on size of pieces; smaller pieces will cook through sooner."
+  ]
+ },
+ "spinach-and-chicken-italian": {
+  "title": "Spinach and Chicken Italian",
+  "url": "https://foodhero.org/recipes/spinach-and-chicken-italian",
+  "makes": "7 cups",
+  "prep": "5 minutes",
+  "cook": "30 minutes",
+  "style": "Roasted & baked",
+  "side": null,
+  "label": {
+   "servings": 7,
+   "size": "1 cup (132 g)",
+   "kcal": 140,
+   "fat": 5,
+   "carbs": 4,
+   "protein": 18
+  },
+  "label_image": "https://foodhero.org/sites/foodhero-prod/files/labels/SpinachAndChickenItalianNF20.png",
+  "ingredients": [
+   {
+    "line": "1 cup tomato pasta sauce (store-bought or homemade)",
+    "amount": 1,
+    "unit": "cup",
+    "item": "Pasta sauce (jar)",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "1 pound chicken breast, cut or pounded into ½-inch thick slices",
+    "amount": 1,
+    "unit": "lb",
+    "item": "Chicken breast (boneless, skinless)",
+    "dept": "MEAT"
+   },
+   {
+    "line": "¼ teaspoon each salt and black pepper",
+    "amount": 0.25,
+    "unit": "tsp each",
+    "item": "Salt & black pepper",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 package (10 ounces) frozen spinach, thawed and drained or 4 cups fresh spinach leaves",
+    "amount": 1,
+    "unit": "package (10 oz)",
+    "item": "Frozen chopped spinach",
+    "dept": "FROZEN"
+   },
+   {
+    "line": "¾ cup shredded mozzarella cheese",
+    "amount": 0.75,
+    "unit": "cup",
+    "item": "Mozzarella cheese (shredded)",
+    "dept": "DAIRY"
+   }
+  ],
+  "steps": [
+   "Wash hands with soap and water.",
+   "Rinse fresh vegetables under running water before preparing.",
+   "Preheat oven to 350 degrees F.",
+   "Pour ½ cup of pasta sauce in a large baking dish. Lay the chicken pieces over the sauce, then sprinkle salt and pepper on the chicken. Top with remaining ½ cup of pasta sauce, spinach and mozzarella.",
+   "Bake for 30 to 40 minutes until the chicken is cooked through (165 degrees F using a food thermometer) and the cheese begins to turn brown.",
+   "Refrigerate leftovers within 2 hours."
+  ],
+  "notes": [
+   "Do not rinse raw poultry.",
+   "Wash hands and all surfaces and utensils after touching raw chicken.",
+   "Try other fresh or frozen and thawed leafy greens."
+  ]
+ },
+ "stuffed-peppers-turkey-vegetables": {
+  "title": "Stuffed Peppers with Turkey and Vegetables",
+  "url": "https://foodhero.org/recipes/stuffed-peppers-turkey-vegetables",
+  "makes": "6 Pepper Halves",
+  "prep": "10 minutes",
+  "cook": "90 minutes",
+  "style": "Roasted & baked",
+  "side": null,
+  "label": {
+   "servings": 6,
+   "size": "½ pepper (256 g)",
+   "kcal": 150,
+   "fat": 4,
+   "carbs": 17,
+   "protein": 12
+  },
+  "label_image": "https://foodhero.org/sites/foodhero-prod/files/labels/PeppersStuffedwithTurkeyandVegetablesNF20.png",
+  "ingredients": [
+   {
+    "line": "1 cup cooked rice (white or brown)",
+    "amount": 1,
+    "unit": "cup cooked",
+    "item": "White or brown rice",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "3 bell peppers (green, red, or yellow)",
+    "amount": 3,
+    "unit": "",
+    "item": "Bell peppers",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "10 ounces ground turkey",
+    "amount": 0.625,
+    "unit": "lb",
+    "item": "Lean ground turkey",
+    "dept": "MEAT"
+   },
+   {
+    "line": "1 teaspoon Italian Seasoning (or basil and oregano leaves)",
+    "amount": 1,
+    "unit": "tsp",
+    "item": "Italian seasoning",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 teaspoon garlic powder or 4 cloves garlic, minced",
+    "amount": 1,
+    "unit": "tsp",
+    "item": "Garlic powder",
+    "dept": "SPICES"
+   },
+   {
+    "line": "¼ teaspoon each salt and black pepper",
+    "amount": 0.25,
+    "unit": "tsp each",
+    "item": "Salt & black pepper",
+    "dept": "SPICES"
+   },
+   {
+    "line": "½ cup chopped onion (any type)",
+    "amount": 0.5,
+    "unit": "",
+    "item": "Onions",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "1 cup sliced mushrooms",
+    "amount": 1,
+    "unit": "cup sliced",
+    "item": "Mushrooms",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "1 chopped zucchini (about 1 cup)",
+    "amount": 1,
+    "unit": "",
+    "item": "Zucchini",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "1 can (14.5 ounces) diced tomatoes with liquid",
+    "amount": 1,
+    "unit": "can (14.5 oz)",
+    "item": "Diced tomatoes",
+    "dept": "PANTRY"
+   }
+  ],
+  "steps": [
+   "Wash hands with soap and water.",
+   "Rinse fresh vegetables under running water before preparing.",
+   "Preheat oven to 350 degrees F.",
+   "Cook the rice or prepare instant rice according to package directions. Preheat oven to 350 degrees F.",
+   "Cut the peppers in half from top to bottom. Remove the stem and seeds. Place pepper halves with cut sides up into a baking dish large enough to hold all.",
+   "In a large skillet over medium heat (300 degrees F in an electric skillet), cook the turkey until no longer pink. Add seasonings during last few minutes.",
+   "Add onion, mushrooms and zucchini to the skillet. Add a small amount of water or oil, if needed, to keep mixture from sticking. Cook and stir until vegetables are tender.",
+   "Mix in the tomatoes and rice. Remove from heat.",
+   "Fill the pepper halves with the skillet mixture.",
+   "Cover the baking dish with foil. Bake for 40 to 50 minutes or until peppers are tender when poked with a fork.",
+   "Refrigerate leftovers within 2 hours."
+  ],
+  "notes": [
+   "Try chicken, beef or pork instead of turkey.",
+   "Add a sprinkle of cheese near the end of the baking time.",
+   "If there is extra filling, try it in a wrap for another meal.",
+   "No basil or oregano? Try chopped cilantro or other herbs."
+  ]
+ },
+ "easy-meatballs": {
+  "title": "Easy Meatballs",
+  "url": "https://foodhero.org/recipes/easy-meatballs",
+  "makes": "24 meatballs",
+  "prep": "10 minutes",
+  "cook": "1 hour",
+  "style": "Roasted & baked",
+  "side": null,
+  "label": {
+   "servings": 8,
+   "size": "3 meatballs (157 g)",
+   "kcal": 200,
+   "fat": 7,
+   "carbs": 19,
+   "protein": 14
+  },
+  "label_image": "https://foodhero.org/sites/foodhero-prod/files/labels/EasyMeatballsNF20.png",
+  "ingredients": [
+   {
+    "line": "1 pound lean ground beef (15% fat)",
+    "amount": 1,
+    "unit": "lb",
+    "item": "Lean ground beef (15% fat)",
+    "dept": "MEAT"
+   },
+   {
+    "line": "½ cup uncooked white or brown rice",
+    "amount": 0.5,
+    "unit": "cup",
+    "item": "White rice (uncooked)",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "⅔ cup nonfat or 1% milk",
+    "amount": 0.6667,
+    "unit": "cup",
+    "item": "Milk (nonfat or 1%)",
+    "dept": "DAIRY"
+   },
+   {
+    "line": "1 egg, lightly beaten",
+    "amount": 1,
+    "unit": "",
+    "item": "Eggs",
+    "dept": "DAIRY"
+   },
+   {
+    "line": "½ cup chopped onion (½ medium onion)",
+    "amount": 0.5,
+    "unit": "",
+    "item": "Onions",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "½ cup shredded carrot",
+    "amount": 0.5,
+    "unit": "cup shredded",
+    "item": "Carrots",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "½ teaspoon salt",
+    "amount": 0.5,
+    "unit": "tsp",
+    "item": "Salt",
+    "dept": "SPICES"
+   },
+   {
+    "line": "¼ teaspoon black pepper",
+    "amount": 0.25,
+    "unit": "tsp",
+    "item": "Black pepper",
+    "dept": "SPICES"
+   },
+   {
+    "line": "SAUCE",
+    "amount": null,
+    "unit": "",
+    "item": "",
+    "dept": null
+   },
+   {
+    "line": "1 can (10.5 ounces) condensed soup (try tomato, cream of mushroom or other flavors)",
+    "amount": 1,
+    "unit": "can (10.5 oz)",
+    "item": "Condensed soup (tomato or cream of mushroom)",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "¾ cup nonfat or 1% milk",
+    "amount": 0.75,
+    "unit": "cup",
+    "item": "Milk (nonfat or 1%)",
+    "dept": "DAIRY"
+   }
+  ],
+  "steps": [
+   "Wash hands with soap and water.",
+   "Rinse or scrub fresh vegetables under running water before preparing.",
+   "Preheat oven to 350 degrees F. Lightly grease a 9x13-inch baking dish.",
+   "Combine beef, rice, milk, egg, onion, carrot, salt and pepper. Use a spoon to form 24 meatballs and place in baking dish.",
+   "In a separate bowl, combine soup and milk to make the sauce. Mix well. Pour sauce over meatballs.",
+   "Cover pan tightly with foil. Bake for 1 hour.",
+   "Refrigerate leftovers within 2 hours."
+  ],
+  "notes": [
+   "Try using uncooked quick cooking or old fashioned rolled oats instead of rice!"
+  ]
+ },
+ "superhero-shepherds-pie": {
+  "title": "Superhero Shepherd's Pie",
+  "url": "https://foodhero.org/recipes/superhero-shepherds-pie",
+  "makes": "10 cups",
+  "prep": "15 minutes",
+  "cook": "60 minutes",
+  "style": "Roasted & baked",
+  "side": null,
+  "label": {
+   "servings": 10,
+   "size": "1 cup (191 g)",
+   "kcal": 200,
+   "fat": 7,
+   "carbs": 21,
+   "protein": 12
+  },
+  "label_image": "https://foodhero.org/sites/foodhero-prod/files/labels/SuperheroShepherdsPieNF20.png",
+  "ingredients": [
+   {
+    "line": "2 large baking potatoes, peeled and diced",
+    "amount": 2,
+    "unit": "",
+    "item": "Baking potatoes (large)",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "½ cup shredded cheddar cheese",
+    "amount": 0.5,
+    "unit": "cup",
+    "item": "Cheddar cheese (shredded)",
+    "dept": "DAIRY"
+   },
+   {
+    "line": "½ cup 1% or nonfat milk",
+    "amount": 0.5,
+    "unit": "cup",
+    "item": "Milk (nonfat or 1%)",
+    "dept": "DAIRY"
+   },
+   {
+    "line": "½ teaspoon salt",
+    "amount": 0.5,
+    "unit": "tsp",
+    "item": "Salt",
+    "dept": "SPICES"
+   },
+   {
+    "line": "¼ teaspoon black pepper",
+    "amount": 0.25,
+    "unit": "tsp",
+    "item": "Black pepper",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 pound lean ground beef (15% fat)",
+    "amount": 1,
+    "unit": "lb",
+    "item": "Lean ground beef (15% fat)",
+    "dept": "MEAT"
+   },
+   {
+    "line": "1 teaspoon onion powder (optional)",
+    "amount": 1,
+    "unit": "tsp",
+    "item": "Onion powder",
+    "dept": "SPICES"
+   },
+   {
+    "line": "3 Tablespoons flour",
+    "amount": 3,
+    "unit": "Tbsp",
+    "item": "All-purpose flour",
+    "dept": "SPICES"
+   },
+   {
+    "line": "4 cups frozen mixed vegetables",
+    "amount": 4,
+    "unit": "cup",
+    "item": "Frozen mixed vegetables",
+    "dept": "FROZEN"
+   },
+   {
+    "line": "1 cup low-sodium broth (any type)",
+    "amount": 1,
+    "unit": "cup",
+    "item": "Low-sodium broth (any type)",
+    "dept": "PANTRY"
+   }
+  ],
+  "steps": [
+   "Wash hands with soap and water.",
+   "Rinse or scrub fresh vegetables under running water before preparing.",
+   "Put diced potatoes in saucepan; add enough water to barely cover. Bring to boil. Reduce heat and simmer, covered, for about 15 minutes or until soft.",
+   "Drain potatoes and mash. Stir in milk, cheese, salt and pepper. Set mixture aside.",
+   "Preheat oven to 375 degrees F.",
+   "Brown meat in a large skillet. Add onion powder, if desired. Stir in flour and cook for 1 minute, stirring all the time.",
+   "Add vegetables and broth. Stir until bubbly, about 5 minutes.",
+   "Spoon vegetable mixture into an 8x8-inch square baking dish. Spread potato mixture over the top.",
+   "Bake until hot and bubbly, about 25 minutes.",
+   "Refrigerate leftovers within 2 hours."
+  ],
+  "notes": [
+   "For extra flavor, add diced onion and garlic to meat when browning.",
+   "Try any mix of frozen, cooked or canned and drained vegetables you have on hand.",
+   "Try other seasonings such as garlic powder, thyme, oregano or cilantro.",
+   "Broth can be homemade, canned or made using bouillon. For each cup of broth use 1 cup very hot water and 1 teaspoon or 1 cube bouillon."
+  ]
+ },
+ "one-pan-chicken-alfredo": {
+  "title": "One-Pan Chicken Alfredo",
+  "url": "https://foodhero.org/recipes/one-pan-chicken-alfredo",
+  "makes": "7 Cups",
+  "prep": "30 minutes",
+  "cook": "30 minutes",
+  "style": "Pasta & comfort",
+  "side": null,
+  "label": {
+   "servings": 8,
+   "size": "1 cup (187 g)",
+   "kcal": 240,
+   "fat": 7,
+   "carbs": 29,
+   "protein": 14
+  },
+  "label_image": "https://foodhero.org/sites/foodhero-prod/files/labels/OnePanChickenAlfredoNF20.png",
+  "ingredients": [
+   {
+    "line": "1 large chicken breast, cubed (about one cup)",
+    "amount": 1,
+    "unit": "breast",
+    "item": "Chicken breast (boneless, skinless)",
+    "dept": "MEAT"
+   },
+   {
+    "line": "2 Tablespoons vegetable oil",
+    "amount": 2,
+    "unit": "Tbsp",
+    "item": "Vegetable oil",
+    "dept": "SPICES"
+   },
+   {
+    "line": "2 Tablespoons all-purpose flour",
+    "amount": 2,
+    "unit": "Tbsp",
+    "item": "All-purpose flour",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 ¾ cups low-sodium chicken broth",
+    "amount": 1.75,
+    "unit": "cup",
+    "item": "Low-sodium chicken broth",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "1 ¾ cups 1% or nonfat milk",
+    "amount": 1.75,
+    "unit": "cup",
+    "item": "Milk (nonfat or 1%)",
+    "dept": "DAIRY"
+   },
+   {
+    "line": "1 teaspoon garlic powder or 2 cloves garlic, minced",
+    "amount": 1,
+    "unit": "tsp",
+    "item": "Garlic powder",
+    "dept": "SPICES"
+   },
+   {
+    "line": "½ teaspoon onion powder",
+    "amount": 0.5,
+    "unit": "tsp",
+    "item": "Onion powder",
+    "dept": "SPICES"
+   },
+   {
+    "line": "½ teaspoon basil",
+    "amount": 0.5,
+    "unit": "tsp",
+    "item": "Basil",
+    "dept": "SPICES"
+   },
+   {
+    "line": "8 ounces dry penne pasta (about 3 cups)",
+    "amount": 8,
+    "unit": "oz",
+    "item": "Penne pasta",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "2 cups chopped broccoli (fresh or frozen)",
+    "amount": 2,
+    "unit": "cup chopped",
+    "item": "Broccoli (fresh or frozen)",
+    "dept": "FROZEN"
+   },
+   {
+    "line": "1 cup grated parmesan cheese",
+    "amount": 1,
+    "unit": "cup",
+    "item": "Parmesan cheese (grated)",
+    "dept": "DAIRY"
+   }
+  ],
+  "steps": [
+   "Wash hands with soap and water.",
+   "Rinse fresh vegetables under running water before preparing.",
+   "In a skillet over medium-high heat, brown chicken in oil.",
+   "Add flour, broth, milk, spices and pasta to skillet and stir well.",
+   "Bring to a boil, then reduce heat to simmer and cover. Cook until pasta is almost tender, stirring occasionally.",
+   "Add broccoli, cover, and cook until broccoli is tender.",
+   "Remove from heat and stir in cheese.",
+   "Refrigerate leftovers within 2 hours."
+  ],
+  "notes": [
+   "Try whole wheat pasta to increase fiber and make this a whole grain meal."
+  ]
+ },
+ "one-pan-spaghetti": {
+  "title": "One-Pan Spaghetti",
+  "url": "https://foodhero.org/recipes/one-pan-spaghetti",
+  "makes": "10 cups",
+  "prep": "10 minutes",
+  "cook": "30 minutes",
+  "style": "Pasta & comfort",
+  "side": null,
+  "label": {
+   "servings": 10,
+   "size": "1 cup (203 g)",
+   "kcal": 240,
+   "fat": 7,
+   "carbs": 30,
+   "protein": 13
+  },
+  "label_image": "https://foodhero.org/sites/foodhero-prod/files/labels/OnePanSpaghettiNF20.png",
+  "ingredients": [
+   {
+    "line": "½ pound lean ground beef (15% fat)",
+    "amount": 0.5,
+    "unit": "lb",
+    "item": "Lean ground beef (15% fat)",
+    "dept": "MEAT"
+   },
+   {
+    "line": "1 medium onion, chopped",
+    "amount": 1,
+    "unit": "",
+    "item": "Onions",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "3 ½ cups water",
+    "amount": null,
+    "unit": "",
+    "item": "",
+    "dept": null
+   },
+   {
+    "line": "1 can (15 ounces) tomato sauce",
+    "amount": 1,
+    "unit": "can (15 oz)",
+    "item": "Tomato sauce",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "2 teaspoons dried oregano",
+    "amount": 2,
+    "unit": "tsp",
+    "item": "Oregano",
+    "dept": "SPICES"
+   },
+   {
+    "line": "½ teaspoon sugar",
+    "amount": 0.5,
+    "unit": "tsp",
+    "item": "Sugar",
+    "dept": "SPICES"
+   },
+   {
+    "line": "½ teaspoon garlic powder or 2 garlic cloves",
+    "amount": 0.5,
+    "unit": "tsp",
+    "item": "Garlic powder",
+    "dept": "SPICES"
+   },
+   {
+    "line": "½ teaspoon rosemary",
+    "amount": 0.5,
+    "unit": "tsp",
+    "item": "Rosemary",
+    "dept": "SPICES"
+   },
+   {
+    "line": "¼ teaspoon black pepper",
+    "amount": 0.25,
+    "unit": "tsp",
+    "item": "Black pepper",
+    "dept": "SPICES"
+   },
+   {
+    "line": "2 cups (12 ounces) broken spaghetti",
+    "amount": 12,
+    "unit": "oz",
+    "item": "Spaghetti",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "1 cup (4 ounces) grated parmesan cheese",
+    "amount": 1,
+    "unit": "cup",
+    "item": "Parmesan cheese (grated)",
+    "dept": "DAIRY"
+   }
+  ],
+  "steps": [
+   "Wash hands with soap and water.",
+   "Rinse or scrub fresh vegetables under running water before preparing.",
+   "Brown meat and onions in a large skillet over medium-high heat (300 degrees F in an electric skillet). Drain fat (see Notes).",
+   "Stir in water, tomato sauce and spices. Bring to a boil.",
+   "Add spaghetti, cover pan, and simmer 10 to 15 minutes, stirring often to prevent sticking.",
+   "When spaghetti is tender, top with grated cheese.",
+   "Refrigerate leftovers within 2 hours."
+  ],
+  "notes": [
+   "Try ground turkey or small cooked shrimp for the meat.",
+   "Try whole-wheat pasta to increase fiber.",
+   "Use cheddar cheese in place of parmesan.",
+   "Pour fat from cooked meat into a metal container. Let it cool, then dispose of it in a garbage can."
+  ]
+ },
+ "quick-lasagna": {
+  "title": "Quick Lasagna",
+  "url": "https://foodhero.org/recipes/quick-lasagna",
+  "makes": "9 cups",
+  "prep": "10 minutes",
+  "cook": "45 minutes",
+  "style": "Pasta & comfort",
+  "side": null,
+  "label": {
+   "servings": 9,
+   "size": "1 cup (199 g)",
+   "kcal": 260,
+   "fat": 11,
+   "carbs": 15,
+   "protein": 24
+  },
+  "label_image": "https://foodhero.org/sites/foodhero-prod/files/labels/QuickLasagnaNF20_1.png",
+  "ingredients": [
+   {
+    "line": "1 pound lean ground beef (15% fat or less)",
+    "amount": 1,
+    "unit": "lb",
+    "item": "Lean ground beef (15% fat)",
+    "dept": "MEAT"
+   },
+   {
+    "line": "1 large onion, chopped",
+    "amount": 1,
+    "unit": "",
+    "item": "Onions",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "1 clove of garlic, minced, or ¼ teaspoon garlic powder",
+    "amount": 1,
+    "unit": "clove",
+    "item": "Garlic",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "2 cups (16 ounces) spaghetti sauce, divided",
+    "amount": 2,
+    "unit": "cup",
+    "item": "Pasta sauce (jar)",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "¼ cup chopped fresh parsley, or 4 teaspoons dried",
+    "amount": 0.25,
+    "unit": "cup chopped",
+    "item": "Fresh parsley",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "1 teaspoon oregano",
+    "amount": 1,
+    "unit": "tsp",
+    "item": "Oregano",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 teaspoon basil",
+    "amount": 1,
+    "unit": "tsp",
+    "item": "Basil",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 pint (2 cups) low-fat cottage cheese",
+    "amount": 2,
+    "unit": "cup",
+    "item": "Low-fat cottage cheese",
+    "dept": "DAIRY"
+   },
+   {
+    "line": "⅔ cup shredded mozzarella cheese, divided",
+    "amount": 0.6667,
+    "unit": "cup",
+    "item": "Mozzarella cheese (shredded)",
+    "dept": "DAIRY"
+   },
+   {
+    "line": "6 uncooked lasagna noodles",
+    "amount": 6,
+    "unit": "",
+    "item": "Lasagna noodles",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "⅓ cup grated parmesan cheese",
+    "amount": 0.3333,
+    "unit": "cup",
+    "item": "Parmesan cheese (grated)",
+    "dept": "DAIRY"
+   }
+  ],
+  "steps": [
+   "Wash hands with soap and water.",
+   "Rinse or scrub fresh vegetables under running water before preparing.",
+   "In a 10-inch skillet or large saucepan, cook ground beef over medium-high heat (350 degrees F in an electric skillet) until it is no longer pink.",
+   "Drain the fat (see Notes). Add the onion and cook until it is soft.",
+   "Add garlic, 1 cup of the spaghetti sauce and herbs. Stir and spread mixture evenly in the skillet.",
+   "Reduce heat to low (200 degrees F in an electric skillet), spread cottage cheese over mixture and sprinkle with half of the mozzarella. Top with 4 noodles, breaking remaining 2 to fill in open spaces.",
+   "Pour remaining spaghetti sauce evenly over the top of noodles; gently press noodles down to moisten.",
+   "Cover and simmer 15 to 20 minutes until noodles are tender. Top with remaining mozzarella and parmesan cheese, cover and simmer 2 more minutes or until cheeses are melted.",
+   "Let stand covered for 5 to 10 minutes before serving.",
+   "Refrigerate leftovers within 2 hours."
+  ],
+  "notes": [
+   "Use Food Hero Quick Tomato Pasta Sauce for the spaghetti sauce.",
+   "Try whole-grain pasta for more fiber.",
+   "Try ground turkey or 2 cups of beans in place of the beef.",
+   "To drain ground beef: pour beef fat into a metal can (it won't melt from the heat of the fat) or let it cool slightly and pour it over papers in the garbage can. Pouring beef fat down the sink can cause clogging."
+  ]
+ },
+ "skillet-lasagna": {
+  "title": "Skillet Lasagna",
+  "url": "https://foodhero.org/recipes/skillet-lasagna",
+  "makes": "8 cups",
+  "prep": "10 minutes",
+  "cook": "30 minutes",
+  "style": "Pasta & comfort",
+  "side": null,
+  "label": {
+   "servings": 8,
+   "size": "1 cup (250 g)",
+   "kcal": 220,
+   "fat": 8,
+   "carbs": 21,
+   "protein": 17
+  },
+  "label_image": "https://foodhero.org/sites/foodhero-prod/files/labels/SkilletLasagnaNF20-Sp_1.png",
+  "ingredients": [
+   {
+    "line": "½ pound lean ground beef (15% fat)",
+    "amount": 0.5,
+    "unit": "lb",
+    "item": "Lean ground beef (15% fat)",
+    "dept": "MEAT"
+   },
+   {
+    "line": "½ cup chopped onion",
+    "amount": 0.5,
+    "unit": "",
+    "item": "Onions",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "2 cloves garlic, minced or ½ teaspoon garlic powder",
+    "amount": 2,
+    "unit": "clove",
+    "item": "Garlic",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "2 ½ cups spaghetti sauce",
+    "amount": 2.5,
+    "unit": "cup",
+    "item": "Pasta sauce (jar)",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "1 cup water",
+    "amount": null,
+    "unit": "",
+    "item": "",
+    "dept": null
+   },
+   {
+    "line": "8 uncooked lasagna noodles",
+    "amount": 8,
+    "unit": "",
+    "item": "Lasagna noodles",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "1 package (10 ounce) frozen chopped spinach, thawed",
+    "amount": 1,
+    "unit": "package (10 oz)",
+    "item": "Frozen chopped spinach",
+    "dept": "FROZEN"
+   },
+   {
+    "line": "1 ½ cups (12 ounces) low-fat cottage cheese or ricotta cheese",
+    "amount": 1.5,
+    "unit": "cup",
+    "item": "Low-fat cottage cheese",
+    "dept": "DAIRY"
+   },
+   {
+    "line": "½ cup shredded mozzarella cheese",
+    "amount": 0.5,
+    "unit": "cup",
+    "item": "Mozzarella cheese (shredded)",
+    "dept": "DAIRY"
+   }
+  ],
+  "steps": [
+   "Wash hands with soap and water.",
+   "Rinse fresh produce under running water before preparing.",
+   "Stir ground beef, onion, and garlic together in a large skillet over medium-high heat (350 degrees F in an electric skillet) until meat is browned.",
+   "Add spaghetti sauce and water to the skillet and bring to a boil.",
+   "Add uncooked noodles in 2 layers and stir around to cover the top with sauce. Cover the skillet, reduce the heat and simmer for 5 minutes.",
+   "Squeeze the spinach to remove liquid and stir into the noodle mixture. Cover and simmer for 5 minutes.",
+   "Spoon cottage cheese over the top. Sprinkle with mozzarella. Cover and simmer 5 to 10 minutes until the lasagna is heated through and the noodles are tender.",
+   "Refrigerate leftovers within 2 hours."
+  ],
+  "notes": [
+   "Add fresh or canned (drained) sliced mushrooms.",
+   "Try whole wheat pasta to increase fiber and make this a whole grain meal.",
+   "Try pasta in a different shape.",
+   "To drain ground beef: pour beef fat into a metal can (it won't melt from the heat of the fat) or let it cool slightly and pour it over papers in the garbage can. Pouring beef fat down the sink can cause clogging."
+  ]
+ },
+ "turkey-stroganoff": {
+  "title": "Turkey Stroganoff",
+  "url": "https://foodhero.org/recipes/turkey-stroganoff",
+  "makes": "8 cups",
+  "prep": "15 minutes",
+  "cook": "30 minutes",
+  "style": "Pasta & comfort",
+  "side": null,
+  "label": {
+   "servings": 8,
+   "size": "1 cup (261 g)",
+   "kcal": 290,
+   "fat": 8,
+   "carbs": 35,
+   "protein": 19
+  },
+  "label_image": "https://foodhero.org/sites/foodhero-prod/files/labels/TurkeyStroganoffNF20.png",
+  "ingredients": [
+   {
+    "line": "2 teaspoons vegetable oil",
+    "amount": 2,
+    "unit": "tsp",
+    "item": "Vegetable oil",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 medium onion, chopped",
+    "amount": 1,
+    "unit": "",
+    "item": "Onions",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "½ teaspoon garlic powder or 2 cloves garlic",
+    "amount": 0.5,
+    "unit": "tsp",
+    "item": "Garlic powder",
+    "dept": "SPICES"
+   },
+   {
+    "line": "2 cups cooked turkey, ½-inch cubes",
+    "amount": 2,
+    "unit": "cup cubed",
+    "item": "Cooked turkey",
+    "dept": "MEAT"
+   },
+   {
+    "line": "2 cups water",
+    "amount": null,
+    "unit": "",
+    "item": "",
+    "dept": null
+   },
+   {
+    "line": "1 cup nonfat or 1% milk",
+    "amount": 1,
+    "unit": "cup",
+    "item": "Milk (nonfat or 1%)",
+    "dept": "DAIRY"
+   },
+   {
+    "line": "1 can (10 ¾ ounces) cream of mushroom soup",
+    "amount": 1,
+    "unit": "can (10.75 oz)",
+    "item": "Cream of mushroom soup",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "1 package (10 ounces) frozen peas",
+    "amount": 1,
+    "unit": "package (10 oz)",
+    "item": "Frozen peas",
+    "dept": "FROZEN"
+   },
+   {
+    "line": "2 cups dry macaroni",
+    "amount": 2,
+    "unit": "cup",
+    "item": "Macaroni",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "2 teaspoons dill weed",
+    "amount": 2,
+    "unit": "tsp",
+    "item": "Dill weed",
+    "dept": "SPICES"
+   },
+   {
+    "line": "¼ teaspoon black pepper",
+    "amount": 0.25,
+    "unit": "tsp",
+    "item": "Black pepper",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 cup corn flakes",
+    "amount": 1,
+    "unit": "cup",
+    "item": "Corn flakes",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "½ cup light sour cream or low-fat plain yogurt",
+    "amount": 0.5,
+    "unit": "cup",
+    "item": "Light sour cream or plain yogurt",
+    "dept": "DAIRY"
+   }
+  ],
+  "steps": [
+   "Wash hands with soap and water.",
+   "Rinse fresh vegetables under running water before preparing.",
+   "Heat oil in a large frying pan over medium-high heat (350 degrees F in an electric skillet) and cook onions until transparent.",
+   "Add garlic and cook briefly, about 30 seconds.",
+   "Add turkey, water, milk, soup and peas. Bring mixture to a boil.",
+   "Add macaroni, dill and pepper. Stir to combine.",
+   "Cover pan, reduce heat to low (225 degrees F in an electric skillet) and cook 10 to 15 minutes until pasta is tender. Stir occasionally to prevent sticking.",
+   "While mixture is cooking, crush corn flakes in small bowl, mix in garlic powder and set aside.",
+   "Just before serving, stir in sour cream and top with corn flake mixture.",
+   "Refrigerate leftovers within 2 hours."
+  ],
+  "notes": [
+   "Try with cooked ground turkey.",
+   "Try other vegetables such as green beans."
+  ]
+ },
+ "cheesy-beef-pasta": {
+  "title": "Cheesy Beef Pasta",
+  "url": "https://foodhero.org/recipes/cheesy-beef-pasta",
+  "makes": "8 Cups",
+  "prep": "20 minutes",
+  "cook": "30 minutes",
+  "style": "Pasta & comfort",
+  "side": null,
+  "label": {
+   "servings": 8,
+   "size": "1 cup (289 g)",
+   "kcal": 380,
+   "fat": 12,
+   "carbs": 46,
+   "protein": 20
+  },
+  "label_image": "https://foodhero.org/sites/foodhero-prod/files/labels/CheesyBeefPastaNF20.png",
+  "ingredients": [
+   {
+    "line": "½ pound lean ground beef (15% fat)",
+    "amount": 0.5,
+    "unit": "lb",
+    "item": "Lean ground beef (15% fat)",
+    "dept": "MEAT"
+   },
+   {
+    "line": "1 onion, diced (about 1 cup)",
+    "amount": 1,
+    "unit": "",
+    "item": "Onions",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "2 cloves garlic, minced, or ½ teaspoon garlic powder",
+    "amount": 2,
+    "unit": "clove",
+    "item": "Garlic",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "1 small zucchini, chopped (about 1 ½ cups)",
+    "amount": 1,
+    "unit": "",
+    "item": "Zucchini",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "1 jar (24 to 26 ounces) tomato-based pasta sauce",
+    "amount": 1,
+    "unit": "jar (24–26 oz)",
+    "item": "Pasta sauce (jar)",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "½ teaspoon dried basil",
+    "amount": 0.5,
+    "unit": "tsp",
+    "item": "Basil",
+    "dept": "SPICES"
+   },
+   {
+    "line": "½ teaspoon dried oregano",
+    "amount": 0.5,
+    "unit": "tsp",
+    "item": "Oregano",
+    "dept": "SPICES"
+   },
+   {
+    "line": "¼ teaspoon red pepper flakes (optional)",
+    "amount": 0.25,
+    "unit": "tsp",
+    "item": "Red pepper flakes",
+    "dept": "SPICES"
+   },
+   {
+    "line": "12 ounces rotini pasta (about 4 cups)",
+    "amount": 12,
+    "unit": "oz",
+    "item": "Rotini pasta",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "½ cup (2 ounces) shredded cheddar cheese",
+    "amount": 0.5,
+    "unit": "cup",
+    "item": "Cheddar cheese (shredded)",
+    "dept": "DAIRY"
+   },
+   {
+    "line": "1 ½ cups (6 ounces) shredded mozzarella cheese",
+    "amount": 1.5,
+    "unit": "cup",
+    "item": "Mozzarella cheese (shredded)",
+    "dept": "DAIRY"
+   }
+  ],
+  "steps": [
+   "Wash hands with soap and water.",
+   "Rinse or scrub fresh vegetables under running water before preparing.",
+   "In a large skillet, cook beef, onion, garlic and zucchini over medium-high heat (350 degrees F in an electric skillet) until meat is browned and broken into pieces. Drain any fat (see Notes).",
+   "Add the pasta sauce, basil, oregano and red pepper flakes, if desired. Bring to a simmer and cook on medium low (275 degrees F in an electric skillet) for 15 minutes.",
+   "Cook the pasta in boiling water according to package directions.",
+   "Drain the pasta and add to the sauce in the skillet. Stir in the cheese and cover until the cheese is melted.",
+   "Refrigerate leftovers within 2 hours."
+  ],
+  "notes": [
+   "Substitute broccoli for zucchini. Cook fresh broccoli with the pasta in step 3 or add frozen broccoli in step 2.",
+   "Pour fat from cooked meat into a metal container. Let it cool, then dispose of it in a garbage can."
+  ]
+ },
+ "chicken-and-dumpling-casserole": {
+  "title": "Chicken and Dumpling Casserole",
+  "url": "https://foodhero.org/recipes/chicken-and-dumpling-casserole",
+  "makes": "8 Cups",
+  "prep": "10 minutes",
+  "cook": "30 minutes",
+  "style": "Pasta & comfort",
+  "side": null,
+  "label": {
+   "servings": 8,
+   "size": "1 cup (232 g)",
+   "kcal": 220,
+   "fat": 8,
+   "carbs": 22,
+   "protein": 16
+  },
+  "label_image": "https://foodhero.org/sites/foodhero-prod/files/labels/ChickenDumplingCasseroleNF20.png",
+  "ingredients": [
+   {
+    "line": "CHICKEN MIXTURE",
+    "amount": null,
+    "unit": "",
+    "item": "",
+    "dept": null
+   },
+   {
+    "line": "3 Tablespoons vegetable oil",
+    "amount": 3,
+    "unit": "Tbsp",
+    "item": "Vegetable oil",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 cup chopped onion (about 1 medium)",
+    "amount": 1,
+    "unit": "",
+    "item": "Onions",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "1 cup chopped carrot (about 2 small)",
+    "amount": 2,
+    "unit": "",
+    "item": "Carrots",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "1 cup chopped celery (about 2 stalks)",
+    "amount": 2,
+    "unit": "stalk",
+    "item": "Celery",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "3 cups low-sodium chicken broth (see Notes)",
+    "amount": 3,
+    "unit": "cup",
+    "item": "Low-sodium chicken broth",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "3 Tablespoons flour",
+    "amount": 3,
+    "unit": "Tbsp",
+    "item": "All-purpose flour",
+    "dept": "SPICES"
+   },
+   {
+    "line": "2 cups chopped cooked chicken or turkey",
+    "amount": 2,
+    "unit": "cup chopped",
+    "item": "Cooked chicken",
+    "dept": "MEAT"
+   },
+   {
+    "line": "1 cup frozen peas",
+    "amount": 1,
+    "unit": "cup",
+    "item": "Frozen peas",
+    "dept": "FROZEN"
+   },
+   {
+    "line": "½ teaspoon salt",
+    "amount": 0.5,
+    "unit": "tsp",
+    "item": "Salt",
+    "dept": "SPICES"
+   },
+   {
+    "line": "¼ teaspoon black pepper",
+    "amount": 0.25,
+    "unit": "tsp",
+    "item": "Black pepper",
+    "dept": "SPICES"
+   },
+   {
+    "line": "DUMPLINGS",
+    "amount": null,
+    "unit": "",
+    "item": "",
+    "dept": null
+   },
+   {
+    "line": "1 cup flour",
+    "amount": 1,
+    "unit": "cup",
+    "item": "All-purpose flour",
+    "dept": "SPICES"
+   },
+   {
+    "line": "2 teaspoons baking powder",
+    "amount": 2,
+    "unit": "tsp",
+    "item": "Baking powder",
+    "dept": "SPICES"
+   },
+   {
+    "line": "¼ teaspoon salt",
+    "amount": 0.25,
+    "unit": "tsp",
+    "item": "Salt",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 egg",
+    "amount": 1,
+    "unit": "",
+    "item": "Eggs",
+    "dept": "DAIRY"
+   },
+   {
+    "line": "⅓ cup 1% or nonfat milk",
+    "amount": 0.3333,
+    "unit": "cup",
+    "item": "Milk (nonfat or 1%)",
+    "dept": "DAIRY"
+   }
+  ],
+  "steps": [
+   "Wash hands with soap and water.",
+   "Rinse or scrub fresh vegetables under running water before preparing.",
+   "Preheat oven to 400 degrees F.",
+   "Chicken mixture: In a large skillet, add oil and heat over medium-high heat (350 degrees F in an electric skillet). Add onion, carrot and celery and cook until soft.",
+   "Add a small amount of unheated broth to the flour and stir until smooth. Slowly mix in remaining broth and add to skillet. Stir over medium heat as the mixture thickens.",
+   "Add the chicken, peas, salt and pepper. Heat on low while making dumplings.",
+   "Dumplings: Mix the flour, baking powder and salt together in a mixing bowl.",
+   "Add the egg to the milk and beat until well blended. Stir into the flour until well combined.",
+   "Pour the chicken mixture into a lightly greased casserole dish. Drop dumpling dough by spoonfuls onto chicken mixture (makes about 8 dumplings).",
+   "Bake uncovered for 15 minutes or until the dumplings are golden brown.",
+   "Refrigerate leftovers within 2 hours."
+  ],
+  "notes": [
+   "Broth can be canned or made using bouillon. For each cup of broth use 1 cup very hot water and 1 teaspoon or 1 cube bouillon.",
+   "To make it easier to re-use measuring cups, mix the dry ingredients for dumplings before preparing the chicken mixture."
+  ]
+ },
+ "garden-sloppy-joes": {
+  "title": "Garden Sloppy Joes",
+  "url": "https://foodhero.org/recipes/garden-sloppy-joes",
+  "makes": "6 Sandwiches",
+  "prep": "10 minutes",
+  "cook": "20 minutes",
+  "style": "Pasta & comfort",
+  "side": null,
+  "label": {
+   "servings": 12,
+   "size": "½ bun (152 g)",
+   "kcal": 160,
+   "fat": 5,
+   "carbs": 20,
+   "protein": 10
+  },
+  "label_image": "https://foodhero.org/sites/foodhero-prod/files/labels/GardenSloppyJoesNF20.png",
+  "ingredients": [
+   {
+    "line": "1 onion, chopped",
+    "amount": 1,
+    "unit": "",
+    "item": "Onions",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "1 carrot, chopped or shredded",
+    "amount": 1,
+    "unit": "",
+    "item": "Carrots",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "1 green bell pepper, chopped",
+    "amount": 1,
+    "unit": "",
+    "item": "Green bell peppers",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "1 pound lean ground meat (15% fat turkey, chicken or beef)",
+    "amount": 1,
+    "unit": "lb",
+    "item": "Lean ground turkey or beef (15% fat)",
+    "dept": "MEAT"
+   },
+   {
+    "line": "1 can (8 ounces) tomato sauce",
+    "amount": 1,
+    "unit": "can (8 oz)",
+    "item": "Tomato sauce",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "1 can (15 ounces) whole tomatoes, crushed",
+    "amount": 1,
+    "unit": "can (15 oz)",
+    "item": "Whole tomatoes",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "1 can (8 ounces) mushrooms or ½ pound chopped fresh mushrooms",
+    "amount": 1,
+    "unit": "can (8 oz)",
+    "item": "Mushrooms (canned)",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "¼ cup barbecue sauce",
+    "amount": 0.25,
+    "unit": "cup",
+    "item": "Barbecue sauce",
+    "dept": "SPICES"
+   },
+   {
+    "line": "6 whole wheat buns, split in half to make 12",
+    "amount": 6,
+    "unit": "",
+    "item": "Whole wheat buns",
+    "dept": "BAKERY"
+   }
+  ],
+  "steps": [
+   "Wash hands with soap and water.",
+   "Rinse or scrub fresh vegetables under running water before preparing.",
+   "Sauté onions, carrots, green bell pepper and ground meat in a 2 to 3 quart saucepan over medium-high heat for 5 minutes.",
+   "Add tomato sauce, crushed tomatoes, mushrooms and barbecue sauce.",
+   "Bring to a boil. Reduce heat and simmer for 15 to 20 minutes or until thick, stirring occasionally.",
+   "Toast buns if desired. Spoon sauce over bun halves. Serve open-faced.",
+   "Refrigerate leftovers within 2 hours."
+  ],
+  "notes": [
+   "Add your favorite fresh, canned or frozen chopped vegetables.",
+   "Try whole wheat English muffins instead of buns."
+  ]
+ },
+ "chicken-creole": {
+  "title": "Chicken Creole",
+  "url": "https://foodhero.org/recipes/chicken-creole",
+  "makes": "10 cups",
+  "prep": "10 minutes",
+  "cook": "30 minutes",
+  "style": "Pasta & comfort",
+  "side": "Food Hero's note: serve over cooked rice or pasta.",
+  "label": {
+   "servings": 10,
+   "size": "1 cup (137 g)",
+   "kcal": 110,
+   "fat": 2.5,
+   "carbs": 12,
+   "protein": 10
+  },
+  "label_image": "https://foodhero.org/sites/foodhero-prod/files/labels/ChickenCreoleNF20.png",
+  "ingredients": [
+   {
+    "line": "1 Tablespoon vegetable oil",
+    "amount": 1,
+    "unit": "Tbsp",
+    "item": "Vegetable oil",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 pound boneless, skinless chicken breast",
+    "amount": 1,
+    "unit": "lb",
+    "item": "Chicken breast (boneless, skinless)",
+    "dept": "MEAT"
+   },
+   {
+    "line": "1 can (14.5 ounces) diced tomatoes, with juice",
+    "amount": 1,
+    "unit": "can (14.5 oz)",
+    "item": "Diced tomatoes",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "1 cup chili sauce (about 9 ounces)",
+    "amount": 1,
+    "unit": "cup",
+    "item": "Chili sauce",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "1 green bell pepper, diced",
+    "amount": 1,
+    "unit": "",
+    "item": "Green bell peppers",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "2 stalks celery, chopped",
+    "amount": 2,
+    "unit": "stalk",
+    "item": "Celery",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "1 small onion, chopped",
+    "amount": 1,
+    "unit": "",
+    "item": "Onions",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "2 cloves garlic, minced or ½ teaspoon garlic powder",
+    "amount": 2,
+    "unit": "clove",
+    "item": "Garlic",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "1 teaspoon basil",
+    "amount": 1,
+    "unit": "tsp",
+    "item": "Basil",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 teaspoon dried parsley",
+    "amount": 1,
+    "unit": "tsp",
+    "item": "Dried parsley",
+    "dept": "SPICES"
+   },
+   {
+    "line": "¼ teaspoon cayenne pepper",
+    "amount": 0.25,
+    "unit": "tsp",
+    "item": "Cayenne pepper",
+    "dept": "SPICES"
+   }
+  ],
+  "steps": [
+   "Wash hands with soap and water.",
+   "Rinse or scrub fresh vegetables under running water before preparing.",
+   "Heat a skillet over medium high heat (350 degrees F in an electric skillet). Add the oil and chicken and cook until it is not pink inside after cutting.",
+   "Reduce heat to medium (300 degrees F in an electric skillet).",
+   "Add the tomatoes with juice and the rest of the ingredients.",
+   "Bring mixture to a boil; reduce heat to low. Cover skillet and simmer for 10 to 15 minutes. Serve hot.",
+   "Refrigerate leftovers within 2 hours."
+  ],
+  "notes": [
+   "Serve over cooked rice or pasta. Use brown rice or whole-wheat pasta to include whole grains.",
+   "No chili sauce? Make your own sauce by mixing these ingredients: 1 can (8 ounces) tomato sauce 1 Tablespoon vinegar 1 teaspoon packed brown sugar 1 teaspoon chili powder"
+  ]
+ },
+ "beef-barley-soup": {
+  "title": "Beef Barley Soup",
+  "url": "https://foodhero.org/recipes/beef-barley-soup",
+  "makes": "14 Cups",
+  "prep": "15 minutes",
+  "cook": "45 minutes",
+  "style": "Soups",
+  "side": null,
+  "label": {
+   "servings": 14,
+   "size": "1 cup (245 g)",
+   "kcal": 160,
+   "fat": 6,
+   "carbs": 17,
+   "protein": 11
+  },
+  "label_image": "https://foodhero.org/sites/foodhero-prod/files/labels/BeefBarleySoupNF.png",
+  "ingredients": [
+   {
+    "line": "1 pound lean ground beef (15% fat or less)",
+    "amount": 1,
+    "unit": "lb",
+    "item": "Lean ground beef (15% fat)",
+    "dept": "MEAT"
+   },
+   {
+    "line": "1 large carrot, diced (about 1 cup)",
+    "amount": 1,
+    "unit": "",
+    "item": "Carrots",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "1 small onion, diced (about 1 cup)",
+    "amount": 1,
+    "unit": "",
+    "item": "Onions",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "2 stalks celery, diced (about 1 cup)",
+    "amount": 2,
+    "unit": "stalk",
+    "item": "Celery",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "2 cloves garlic, finely chopped or ½ teaspoon garlic powder",
+    "amount": 2,
+    "unit": "clove",
+    "item": "Garlic",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "8 cups low-sodium beef broth",
+    "amount": 8,
+    "unit": "cup",
+    "item": "Low-sodium beef broth",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "1 can (14.5 ounce) diced tomatoes with juice",
+    "amount": 1,
+    "unit": "can (14.5 oz)",
+    "item": "Diced tomatoes",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "1 cup pearl barley (see Notes)",
+    "amount": 1,
+    "unit": "cup",
+    "item": "Pearl barley",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "½ teaspoon black pepper",
+    "amount": 0.5,
+    "unit": "tsp",
+    "item": "Black pepper",
+    "dept": "SPICES"
+   }
+  ],
+  "steps": [
+   "Wash hands with soap and water.",
+   "Rinse or scrub fresh vegetables under running water before preparing.",
+   "In large sauce pot, cook ground beef over medium heat. Drain fat (see Notes).",
+   "Add carrot, onion, celery and garlic; stir often and cook for about 5 minutes.",
+   "Add broth, tomatoes with juice, barley and pepper. Bring to a boil.",
+   "Cover and reduce heat to simmer. Cook for 45 to 60 minutes or until barley is as tender as you like it.",
+   "Serve warm.",
+   "Refrigerate leftovers within 2 hours."
+  ],
+  "notes": [
+   "Pour fat from cooked meat into a metal container. Let it cool, then dispose of it in a garbage can.",
+   "No broth? Use 8 teaspoons low-sodium bouillon and 8 cups of water instead.",
+   "Add 1 cup sliced mushrooms with tomatoes.",
+   "Add 1 cup chopped kale or other greens with tomatoes.",
+   "Pearl barley is high in fiber but is not a whole grain. If using whole grain barley (also called hulled barley), it may take longer for the barley to soften.",
+   "Try adding cilantro on top for more flavor.",
+   "This recipe can be made in a 5-quart or larger slow cooker for extra convenience. Put cooked ground beef and all other ingredients into the cooker, cover and cook on LOW for 7 to 8 hours. To shorten cooking time, cook on HIGH for 1 hour then turn to LOW for 5 to 6 hours or until barley is cooked as tender as you like."
+  ]
+ },
+ "vegetable-beef-soup": {
+  "title": "Vegetable Beef Soup",
+  "url": "https://foodhero.org/recipes/vegetable-beef-soup",
+  "makes": "12 cups",
+  "prep": "15 minutes",
+  "cook": "45 minutes",
+  "style": "Soups",
+  "side": null,
+  "label": {
+   "servings": 12,
+   "size": "1 cup (276 g)",
+   "kcal": 150,
+   "fat": 4.5,
+   "carbs": 18,
+   "protein": 12
+  },
+  "label_image": "https://foodhero.org/sites/foodhero-prod/files/labels/VegetableBeefSoupNF20.png",
+  "ingredients": [
+   {
+    "line": "1 pound lean ground meat (15% fat) (turkey, chicken or beef)",
+    "amount": 1,
+    "unit": "lb",
+    "item": "Lean ground turkey or beef (15% fat)",
+    "dept": "MEAT"
+   },
+   {
+    "line": "1 cup diced onion",
+    "amount": 1,
+    "unit": "",
+    "item": "Onions",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "½ cup sliced celery",
+    "amount": 0.5,
+    "unit": "cup sliced",
+    "item": "Celery",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "1 cup sliced or diced carrots",
+    "amount": 1,
+    "unit": "cup sliced",
+    "item": "Carrots",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "1 ½ cups sliced or chopped cabbage",
+    "amount": 1.5,
+    "unit": "cup sliced",
+    "item": "Green cabbage",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "1 can (15 ounces) kidney beans, drained and rinsed",
+    "amount": 1,
+    "unit": "can (15 oz)",
+    "item": "Kidney beans",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "2 cans (15 ounces each) diced or chopped tomatoes with liquid",
+    "amount": 2,
+    "unit": "can (15 oz)",
+    "item": "Diced tomatoes",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "1 can (15 ounces) tomato sauce",
+    "amount": 1,
+    "unit": "can (15 oz)",
+    "item": "Tomato sauce",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "1 can (15 ounces) cut green beans, drained and rinsed",
+    "amount": 1,
+    "unit": "can (15 oz)",
+    "item": "Cut green beans",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "1 cup whole kernel corn (frozen, fresh or canned, drained and rinsed)",
+    "amount": 1,
+    "unit": "cup",
+    "item": "Corn (frozen or canned)",
+    "dept": "FROZEN"
+   },
+   {
+    "line": "2 cups low-sodium broth",
+    "amount": 2,
+    "unit": "cup",
+    "item": "Low-sodium broth (any type)",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "1 teaspoon garlic powder or 4 cloves garlic, minced",
+    "amount": 1,
+    "unit": "tsp",
+    "item": "Garlic powder",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 teaspoon dried parsley",
+    "amount": 1,
+    "unit": "tsp",
+    "item": "Dried parsley",
+    "dept": "SPICES"
+   },
+   {
+    "line": "½ teaspoon oregano",
+    "amount": 0.5,
+    "unit": "tsp",
+    "item": "Oregano",
+    "dept": "SPICES"
+   },
+   {
+    "line": "½ teaspoon basil",
+    "amount": 0.5,
+    "unit": "tsp",
+    "item": "Basil",
+    "dept": "SPICES"
+   },
+   {
+    "line": "¼ teaspoon black pepper",
+    "amount": 0.25,
+    "unit": "tsp",
+    "item": "Black pepper",
+    "dept": "SPICES"
+   },
+   {
+    "line": "½ cup small macaroni (optional)",
+    "amount": 0.5,
+    "unit": "cup",
+    "item": "Macaroni",
+    "dept": "PANTRY"
+   }
+  ],
+  "steps": [
+   "Wash hands with soap and water.",
+   "Rinse or scrub fresh vegetables under running water before preparing.",
+   "In a skillet over medium-high heat (350 degrees F in an electric skillet), cook the ground meat until browned, breaking it up as it cooks. Drain any fat and put in a large saucepan (see Notes).",
+   "In the same skillet, sauté the onion, celery, and carrots until limp but not brown. Add to the saucepan.",
+   "Add all the remaining ingredients to the saucepan.",
+   "Bring to a boil. Lower heat, cover and simmer for about 30 minutes.",
+   "Refrigerate leftovers within 2 hours."
+  ],
+  "notes": [
+   "One large ear of corn makes about 1 cup of cut corn.",
+   "Cook your own dry beans. One can (15 ounces) is about 1 ½ to 1 ¾ cups drained beans.",
+   "Broth can be made at home, purchased in a can or box, or made using bouillon. For each cup of broth use 1 cup very hot water and 1 teaspoon or 1 cube bouillon."
+  ]
+ },
+ "west-african-peanut-soup": {
+  "title": "West African Peanut Soup",
+  "url": "https://foodhero.org/recipes/west-african-peanut-soup",
+  "makes": "8 cups",
+  "prep": "10 minutes",
+  "cook": "20 minutes",
+  "style": "Soups",
+  "side": null,
+  "label": {
+   "servings": 8,
+   "size": "1 cup (260 g)",
+   "kcal": 190,
+   "fat": 10,
+   "carbs": 17,
+   "protein": 13
+  },
+  "label_image": "https://foodhero.org/sites/foodhero-prod/files/labels/WestAfricanPeanutSoupNF20.png",
+  "ingredients": [
+   {
+    "line": "⅔ cup chopped onion",
+    "amount": 0.6667,
+    "unit": "",
+    "item": "Onions",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "1 Tablespoon toasted sesame oil",
+    "amount": 1,
+    "unit": "Tbsp",
+    "item": "Sesame oil",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 clove garlic, minced or ¼ teaspoon garlic powder",
+    "amount": 1,
+    "unit": "clove",
+    "item": "Garlic",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "1 cup diced and cooked chicken breast",
+    "amount": 1,
+    "unit": "cup chopped",
+    "item": "Cooked chicken",
+    "dept": "MEAT"
+   },
+   {
+    "line": "1 ½ teaspoons curry powder",
+    "amount": 1.5,
+    "unit": "tsp",
+    "item": "Curry powder",
+    "dept": "SPICES"
+   },
+   {
+    "line": "½ teaspoon black pepper",
+    "amount": 0.5,
+    "unit": "tsp",
+    "item": "Black pepper",
+    "dept": "SPICES"
+   },
+   {
+    "line": "½ teaspoon red pepper flakes",
+    "amount": 0.5,
+    "unit": "tsp",
+    "item": "Red pepper flakes",
+    "dept": "SPICES"
+   },
+   {
+    "line": "3 cups low-sodium chicken broth (see Notes)",
+    "amount": 3,
+    "unit": "cup",
+    "item": "Low-sodium chicken broth",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "1 can (6 ounces) tomato paste",
+    "amount": 1,
+    "unit": "can (6 oz)",
+    "item": "Tomato paste",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "2 cans (14 ½ ounces) stewed tomatoes",
+    "amount": 2,
+    "unit": "can (14.5 oz)",
+    "item": "Stewed tomatoes",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "6 Tablespoons peanut butter",
+    "amount": 6,
+    "unit": "Tbsp",
+    "item": "Peanut butter",
+    "dept": "PANTRY"
+   }
+  ],
+  "steps": [
+   "Wash hands with soap and water.",
+   "Rinse or scrub fresh vegetables under running water before preparing.",
+   "In a large pot saute onion in sesame oil until translucent; add garlic and chicken and stir to heat through.",
+   "Add seasonings and cook 1 minute longer.",
+   "Add broth, tomato paste, tomatoes and peanut butter. Stir until well combined.",
+   "Heat over medium heat until hot but not boiling. Serve hot.",
+   "Refrigerate leftovers within 2 hours."
+  ],
+  "notes": [
+   "Broth can be canned or made using bouillon. For each cup of broth use 1 cup very hot water and 1 teaspoon or 1 cube bouillon.",
+   "For more peanut flavor, add chopped peanuts.",
+   "To avoid peanuts or peanut butter, try sunflower seeds or sunflower seed butter."
+  ]
+ },
+ "veggie-quiche-muffins": {
+  "title": "Veggie Quiche Muffins",
+  "url": "https://foodhero.org/recipes/veggie-quiche-muffins",
+  "makes": "12 muffins",
+  "prep": "10 minutes",
+  "cook": "45 minutes",
+  "style": "Breakfast",
+  "side": null,
+  "label": {
+   "servings": 12,
+   "size": "1 muffin (104 g)",
+   "kcal": 110,
+   "fat": 4.5,
+   "carbs": 11,
+   "protein": 6
+  },
+  "label_image": "https://foodhero.org/sites/foodhero-prod/files/labels/VeggieQuicheMuffinNF20.png",
+  "ingredients": [
+   {
+    "line": "¾ cup shredded cheddar cheese",
+    "amount": 0.75,
+    "unit": "cup",
+    "item": "Cheddar cheese (shredded)",
+    "dept": "DAIRY"
+   },
+   {
+    "line": "1 cup chopped onion (any type)",
+    "amount": 1,
+    "unit": "",
+    "item": "Onions",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "1 cup chopped broccoli",
+    "amount": 1,
+    "unit": "cup chopped",
+    "item": "Broccoli (fresh or frozen)",
+    "dept": "FROZEN"
+   },
+   {
+    "line": "1 cup diced tomato (fresh)",
+    "amount": 1,
+    "unit": "cup diced",
+    "item": "Tomatoes (fresh)",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "2 cups nonfat or 1% milk",
+    "amount": 2,
+    "unit": "cup",
+    "item": "Milk (nonfat or 1%)",
+    "dept": "DAIRY"
+   },
+   {
+    "line": "4 eggs",
+    "amount": 4,
+    "unit": "",
+    "item": "Eggs",
+    "dept": "DAIRY"
+   },
+   {
+    "line": "1 cup Master Mix or all-purpose baking mix (for biscuits or pancakes)",
+    "amount": 1,
+    "unit": "cup",
+    "item": "Baking mix (biscuit or pancake)",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "1 teaspoon Italian seasoning (or basil and oregano)",
+    "amount": 1,
+    "unit": "tsp",
+    "item": "Italian seasoning",
+    "dept": "SPICES"
+   },
+   {
+    "line": "½ teaspoon salt",
+    "amount": 0.5,
+    "unit": "tsp",
+    "item": "Salt",
+    "dept": "SPICES"
+   },
+   {
+    "line": "½ teaspoon black pepper",
+    "amount": 0.5,
+    "unit": "tsp",
+    "item": "Black pepper",
+    "dept": "SPICES"
+   }
+  ],
+  "steps": [
+   "Wash hands with soap and water.",
+   "Rinse fresh vegetables under running water before preparing.",
+   "Preheat oven to 375 degrees F. Lightly grease 12 muffin cups.",
+   "Sprinkle the cheese, onion, broccoli and tomato into the muffin cups.",
+   "Place remaining ingredients in a bowl and mix until smooth. Pour mixture over ingredients in the muffin cups.",
+   "Bake until golden brown or until a knife inserted into the center comes out clean, 35 to 40 minutes. Cool 5 minutes.",
+   "Refrigerate leftovers within 2 hours."
+  ],
+  "notes": [
+   "Try chopped zucchini or mushrooms as part of the vegetables.",
+   "Use any variety of cheese your family likes.",
+   "Bake in a pie pan instead of muffin cups (baking time will be longer)."
   ]
  }
 }

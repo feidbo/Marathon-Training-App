@@ -64,6 +64,7 @@ class OldDataTest {
         assertFalse(d.nutrition.enabled)
         assertTrue(d.mealChecks.isEmpty() && d.shopChecks.isEmpty() && d.weighIns.isEmpty())
         assertTrue(d.strengthMoves.isEmpty())
+        assertTrue(d.prepPicks.isEmpty() && d.recipeEdits.isEmpty() && d.cookChecks.isEmpty())
 
         val day0 = d.logs.getValue(0)
         assertEquals(DayStatus.DONE, day0.status)
@@ -103,6 +104,14 @@ class OldDataTest {
             nutrition = com.feidbo.marathon.core.NutritionProfile(enabled = true, weightLb = 182.5, age = 33, bodyFatPct = 20.5, deficitPct = 15),
             mealChecks = mapOf(20 to setOf("BREAKFAST", "LUNCH", "DINNER", "SNACK", "fuel1"), 21 to setOf("LUNCH")),
             shopChecks = mapOf(5 to setOf("chicken", "rice")),
+            prepPicks = mapOf(9 to listOf(com.feidbo.marathon.core.PrepPick("salsa-chicken", 8), com.feidbo.marathon.core.PrepPick("beef-and-broccoli", 6))),
+            recipeEdits = mapOf("salsa-chicken" to com.feidbo.marathon.core.RecipeEdit(
+                lines = mapOf(0 to com.feidbo.marathon.core.IngredientEdit(1.5, "lb", "Chicken thighs (boneless)"),
+                    2 to com.feidbo.marathon.core.IngredientEdit(null, "", "Salt", removed = true)),
+                added = listOf(com.feidbo.marathon.core.RecipeIngredient("1 Lime", 1.0, "", "Lime", com.feidbo.marathon.core.Dept.PRODUCE)),
+                note = "Extra lime; \"freezes\" well",
+            )),
+            cookChecks = mapOf(9 to setOf("salsa-chicken")),
             weighIns = listOf(com.feidbo.marathon.core.WeighIn(20, 184.0), com.feidbo.marathon.core.WeighIn(27, 182.5)),
             logs = d.logs + (5 to d.logs.getValue(0).copy(
                 dayIndex = 5,

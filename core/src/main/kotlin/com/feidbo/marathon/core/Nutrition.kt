@@ -15,9 +15,10 @@ data class Macros(val kcal: Double, val protein: Double, val carbs: Double, val 
     companion object { val ZERO = Macros(0.0, 0.0, 0.0, 0.0) }
 }
 
-/** Grocery departments, in the order most shops are walked. */
+/** Grocery departments, in the order most shops are walked; spices, oils and sauces last (most are already at home). */
 enum class Dept(val title: String) {
-    PRODUCE("Produce"), MEAT("Meat"), DAIRY("Dairy & eggs"), FROZEN("Frozen"), BAKERY("Bakery"), PANTRY("Pantry & canned")
+    PRODUCE("Produce"), MEAT("Meat"), DAIRY("Dairy & eggs"), FROZEN("Frozen"), BAKERY("Bakery"), PANTRY("Pantry & canned"),
+    SPICES("Spices, oils & sauces"),
 }
 
 private val deptOf: Map<String, Dept> = mapOf(
@@ -52,7 +53,10 @@ enum class MealSlot(val title: String, val emoji: String) {
 }
 
 /** One line of a published recipe, plus what it means for the shopping list ([dept] null = not bought, e.g. water). */
-data class RecipeIngredient(val line: String, val amount: Double?, val unit: String, val item: String, val dept: Dept?)
+data class RecipeIngredient(val line: String, val amount: Double?, val unit: String, val item: String, val dept: Dept?) {
+    /** The recipe's own section headings ("FILLING", "TOPPING"). */
+    val isHeading: Boolean get() = amount == null && dept == null && item.isEmpty() && line.isNotEmpty() && line == line.uppercase()
+}
 
 /** A recipe exactly as published by Food Hero (Oregon State University Extension), nutrition from its label. */
 data class Recipe(
@@ -64,6 +68,10 @@ data class Recipe(
     val cook: String,
     val servings: Int,
     val servingSize: String,
+    /** Group on the recipe deck: Tex-Mex & Latin, Asian-style, Roasted & baked, Pasta & comfort, Soups (or Breakfast). */
+    val style: String,
+    /** Why a meal of this comes with rice — the recipe's own serving note, or the app's addition. Null: no rice. */
+    val sideNote: String?,
     val perServing: Macros,
     val ingredients: List<RecipeIngredient>,
     val steps: List<String>,
@@ -87,8 +95,6 @@ data class Meal(
 ) {
     val recipe: Recipe? get() = recipeId?.let { foodHeroRecipes.getValue(it) }
     val macros: Macros get() = items.fold(recipe?.perServing?.times(recipeServings) ?: Macros.ZERO) { acc, i -> acc + i.macros }
-    /** "2 servings (1 cup each)" — the portion of the recipe in one meal. */
-    val portion: String? get() = recipe?.let { r -> "${amountText(recipeServings)} × ${r.servingSize}" }
 }
 
 data class NutritionProfile(
@@ -121,10 +127,19 @@ data class DayTarget(
     val note: String,
 )
 
-data class ShopItem(val key: String, val label: String, val amount: String, val dept: Dept)
+/** One line of the shopping list; [forRecipes] names the recipes that need it (empty for plain foods). */
+data class ShopItem(
+    val key: String,
+    val label: String,
+    val amount: String,
+    val dept: Dept,
+    val forRecipes: List<String> = emptyList(),
+    /** A buying hint shown under the item. */
+    val note: String = "",
+)
 
-/** One cooking session's worth of a recipe: [batches] times the published recipe. */
-data class PrepBatch(val recipe: Recipe, val batches: Double, val forMeal: Meal)
+/** One cooking session's worth of a recipe: [batches] times the published recipe, for [meals] meals of [portion]. */
+data class PrepBatch(val recipe: Recipe, val batches: Double, val meals: Int, val portion: Portion?)
 
 object Nutrition {
     /** Net cost of running above rest: about 0.87 kcal per kg per km (Brueckner 1991, at ~5 kcal per litre O2). */
@@ -153,38 +168,11 @@ object Nutrition {
     private fun ing(id: String, grams: Int, label: String, hint: String = "", unitGrams: Int? = null, unitName: String = "") =
         Ingredient(id, grams, label, hint, unitGrams, unitName)
 
-    /**
-     * Two weekly menus of Food Hero recipes (Oregon State University Extension: recipes tested in a test kitchen
-     * and analysed for nutrition), in the styles you picked: Tex-Mex, Asian-style, and simple roasted. Three meals,
-     * no snacks, and a light breakfast (user request, Nov 2026); lunch and dinner carry most of the food. Portions
-     * are multiples of each recipe's own serving; the only additions are plain foods (Greek yogurt, a scoop of
-     * protein powder, plain rice) to reach the protein target.
-     */
-    val meals: List<Meal> = listOf(
-        breakfast("b_quiche_a"),
-        breakfast("b_quiche_b"),
-        Meal("l_pepper_bake", MealSlot.LUNCH, "Chicken pepper bake", emptyList(),
-            "2½ cups.",
-            "Restaurant: grilled chicken with roasted potatoes and vegetables.",
-            recipeId = "chicken-pepper-bake", recipeServings = 2.5),
-        Meal("l_bean_burrito", MealSlot.LUNCH, "Chicken & black bean salsa burritos", emptyList(),
-            "1½ burritos (the recipe's 3 half-burrito servings).",
-            "Restaurant: a chicken burrito or burrito bowl with black beans; go easy on cheese and sour cream.",
-            recipeId = "chicken-and-black-bean-salsa-burritos", recipeServings = 3.0),
-        Meal("d_sweet_sour", MealSlot.DINNER, "Sweet and sour chicken over rice", listOf(
-            ing("rice", 158, "White rice (cooked)", "1 cup cooked", unitGrams = 158, unitName = "cups cooked"),
-        ), "2½ cups over 1 cup of cooked rice (the recipe's note: serve over rice).",
-            "Restaurant: a chicken stir-fry with steamed rice.",
-            recipeId = "sweet-and-sour-chicken", recipeServings = 2.5),
-        Meal("d_cabbage_stir_fry", MealSlot.DINNER, "Chicken cabbage stir-fry over rice", listOf(
-            ing("rice", 237, "White rice (cooked)", "1½ cups cooked", unitGrams = 158, unitName = "cups cooked"),
-        ), "3½ cups over 1½ cups of cooked rice.",
-            "Restaurant: a chicken and vegetable stir-fry with steamed rice.",
-            recipeId = "chicken-cabbage-stir-fry", recipeServings = 3.5),
-    )
+    /** The light breakfast (user request, Nov 2026), the same every day; lunch and dinner come from [MealPrep]. */
+    val breakfast: Meal by lazy { breakfastMeal("b_quiche") }
 
-    /** The light breakfast, the same both weeks: 2 quiche muffins and Greek yogurt with a scoop of protein powder. */
-    private fun breakfast(id: String) = Meal(id, MealSlot.BREAKFAST, "Veggie quiche muffins + protein yogurt", listOf(
+    /** 2 quiche muffins and Greek yogurt with a scoop of protein powder. */
+    private fun breakfastMeal(id: String) = Meal(id, MealSlot.BREAKFAST, "Veggie quiche muffins + protein yogurt", listOf(
         ing("yogurt", 200, "Plain nonfat Greek yogurt"),
         ing("whey", 30, "Whey protein isolate powder", "1 scoop (30 g); app uses USDA's 17 g protein — your tub's label may say more",
             unitGrams = 30, unitName = "scoops"),
@@ -200,25 +188,10 @@ object Nutrition {
         Meal("f_toast", null, "2 slices of toast with honey", listOf(ing("bread", 64, "Whole-wheat bread", "2 slices", unitGrams = 32, unitName = "slices"), ing("honey", 21, "Honey", "1 tbsp", unitGrams = 7, unitName = "tsp")), "", ""),
     )
 
-    fun mealsFor(slot: MealSlot): List<Meal> = meals.filter { it.slot == slot }
-
-    /**
-     * One prep session a week (Sunday, for the Monday–Sunday plan week that follows): the same three meals
-     * all week, and the other set the week after, so there is one batch of each to cook.
-     */
-    fun scheduled(slot: MealSlot, week: Int): Meal = mealsFor(slot)[Math.floorMod(week, 2)]
-
     const val PREP_STORAGE = "The recipes say: refrigerate leftovers within 2 hours. They don't say how long food keeps or " +
         "give freezing steps. For a whole week from one cook, a common approach is Monday–Wednesday portions in the fridge " +
         "and Thursday–Sunday in the freezer, thawed in the fridge the night before — that's general food-safety practice, " +
         "not from the recipes or a source checked for this app."
-
-    /** Batches of each recipe to cook on prep day so one menu covers 7 days, rounded up to a half batch. */
-    fun prepBatches(week: Int): List<PrepBatch> = MealSlot.entries.mapNotNull { slot ->
-        val meal = scheduled(slot, week)
-        val r = meal.recipe ?: return@mapNotNull null
-        PrepBatch(r, kotlin.math.ceil(7 * meal.recipeServings / r.servings * 2) / 2, meal)
-    }
 
     /** When to eat (docs/evidence/nutrition.md, T1–T5). */
     val timing: List<Pair<String, String>> = listOf(
@@ -237,11 +210,12 @@ object Nutrition {
             "overweight non-athletes. Not built into this plan.",
     )
 
-    /** Calories in a week's three meals. */
-    fun baseKcal(week: Int): Int = MealSlot.entries.sumOf { scheduled(it, week).macros.kcal }.roundToInt()
+    /** Today's target with that week's default menu (no recipes chosen). */
+    fun target(p: NutritionProfile, day: PlannedDay): DayTarget = target(p, day, MealPrep.menu(day.week, null))
 
-    fun target(p: NutritionProfile, day: PlannedDay): DayTarget {
-        val baseKcal = baseKcal(day.week)
+    /** Today's target given the week's menu: fuel servings fill what the day's three meals leave. */
+    fun target(p: NutritionProfile, day: PlannedDay, menu: WeekMenu): DayTarget {
+        val baseKcal = menu.baseKcal(day.date.dayOfWeek)
         val miles = if (day.run.isRun) day.miles else 0.0
         val maintenance = maintenanceKcal(p, miles)
         val deficit = cuttingDay(day)
@@ -259,56 +233,6 @@ object Nutrition {
     }
 
     fun proteinTarget(p: NutritionProfile): Int = ((PROTEIN_G_PER_KG * p.weightKg) / 5).roundToInt() * 5
-
-    /**
-     * Everything for one plan week: each recipe's ingredients times the batches cooked on prep day, the plain foods
-     * eaten with the meals, and that week's fuel servings. Items with the same name and unit are added together.
-     */
-    fun shoppingList(p: NutritionProfile, weekDays: List<PlannedDay>): List<ShopItem> {
-        val week = weekDays.firstOrNull()?.week ?: return emptyList()
-        data class Key(val item: String, val unit: String, val dept: Dept)
-        val recipeAmounts = linkedMapOf<Key, Double?>()
-        for (b in prepBatches(week)) for (i in b.recipe.ingredients) {
-            val dept = i.dept ?: continue
-            val k = Key(i.item, if (i.unit == "cups") "cup" else i.unit, dept)
-            recipeAmounts[k] = if (i.amount == null || (k in recipeAmounts && recipeAmounts[k] == null)) null
-            else (recipeAmounts[k] ?: 0.0) + i.amount * b.batches
-        }
-        val grams = linkedMapOf<String, Int>()
-        val firstOf = mutableMapOf<String, Ingredient>()
-        fun add(i: Ingredient, times: Int = 1) {
-            grams[i.foodId] = (grams[i.foodId] ?: 0) + i.grams * times
-            firstOf.putIfAbsent(i.foodId, i)
-        }
-        var fuel = 0
-        for (d in weekDays) {
-            MealSlot.entries.forEach { s -> scheduled(s, d.week).items.forEach { add(it) } }
-            fuel += target(p, d).fuelServings
-        }
-        // Spread the fuel servings evenly over the four options.
-        fuelOptions.forEachIndexed { i, m -> m.items.forEach { add(it, (fuel + fuelOptions.size - 1 - i) / fuelOptions.size) } }
-        // Teaspoons fold into tablespoons when the same item is also measured in tablespoons (3 tsp = 1 Tbsp).
-        for (k in recipeAmounts.keys.filter { it.unit == "tsp" }.toList()) {
-            val tbsp = Key(k.item, "Tbsp", k.dept)
-            val tsp = recipeAmounts[k]
-            if (tbsp in recipeAmounts && tsp != null && recipeAmounts[tbsp] != null) {
-                recipeAmounts[tbsp] = recipeAmounts.getValue(tbsp)!! + tsp / 3
-                recipeAmounts.remove(k)
-            }
-        }
-        // Things bought whole (a count, cloves, cans) round up: you can't buy half an onion.
-        fun whole(unit: String) = unit.isEmpty() || unit == "clove" || unit == "head" || unit.startsWith("can")
-        val fromRecipes = recipeAmounts.map { (k, amt) ->
-            val a = amt?.let { if (whole(k.unit)) kotlin.math.ceil(it - 1e-9) else it }
-            ShopItem("r:${k.item}:${k.unit}", k.item, if (a == null) "to taste" else unitAmount(a, k.unit), k.dept)
-        }
-        val plain = grams.filterValues { it > 0 }.map { (id, g) ->
-            val i = firstOf.getValue(id)
-            val amount = i.unitGrams?.let { "${amountText(g.toDouble() / it)} ${i.unitName}" } ?: shopAmount(g)
-            ShopItem("f:$id", i.label, amount, i.dept)
-        }
-        return (fromRecipes + plain).sortedBy { it.dept.ordinal }
-    }
 
     /** Percent of body weight lost per week between the latest weigh-in and the last one at least 6 days before it. */
     fun weeklyLossPct(weighIns: List<WeighIn>): Double? {
@@ -349,16 +273,18 @@ fun amountText(x: Double): String {
     return if (whole == 0 && frac.isNotEmpty()) frac else "$whole$frac"
 }
 
-/** "2¼ lb", "3 cups", "1½ Tbsp", "8" (a count). */
+/** "2¼ lb", "3 cups", "1½ Tbsp", "2 cans (15 oz)", "3 cups chopped", "8" (a count). */
 fun unitAmount(x: Double, unit: String): String {
     val n = amountText(x)
-    val u = when {
-        unit == "cup" && x > 1.0 -> "cups"
-        unit == "cups" && x <= 1.0 -> "cup"
-        unit == "clove" && x > 1.0 -> "cloves"
-        unit == "head" && x > 1.0 -> "heads"
-        unit.startsWith("can") && x > 1.0 -> unit.replaceFirst("can", "cans")
-        else -> unit
+    if (unit.isEmpty()) return n
+    val first = unit.substringBefore(' ')
+    val rest = unit.removePrefix(first)
+    val plural = mapOf("cup" to "cups", "clove" to "cloves", "head" to "heads", "can" to "cans", "stalk" to "stalks",
+        "slice" to "slices", "package" to "packages", "jar" to "jars", "breast" to "breasts", "leaf" to "leaves")
+    val single = plural.entries.associate { (k, v) -> v to k }
+    val word = when {
+        x > 1.0 -> plural[first] ?: first
+        else -> single[first] ?: first
     }
-    return if (u.isEmpty()) n else "$n $u"
+    return "$n $word$rest"
 }

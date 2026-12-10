@@ -334,6 +334,40 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    // ---- Meal prep: recipes swiped in, your recipe edits, prep-day cooking ----------------------
+
+    /** Adds a recipe to [week]'s prep; the week's 14 lunches and dinners are shared out evenly again. */
+    fun addPick(week: Int, recipeId: String): Boolean {
+        val cur = _state.value.data.prepPicks[week].orEmpty()
+        val next = com.feidbo.marathon.core.MealPrep.add(cur, recipeId)
+        if (next == cur) return false
+        update { d -> d.copy(prepPicks = d.prepPicks + (week to next)) }
+        return true
+    }
+
+    fun removePick(week: Int, recipeId: String) {
+        update { d ->
+            val next = com.feidbo.marathon.core.MealPrep.remove(d.prepPicks[week].orEmpty(), recipeId)
+            d.copy(prepPicks = if (next.isEmpty()) d.prepPicks - week else d.prepPicks + (week to next))
+        }
+    }
+
+    fun adjustPick(week: Int, recipeId: String, delta: Int) {
+        update { d -> d.copy(prepPicks = d.prepPicks + (week to com.feidbo.marathon.core.MealPrep.adjust(d.prepPicks[week].orEmpty(), recipeId, delta))) }
+    }
+
+    /** Saves your ingredient changes and notes for a recipe (an empty edit goes back to Food Hero's version). */
+    fun saveRecipeEdit(recipeId: String, edit: com.feidbo.marathon.core.RecipeEdit) {
+        update { d -> d.copy(recipeEdits = if (edit.isEmpty) d.recipeEdits - recipeId else d.recipeEdits + (recipeId to edit)) }
+    }
+
+    fun toggleCooked(week: Int, recipeId: String) {
+        update { d ->
+            val cur = d.cookChecks[week].orEmpty()
+            d.copy(cookChecks = d.cookChecks + (week to if (recipeId in cur) cur - recipeId else cur + recipeId))
+        }
+    }
+
     /** Saves the weigh-in and uses it as the weight the targets are worked out from. */
     fun addWeighIn(dayIndex: Int, lb: Double) {
         update { d ->

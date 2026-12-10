@@ -6,10 +6,15 @@ import com.feidbo.marathon.core.CalfTest
 import com.feidbo.marathon.core.DayLog
 import com.feidbo.marathon.core.DayStatus
 import com.feidbo.marathon.core.ExerciseLog
+import com.feidbo.marathon.core.Dept
 import com.feidbo.marathon.core.Feel
+import com.feidbo.marathon.core.IngredientEdit
 import com.feidbo.marathon.core.MealSlot
 import com.feidbo.marathon.core.MissReason
 import com.feidbo.marathon.core.NutritionProfile
+import com.feidbo.marathon.core.PrepPick
+import com.feidbo.marathon.core.RecipeEdit
+import com.feidbo.marathon.core.RecipeIngredient
 import com.feidbo.marathon.core.RunLog
 import com.feidbo.marathon.core.SetLog
 import com.feidbo.marathon.core.Settings
@@ -43,6 +48,12 @@ data class AppData(
     val strengthMoves: Map<Int, Int> = emptyMap(),
     /** Days whose whole workout swapped with the rest day after them. */
     val daySwaps: Set<Int> = emptySet(),
+    /** Plan week → the recipes you swiped in for that week's prep (none: the default menu). */
+    val prepPicks: Map<Int, List<PrepPick>> = emptyMap(),
+    /** Recipe id → your ingredient changes and notes, kept for next time. */
+    val recipeEdits: Map<String, RecipeEdit> = emptyMap(),
+    /** Plan week → recipes cooked on prep day. */
+    val cookChecks: Map<Int, Set<String>> = emptyMap(),
 ) {
     /** Your swaps plus the automatic ones off days you can't train (Availability). */
     val effectiveSwaps: Set<Int>
@@ -158,6 +169,15 @@ class Store(context: Context) {
         fun checks(m: Map<Int, Set<String>>) = JSONObject().apply { m.forEach { (k, v) -> if (v.isNotEmpty()) put(k.toString(), JSONArray(v.sorted())) } }
         put("mealChecks", checks(d.mealChecks))
         put("shopChecks", checks(d.shopChecks))
+        put("cookChecks", checks(d.cookChecks))
+        put("prepPicks", JSONObject().apply {
+            d.prepPicks.forEach { (w, picks) ->
+                if (picks.isNotEmpty()) put(w.toString(), JSONArray().apply { picks.forEach { put(JSONObject().put("r", it.recipeId).put("m", it.meals)) } })
+            }
+        })
+        put("recipeEdits", JSONObject().apply {
+            d.recipeEdits.forEach { (id, e) -> if (!e.isEmpty) put(id, encodeEdit(e)) }
+        })
         put("daySwaps", JSONArray(d.daySwaps.sorted()))
         put("strengthMoves", JSONObject().apply { d.strengthMoves.forEach { (k, v) -> put(k.toString(), v) } })
         put("weighIns", JSONArray().apply { d.weighIns.forEach { put(JSONObject().put("day", it.dayIndex).put("lb", it.lb)) } })
@@ -345,9 +365,77 @@ class Store(context: Context) {
         } catch (_: Exception) {
             emptyMap()
         }
+        // Meal-prep picks and recipe edits: optional, and a broken entry is skipped rather than losing the rest.
+        val prepPicks = try {
+            o.optJSONObject("prepPicks")?.let { m ->
+                m.keys().asSequence().mapNotNull { k ->
+                    val a = m.optJSONArray(k) ?: return@mapNotNull null
+                    val picks = (0 until a.length()).mapNotNull { i ->
+                        val p = a.optJSONObject(i) ?: return@mapNotNull null
+                        val r = p.optString("r").takeIf { it.isNotEmpty() } ?: return@mapNotNull null
+                        PrepPick(r, p.optInt("m", 0))
+                    }
+                    (k.toIntOrNull() ?: return@mapNotNull null) to picks
+                }.toMap()
+            } ?: emptyMap()
+        } catch (_: Exception) {
+            emptyMap()
+        }
+        val recipeEdits = try {
+            o.optJSONObject("recipeEdits")?.let { m ->
+                m.keys().asSequence().mapNotNull { k -> m.optJSONObject(k)?.let { e -> decodeEdit(e)?.let { k to it } } }.toMap()
+            } ?: emptyMap()
+        } catch (_: Exception) {
+            emptyMap()
+        }
         return AppData(logs, stretch, settings, o.optBoolean("onboarded"), calf, calfTests, calfDays, o.optInt("whatsNewSeen"),
             nutrition, checks("mealChecks"), checks("shopChecks"), weighIns, moves,
-            o.optJSONArray("daySwaps")?.let { a -> (0 until a.length()).mapNotNull { a.optInt(it, -1).takeIf { d -> d >= 0 } }.toSet() } ?: emptySet())
+            o.optJSONArray("daySwaps")?.let { a -> (0 until a.length()).mapNotNull { a.optInt(it, -1).takeIf { d -> d >= 0 } }.toSet() } ?: emptySet(),
+            prepPicks, recipeEdits, checks("cookChecks"))
+        }
+
+        private fun encodeEdit(e: RecipeEdit) = JSONObject().apply {
+            if (e.note.isNotBlank()) put("note", e.note)
+            put("lines", JSONObject().apply {
+                e.lines.forEach { (i, l) ->
+                    put(i.toString(), JSONObject().apply {
+                        l.amount?.let { put("a", it) }
+                        put("u", l.unit); put("i", l.item)
+                        if (l.removed) put("x", true)
+                    })
+                }
+            })
+            put("added", JSONArray().apply {
+                e.added.forEach { a ->
+                    put(JSONObject().apply {
+                        a.amount?.let { put("a", it) }
+                        put("u", a.unit); put("i", a.item); put("d", a.dept?.name ?: "")
+                    })
+                }
+            })
+        }
+
+        private fun decodeEdit(o: JSONObject): RecipeEdit? = try {
+            val lines = o.optJSONObject("lines")?.let { m ->
+                m.keys().asSequence().mapNotNull { k ->
+                    val l = m.optJSONObject(k) ?: return@mapNotNull null
+                    (k.toIntOrNull() ?: return@mapNotNull null) to IngredientEdit(
+                        if (l.has("a") && !l.isNull("a")) l.getDouble("a") else null, l.optString("u"), l.optString("i"), l.optBoolean("x"))
+                }.toMap()
+            } ?: emptyMap()
+            val added = o.optJSONArray("added")?.let { a ->
+                (0 until a.length()).mapNotNull { i ->
+                    val x = a.optJSONObject(i) ?: return@mapNotNull null
+                    val amount = if (x.has("a") && !x.isNull("a")) x.getDouble("a") else null
+                    val item = x.optString("i").takeIf { it.isNotBlank() } ?: return@mapNotNull null
+                    val unit = x.optString("u")
+                    RecipeIngredient(listOfNotNull(amount?.let { com.feidbo.marathon.core.unitAmount(it, unit) }, item).joinToString(" "),
+                        amount, unit, item, enumOrNull<Dept>(x.optString("d")))
+                }
+            } ?: emptyList()
+            RecipeEdit(lines, added, o.optString("note"))
+        } catch (_: Exception) {
+            null
         }
 
         private fun JSONObject.optIntOrNull(key: String): Int? = if (has(key) && !isNull(key)) getInt(key) else null

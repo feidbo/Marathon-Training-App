@@ -4,7 +4,9 @@
 foodhero_recipes.json holds recipes copied from Food Hero (Oregon State University Extension Service,
 foodhero.org), a kitchen-tested recipe site: title, ingredient lines, directions and notes exactly as
 published, and nutrition per serving transcribed from each recipe's Nutrition Facts label. The amount /
-unit / item / dept fields are added for the shopping list (one per published ingredient line).
+unit / item / dept fields are added for the shopping list (one per published ingredient line; a line in capitals
+with no amount is one of the recipe's own section headings, e.g. "TOPPING"). "style" groups the recipes on the
+swipe deck; "side" says why a meal of it comes with rice (the recipe's own serving note, or the app's addition).
 """
 import json
 from pathlib import Path
@@ -32,7 +34,8 @@ for key, r in recipes.items():
     out.append(f"    {s(key)} to Recipe(")
     out.append(f"        id = {s(key)}, title = {s(r['title'])}, url = {s(r['url'])},")
     out.append(f"        makes = {s(r['makes'])}, prep = {s(r['prep'] or '')}, cook = {s(r['cook'] or '')},")
-    out.append(f"        servings = {lab['servings']}, servingSize = {s(lab['size'])},")
+    out.append(f"        servings = {lab['servings']}, servingSize = {s(lab['size'])}, style = {s(r['style'])},")
+    out.append(f"        sideNote = {'null' if r.get('side') is None else s(r['side'])},")
     out.append(f"        perServing = Macros({float(lab['kcal'])}, {float(lab['protein'])}, {float(lab['carbs'])}, {float(lab['fat'])}),")
     out.append("        ingredients = listOf(")
     for i in r["ingredients"]:
