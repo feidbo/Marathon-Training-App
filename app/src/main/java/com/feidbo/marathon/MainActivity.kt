@@ -128,8 +128,7 @@ private fun App(vm: AppViewModel) {
     val calfActions = remember(vm) { CalfActions(vm::setCalf, vm::addCalfTest, vm::toggleCalfDay) }
     val context = androidx.compose.ui.platform.LocalContext.current
     val foodActions = remember(vm) { FoodActions(
-                vm::setNutrition, vm::toggleMeal, vm::toggleShopItem, vm::addWeighIn,
-                vm::addPick, vm::removePick, vm::adjustPick, vm::saveRecipeEdit, vm::toggleCooked,
+                vm::toggleShopItem, vm::addPick, vm::removePick, vm::adjustPick, vm::saveRecipeEdit, vm::toggleCooked,
             ) }
     fun push(s: Screen) = stack.add(s)
     fun pop() { if (stack.isNotEmpty()) stack.removeAt(stack.lastIndex) }

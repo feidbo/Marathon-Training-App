@@ -34,6 +34,7 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -260,11 +261,26 @@ private fun PicksTray(picks: List<com.feidbo.marathon.core.PrepPick>, week: Int,
         Row(Modifier.fillMaxWidth().padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(lookOf(r.style).emoji, modifier = Modifier.padding(end = 6.dp))
             Text(r.title, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f).clickable { onOpen(r.id) }, maxLines = 2)
-            Text("${pk.meals} meals", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            IconButton(onClick = { actions.onRemovePick(week, r.id) }) { Icon(Icons.Filled.Close, contentDescription = "Remove ${r.title}") }
+            if (picks.size > 1) {
+                IconButton(onClick = { actions.onAdjustPick(week, r.id, -1) }, enabled = pk.meals > 1, modifier = Modifier.size(36.dp)) {
+                    Icon(Icons.Filled.Remove, contentDescription = "One meal fewer of ${r.title}")
+                }
+            }
+            Text("${pk.meals}", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+            if (picks.size > 1) {
+                IconButton(onClick = { actions.onAdjustPick(week, r.id, +1) }, modifier = Modifier.size(36.dp)) {
+                    Icon(Icons.Filled.Add, contentDescription = "One meal more of ${r.title}")
+                }
+            } else Text(" meals", style = MaterialTheme.typography.labelMedium)
+            IconButton(onClick = { actions.onRemovePick(week, r.id) }) {
+                Icon(Icons.Filled.Close, contentDescription = "Remove ${r.title}", tint = MaterialTheme.colorScheme.outline)
+            }
         }
     }
-    Button(onClick = onDone, modifier = Modifier.fillMaxWidth().padding(top = 6.dp)) { Text("Shopping list & cooking →") }
+    Text(if (picks.size > 1) "Meals each, of the week's 14 lunches & dinners: − / + moves one between recipes. Lunch and dinner " +
+        "differ every day while no recipe has more than 7." else "One recipe covers all 14 meals — add another for variety.",
+        style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    Button(onClick = onDone, modifier = Modifier.fillMaxWidth().padding(top = 6.dp)) { Text("🛒  Shopping list →") }
 }
 
 @Composable

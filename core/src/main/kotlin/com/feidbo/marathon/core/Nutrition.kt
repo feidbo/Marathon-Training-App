@@ -23,7 +23,7 @@ enum class Dept(val title: String) {
 
 private val deptOf: Map<String, Dept> = mapOf(
     "banana" to Dept.PRODUCE, "apple" to Dept.PRODUCE, "spinach" to Dept.PRODUCE, "potato" to Dept.PRODUCE, "sweet_potato" to Dept.PRODUCE,
-    "chicken" to Dept.MEAT, "turkey" to Dept.MEAT, "beef" to Dept.MEAT,
+    "chicken" to Dept.MEAT, "chicken_raw" to Dept.MEAT, "turkey" to Dept.MEAT, "beef" to Dept.MEAT,
     "yogurt" to Dept.DAIRY, "milk" to Dept.DAIRY, "egg" to Dept.DAIRY, "cottage" to Dept.DAIRY,
     "broccoli" to Dept.FROZEN, "blueberries" to Dept.FROZEN,
     "bread" to Dept.BAKERY, "bagel" to Dept.BAKERY,

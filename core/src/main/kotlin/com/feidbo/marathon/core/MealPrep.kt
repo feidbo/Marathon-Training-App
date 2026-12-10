@@ -56,15 +56,15 @@ fun Recipe.cookLines(edit: RecipeEdit?): List<CookLine> =
 
 /**
  * One meal of a recipe: [servings] of the label serving, plus (when the recipe says to serve it with rice) a cup of
- * cooked rice, plus plain grilled chicken breast when the recipe alone falls short of the meal's protein.
+ * cooked rice, plus plain chicken breast (weighed raw) when the recipe alone falls short of the meal's protein.
  */
 data class Portion(val recipe: Recipe, val servings: Double, val riceGrams: Int, val chickenGrams: Int) {
     val extras: List<Ingredient>
         get() = listOfNotNull(
             if (riceGrams > 0) Ingredient("rice", riceGrams, "White rice (cooked)",
                 "${amountText(riceGrams / MealPrep.RICE_CUP_G.toDouble())} cup cooked", MealPrep.RICE_CUP_G, "cups cooked") else null,
-            if (chickenGrams > 0) Ingredient("chicken", chickenGrams, MealPrep.TOP_UP_LABEL,
-                "${(chickenGrams / MealPrep.OZ_G).roundToInt()} oz cooked") else null,
+            if (chickenGrams > 0) Ingredient("chicken_raw", chickenGrams, MealPrep.TOP_UP_LABEL,
+                "${(chickenGrams / MealPrep.OZ_G).roundToInt()} oz") else null,
         )
     val macros: Macros get() = extras.fold(recipe.perServing * servings) { a, i -> a + i.macros }
 
@@ -83,9 +83,9 @@ data class Portion(val recipe: Recipe, val servings: Double, val riceGrams: Int,
             return if (grams != null) "$text (${(grams * servings).roundToInt()} g)" else text
         }
 
-    /** The whole meal in one line: "2½ cups (633 g) + 1 cup cooked rice + 2 oz grilled chicken breast". */
+    /** The whole meal in one line: "2½ cups (633 g) + 1 cup cooked rice + 3 oz plain chicken breast (raw weight)". */
     val description: String
-        get() = (listOf(amount) + extras.map { if (it.foodId == "rice") "${it.hint} rice" else "${it.hint.removeSuffix(" cooked")} grilled chicken breast" })
+        get() = (listOf(amount) + extras.map { if (it.foodId == "rice") "${it.hint} rice" else "${it.hint} plain chicken breast (raw weight)" })
             .joinToString(" + ")
 }
 
@@ -157,7 +157,9 @@ object MealPrep {
     const val MAX_PICKS = 4
     const val RICE_CUP_G = 158
     const val OZ_G = 28.35
-    const val TOP_UP_LABEL = "Grilled chicken breast (plain)"
+    const val TOP_UP_LABEL = "Chicken breast (plain, raw weight)"
+    /** USDA FoodData Central 171077 (raw boneless skinless breast): "1 piece" = 272 g, used for recipes that count breasts. */
+    const val BREAST_G = 272.0
 
     /** Lunch and dinner recipes for the swipe deck (no breakfast, snacks or desserts). */
     val deck: List<Recipe> by lazy { foodHeroRecipes.values.filter { it.style != "Breakfast" } }
@@ -170,13 +172,13 @@ object MealPrep {
 
     /**
      * The meal: label servings in steps of ½ (whole ones for burritos, meatballs and the like) closest to
-     * [MEAL_KCAL], capped near [MEAL_PROTEIN_MAX]; if that's short of [MEAL_PROTEIN], whole ounces of plain grilled
-     * chicken breast make up the gap.
+     * [MEAL_KCAL], capped near [MEAL_PROTEIN_MAX]; if that's short of [MEAL_PROTEIN], whole ounces of plain chicken
+     * breast (weighed raw, so it adds straight into the recipes' chicken on the shopping list) make up the gap.
      */
     private fun computePortion(r: Recipe): Portion {
         val rice = if (r.sideNote != null) RICE_CUP_G else 0
         val riceM = Ingredient("rice", rice, "").macros
-        val chicken = usdaFoods.getValue("chicken")
+        val chicken = usdaFoods.getValue("chicken_raw")
         val proteinPerOz = chicken.protein / 100 * OZ_G
         val step = if (r.servingSize.contains("cup")) 0.5 else 1.0
         val k = r.perServing.kcal
@@ -243,70 +245,166 @@ object MealPrep {
     }
 
     /**
-     * The week's shopping: each recipe's ingredients (with your edits) times the batches cooked, the plain foods eaten
-     * with the meals, the breakfast extras and that week's fuel servings. The same item in the same unit is added up;
-     * the same item in different units is listed once ("3 + 1½ cups chopped").
+     * The week's shopping: each recipe's ingredients (with your edits) times the batches cooked, the plain chicken and
+     * rice served with the meals, and the breakfast extras. The same thing is added up across recipes even when the
+     * recipes name or measure it differently (see [ShopMerge]): 1 lb chicken breast + 3 breasts + the plain chicken
+     * become one weight; teaspoons, tablespoons and cups become one volume.
      */
-    fun shoppingList(p: NutritionProfile, weekDays: List<PlannedDay>, menu: WeekMenu, edits: Map<String, RecipeEdit>): List<ShopItem> {
+    fun shoppingList(weekDays: List<PlannedDay>, menu: WeekMenu, edits: Map<String, RecipeEdit>): List<ShopItem> {
         if (weekDays.isEmpty()) return emptyList()
-        data class Key(val item: String, val unit: String, val dept: Dept)
-        val amounts = linkedMapOf<Key, Double?>()
-        val usedBy = mutableMapOf<String, LinkedHashSet<String>>()
+        val lines = mutableListOf<ShopMerge.Line>()
         for (b in menu.batches) for (line in b.recipe.cookLines(edits[b.recipe.id])) {
             val dept = line.dept ?: continue
             if (line.removed || line.isHeading || line.item.isBlank()) continue
-            val k = Key(line.item.trim(), if (line.unit == "cups") "cup" else line.unit, dept)
-            amounts[k] = if (line.amount == null || (k in amounts && amounts[k] == null)) null
-            else (amounts[k] ?: 0.0) + line.amount * b.batches
-            usedBy.getOrPut(k.item) { linkedSetOf() } += b.recipe.title
+            val item = line.item.trim()
+            if (item == "Salt & black pepper") {          // "½ teaspoon each salt and black pepper"
+                val unit = line.unit.removeSuffix(" each")
+                lines += ShopMerge.Line("Salt", line.amount?.times(b.batches), unit, dept, b.recipe.title)
+                lines += ShopMerge.Line("Black pepper", line.amount?.times(b.batches), unit, dept, b.recipe.title)
+            } else lines += ShopMerge.Line(item, line.amount?.times(b.batches), line.unit, dept, b.recipe.title)
         }
-        // Teaspoons fold into tablespoons when the same item is also measured in tablespoons (3 tsp = 1 Tbsp).
-        for (k in amounts.keys.filter { it.unit == "tsp" }.toList()) {
-            val tbsp = Key(k.item, "Tbsp", k.dept)
-            val tsp = amounts[k]
-            if (tbsp in amounts && tsp != null && amounts[tbsp] != null) {
-                amounts[tbsp] = amounts.getValue(tbsp)!! + tsp / 3
-                amounts.remove(k)
-            }
-        }
-        // Things bought whole (a count, cloves, cans, packages) round up: you can't buy half an onion.
-        fun whole(unit: String) = unit.isEmpty() || unit.substringBefore(' ') in
-            setOf("clove", "head", "stalk", "breast", "leaf", "slice", "can", "package", "jar", "small", "large")
-        val fromRecipes = amounts.entries.groupBy { it.key.item to it.key.dept }.map { (id, entries) ->
-            val parts = entries.map { (k, amt) ->
-                val a = amt?.let { if (whole(k.unit)) ceil(it - 1e-9) else it }
-                if (a == null) "as needed" else unitAmount(a, k.unit)
-            }.distinct()
-            ShopItem("r:${id.first}", id.first, parts.joinToString(" + "), id.second, usedBy[id.first].orEmpty().toList())
-        }
+        // Plain chicken and rice served with the meals; other plain foods (the breakfast yogurt and protein powder).
         val grams = linkedMapOf<String, Int>()
         val firstOf = mutableMapOf<String, Ingredient>()
-        fun add(i: Ingredient, times: Int = 1) {
-            grams[i.foodId] = (grams[i.foodId] ?: 0) + i.grams * times
-            firstOf.putIfAbsent(i.foodId, i)
-        }
-        var fuel = 0
-        for (d in weekDays) {
-            MealSlot.entries.forEach { s -> menu.meal(s, d.date.dayOfWeek).items.forEach { add(it) } }
-            fuel += Nutrition.target(p, d, menu).fuelServings
-        }
-        // Spread the fuel servings evenly over the four options.
-        Nutrition.fuelOptions.forEachIndexed { i, m ->
-            m.items.forEach { add(it, (fuel + Nutrition.fuelOptions.size - 1 - i) / Nutrition.fuelOptions.size) }
-        }
-        val plain = grams.filterValues { it > 0 }.map { (id, g) ->
-            val i = firstOf.getValue(id)
-            val amount = when {
-                id == "chicken" -> shopAmount(g) + " cooked"
-                i.unitGrams != null && i.unitName == "tsp" && g.toDouble() / i.unitGrams >= 12 ->
-                    // 48 tsp = 1 cup
-                    "${amountText(g.toDouble() / i.unitGrams)} tsp (about ${amountText(Math.round(g.toDouble() / i.unitGrams / 48 * 4) / 4.0)} cup)"
-                i.unitGrams != null -> "${amountText(g.toDouble() / i.unitGrams)} ${i.unitName}"
-                else -> shopAmount(g)
+        for (d in weekDays) MealSlot.entries.forEach { s ->
+            menu.meal(s, d.date.dayOfWeek).items.forEach { i ->
+                grams[i.foodId] = (grams[i.foodId] ?: 0) + i.grams
+                firstOf.putIfAbsent(i.foodId, i)
             }
-            val note = if (id == "chicken") "Buy more raw: chicken loses weight as it cooks" else ""
-            ShopItem("f:$id", i.label, amount, i.dept, note = note)
         }
-        return (fromRecipes + plain).sortedWith(compareBy({ it.dept.ordinal }, { it.label.lowercase() }))
+        val plain = mutableListOf<ShopItem>()
+        for ((id, g) in grams) {
+            if (g <= 0) continue
+            val i = firstOf.getValue(id)
+            when (id) {
+                "chicken_raw" -> lines += ShopMerge.Line(ShopMerge.CHICKEN, g / OZ_G, "oz", Dept.MEAT, ShopMerge.PLAIN_CHICKEN)
+                "rice" -> lines += ShopMerge.Line(ShopMerge.RICE, g / RICE_CUP_G.toDouble(), "cup cooked", Dept.PANTRY, ShopMerge.PLAIN_RICE)
+                else -> plain += ShopItem("f:$id", i.label,
+                    if (i.unitGrams != null) "${amountText(g.toDouble() / i.unitGrams)} ${i.unitName}" else shopAmount(g), i.dept)
+            }
+        }
+        return (ShopMerge.merge(lines) + plain).sortedWith(compareBy({ it.dept.ordinal }, { it.label.lowercase() }))
     }
 }
+
+/**
+ * Adds up the week's ingredients the way you'd buy them. Only exact conversions are used (16 oz = 1 lb; 3 tsp = 1 Tbsp;
+ * 16 Tbsp = 1 cup) plus one sourced weight: a counted chicken breast is [MealPrep.BREAST_G] (USDA FoodData Central).
+ */
+object ShopMerge {
+    const val CHICKEN = "Chicken breast (boneless, skinless)"
+    const val RICE = "White rice (cooked)"
+    const val PLAIN_CHICKEN = "Plain chicken for your meals"
+    const val PLAIN_RICE = "Rice with your meals"
+
+    /** One recipe line (already multiplied by the batches cooked). */
+    data class Line(val item: String, val amount: Double?, val unit: String, val dept: Dept, val recipe: String)
+
+    /** The same product named differently by different recipes. */
+    private val same = mapOf(
+        "Chicken, boneless & skinless (breasts or thighs)" to CHICKEN,
+        "Chicken broth" to "Low-sodium chicken broth",
+        "Ground cumin" to "Cumin",
+    )
+
+    /** "X or Y" ingredients join whichever of the options is already on the week's list (the first found). */
+    private val either = mapOf(
+        "Lean ground turkey or beef (15% fat)" to listOf("Lean ground beef (15% fat)", "Lean ground turkey"),
+        "Shredded cheese (cheddar or Mexican blend)" to listOf("Cheddar cheese (shredded)"),
+        "Diced or crushed tomatoes" to listOf("Diced tomatoes", "Crushed tomatoes"),
+        "Condensed soup (tomato or cream of mushroom)" to listOf("Cream of mushroom soup"),
+        "Bell pepper (small) or jalapeño" to listOf("Bell peppers", "Green bell peppers"),
+        "Tomatoes (fresh or canned)" to listOf("Tomatoes (fresh)"),
+        "Low-sodium broth (any type)" to listOf("Low-sodium chicken broth", "Low-sodium beef broth"),
+        "White or brown rice" to listOf(RICE, "Brown rice"),
+        "Mixed vegetables (fresh or frozen)" to listOf("Frozen mixed vegetables"),
+    )
+
+    private val tspIn = mapOf("cup" to 48.0, "cups" to 48.0, "Tbsp" to 3.0, "tsp" to 1.0)
+
+    private sealed interface Qty
+    private data class Volume(val descriptor: String) : Qty
+    private object Weight : Qty
+    private data class Can(val sizeOz: Double, val unit: String) : Qty
+    private data class Other(val unit: String) : Qty
+
+    /** What [unit] measures, and how many base units (tsp, oz, cans, or the unit itself) one of it is. */
+    private fun measure(item: String, unit: String): Pair<Qty, Double> {
+        val first = unit.substringBefore(' ')
+        val rest = unit.substringAfter(' ', "")
+        tspIn[first]?.let { return Volume(rest) to it }
+        if (unit == "lb") return Weight to 16.0
+        if (unit == "oz") return Weight to 1.0
+        if (unit == "breast" && item == CHICKEN) return Weight to MealPrep.BREAST_G / MealPrep.OZ_G
+        Regex("""^can \((\d+(?:\.\d+)?) oz\)$""").find(unit)?.let { return Can(it.groupValues[1].toDouble(), unit) to 1.0 }
+        return Other(unit) to 1.0
+    }
+
+    fun merge(lines: List<Line>): List<ShopItem> {
+        val names = lines.map { same[it.item] ?: it.item }.toSet()
+        fun canonical(item: String): String {
+            val s = same[item] ?: item
+            return either[s]?.firstOrNull { it in names } ?: s
+        }
+        val byItem = linkedMapOf<String, MutableList<Line>>()
+        for (l in lines) byItem.getOrPut(canonical(l.item)) { mutableListOf() } += l
+        return byItem.map { (item, ls) ->
+            val dept = ls.firstOrNull { it.item == item }?.dept ?: ls.first().dept
+            val recipes = ls.map { it.recipe }.distinct()
+            val notes = buildList {
+                // Say when an "X or Y" ingredient was counted in with this one.
+                ls.filter { it.item in either && it.item != item }.map { it.item }.distinct().forEach { add("Includes \u201c$it\u201d") }
+                if (item == CHICKEN && ls.any { it.unit == "breast" }) add("Breasts counted at about ${amountText(MealPrep.BREAST_G / 453.59)} lb each (USDA)")
+            }
+            ShopItem("r:$item", item, amountOf(item, ls), dept, recipes, notes.joinToString(" · "))
+        }
+    }
+
+    private fun amountOf(item: String, ls: List<Line>): String {
+        if (ls.any { it.amount == null }) {
+            val known = ls.filter { it.amount != null }
+            return if (known.isEmpty()) "as needed" else amountOf(item, known) + " + some"
+        }
+        val totals = linkedMapOf<Qty, Double>()
+        for (l in ls) {
+            val (q, k) = measure(item, l.unit)
+            // Cans of nearly the same size (14.5, 15, 15.5 oz) are the same can on the shelf.
+            val key = if (q is Can) totals.keys.filterIsInstance<Can>().firstOrNull { abs(it.sizeOz - q.sizeOz) / q.sizeOz <= 0.07 } ?: q else q
+            totals[key] = (totals[key] ?: 0.0) + l.amount!! * k
+        }
+        val sizes = ls.mapNotNull { (measure(item, it.unit).first as? Can)?.sizeOz }.distinct()
+        return totals.map { (q, v) ->
+            when (q) {
+                is Volume -> volumeText(v, q.descriptor)
+                Weight -> if (v >= 16 || ls.any { it.unit != "oz" }) unitAmount(roundUp(v / 16, 8), "lb") else "${amountText(roundUp(v, 1))} oz"
+                is Can -> {
+                    val same = sizes.filter { abs(it - q.sizeOz) / q.sizeOz <= 0.07 }.sorted()
+                    val unit = if (same.size > 1) "can (${fmtOz(same.first())}–${fmtOz(same.last())} oz)" else q.unit
+                    unitAmount(ceil(v - 1e-9), unit)
+                }
+                is Other -> unitAmount(if (whole(q.unit)) ceil(v - 1e-9) else v, q.unit)
+            }
+        }.joinToString(" + ")
+    }
+
+    private fun fmtOz(x: Double) = if (x == Math.floor(x)) x.toInt().toString() else x.toString()
+
+    /** Rounded up to the nearest 1/[per] (so the list never says less than the recipes need). */
+    private fun roundUp(x: Double, per: Int) = ceil(x * per - 1e-6) / per
+
+    /** In cups, tablespoons or teaspoons, whichever says it exactly (to within 1%) in the biggest unit. */
+    private fun volumeText(tsp: Double, descriptor: String): String {
+        for ((unit, k, min) in listOf(Triple("cup", 48.0, 0.25), Triple("Tbsp", 3.0, 1.0))) {
+            val v = tsp / k
+            val r = Math.round(v * 8) / 8.0
+            if (v >= min && abs(r - v) <= 0.01 * v) return unitAmount(r, listOf(unit, descriptor).filter { it.isNotEmpty() }.joinToString(" "))
+        }
+        if (tsp >= 12) return unitAmount(roundUp(tsp / 48, 8), listOf("cup", descriptor).filter { it.isNotEmpty() }.joinToString(" "))
+        return unitAmount(roundUp(tsp, 8), listOf("tsp", descriptor).filter { it.isNotEmpty() }.joinToString(" "))
+    }
+
+    /** Things bought whole (a count, cloves, heads, packages) round up: you can't buy half an onion. */
+    private fun whole(unit: String) = unit.isEmpty() || unit.substringBefore(' ') in
+        setOf("clove", "head", "stalk", "breast", "leaf", "slice", "package", "jar", "small", "large")
+}
+

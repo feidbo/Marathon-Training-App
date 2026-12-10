@@ -396,3 +396,27 @@ default menu, so past weeks and calorie targets don't change. Lunch and dinner a
 whenever no recipe has more than 7 of the 14 meals (with 8 or more, one day must repeat).
 Sources and app decisions: docs/evidence/nutrition.md, "Recipes and portions". Saved data: three new optional
 fields (prepPicks, recipeEdits, cookChecks); files from older versions load with them empty (tested).
+
+### Amendment, Dec 10 2026 (later) — Food tab simplified; ingredients add up (your requests)
+**Asked:** make the Food tab just recipes, shopping and cooking; when two recipes share an ingredient, add it up
+(e.g. 1 lb chicken + 1¼ lb chicken breast = 2¼ lb).
+
+**Now.** The Food tab has three pages: Recipes (swipe deck, picks with − / + meals), Shop, Cook. Removed from the
+app: daily calorie and protein targets, fuel servings, meal ticks, the weigh-in and the profile card. The saved data
+is kept (past meal-tick XP still counts; past weigh-ins stay in the progress report). The meals are unchanged:
+about 650 kcal / 60 g protein each, about 1,400–1,850 kcal a day with breakfast — a short note on the tab says
+to eat more around big runs.
+
+**Adding up.** The shopping list merges the same ingredient across recipes:
+- Names: "breasts or thighs" chicken joins chicken breast; chicken broth joins low-sodium chicken broth; ground
+  cumin joins cumin; "X or Y" ingredients (turkey or beef, cheddar or Mexican blend, …) join whichever option the
+  week already has; "salt and pepper, ½ tsp each" becomes salt and black pepper.
+- Units, exact conversions only: 16 oz = 1 lb; 3 tsp = 1 Tbsp; 16 Tbsp = 1 cup; cans of 14.5–15.5 oz count as one
+  can size. Shown in the biggest unit that says the amount to within 1%, otherwise rounded up.
+- Chicken counted in breasts (some recipes say "4 chicken breasts") is weighed at USDA's 272 g per piece (FoodData
+  Central 171077, raw boneless skinless breast).
+- The plain chicken that tops up a meal's protein is now weighed raw (USDA 171077: 120 kcal, 22.5 g protein per
+  100 g) instead of grilled, so it adds straight into the chicken you buy. Cooked chicken from a recipe ("2 cups
+  chopped cooked chicken") stays its own line: turning it into raw weight would need a cooking-yield figure not
+  checked for this app.
+

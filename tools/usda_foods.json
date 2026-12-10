@@ -230,5 +230,13 @@
   "p": 58.14,
   "c": 29.07,
   "f": 1.16
+ },
+ "chicken_raw": {
+  "fdc": 171077,
+  "desc": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw",
+  "p": 22.5,
+  "f": 2.62,
+  "c": 0.0,
+  "kcal": 120.0
  }
 }

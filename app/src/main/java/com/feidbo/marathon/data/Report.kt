@@ -3,8 +3,8 @@ package com.feidbo.marathon.data
 import com.feidbo.marathon.core.CalfGuide
 import com.feidbo.marathon.core.DayStatus
 import com.feidbo.marathon.core.Exercises
+import com.feidbo.marathon.core.MealPrep
 import com.feidbo.marathon.core.MealSlot
-import com.feidbo.marathon.core.Nutrition
 import com.feidbo.marathon.core.Plan
 import com.feidbo.marathon.core.Progress
 import com.feidbo.marathon.core.STRENGTH_NOTE
@@ -113,23 +113,23 @@ fun progressReport(data: AppData, schedule: Schedule, progress: Progress, today:
     }
     appendLine()
 
-    val n = data.nutrition
     appendLine("FOOD")
-    if (!n.enabled) appendLine("- Meal plan off")
-    else {
-        appendLine("- ${formatMiles(n.weightLb)} lb · age ${n.age} · ${formatMiles(n.bodyFatPct)}% body fat · activity ×${n.activityFactor} · deficit ${n.deficitPct}%")
-        schedule.on(today)?.let { sd ->
-            val t = Nutrition.target(n, sd.day)
-            appendLine("- Today's target: ${t.kcal} kcal, ${t.proteinG} g protein, ${t.fuelServings} fuel servings")
-        }
-        val days = data.mealDays.count { it <= Plan.indexOf(today) }
-        appendLine("- Days with every meal ticked: $days")
+    val week = schedule.on(today)?.original?.week
+    if (week != null) for ((w, label) in listOf(week to "This week", week + 1 to "Next week")) {
+        val picks = data.prepPicks[w].orEmpty()
+        appendLine("- $label: " + if (picks.isEmpty()) "default menu" else picks.joinToString(", ") { pk ->
+            "${MealPrep.recipe(pk.recipeId)?.title ?: pk.recipeId} ×${pk.meals}"
+        })
     }
+    data.recipeEdits.filterValues { it.note.isNotBlank() }.forEach { (id, e) ->
+        appendLine("- Note on ${MealPrep.recipe(id)?.title ?: id}: ${e.note}")
+    }
+    val days = data.mealDays.count { it <= Plan.indexOf(today) }
+    if (days > 0) appendLine("- Days with every meal ticked (older versions): $days")
     if (data.weighIns.isNotEmpty()) {
         appendLine("- Weigh-ins: " + data.weighIns.sortedBy { it.dayIndex }.joinToString(", ") {
             "${dayFmt.format(Plan.days[it.dayIndex].date)} ${formatMiles(it.lb)} lb"
         })
-        Nutrition.weighInAdvice(data.weighIns)?.let { appendLine("- Trend: $it") }
     }
     appendLine()
 

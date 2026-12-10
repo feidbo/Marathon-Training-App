@@ -60,93 +60,50 @@ import com.feidbo.marathon.core.unitAmount
 import com.feidbo.marathon.ui.theme.StatusColors
 import kotlin.math.roundToInt
 
-/**
- * Shop & cook: the week's picks (and how the 14 meals are shared), the shopping list by aisle, and a cook view for
- * each batch with the amounts already multiplied.
- */
+/** Which recipes the week uses, in one line, with a nudge to pick when it's still the default menu. */
 @Composable
-internal fun PrepPage(state: UiState, prep: PrepWeek, actions: FoodActions, weekChips: @Composable () -> Unit, onPickRecipes: () -> Unit) {
+private fun WeekHeader(state: UiState, prep: PrepWeek, title: String, weekChips: @Composable () -> Unit, onPickRecipes: () -> Unit) {
+    val menu = menuFor(state, prep.week)
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(title, style = MaterialTheme.typography.titleMedium)
+        weekChips()
+        Text(menu.picks.joinToString(" · ") { pk -> MealPrep.recipe(pk.recipeId)?.let { "${lookOf(it.style).emoji} ${it.title}" } ?: "" } +
+            " · 🍳 breakfast muffins", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        if (!menu.chosen) {
+            Surface(shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.secondaryContainer, modifier = Modifier.fillMaxWidth()) {
+                Row(Modifier.padding(start = 12.dp, end = 4.dp, top = 4.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text("No recipes picked for this week yet, so this is the default menu.", style = MaterialTheme.typography.bodySmall,
+                        modifier = Modifier.weight(1f))
+                    TextButton(onClick = onPickRecipes) { Text("Pick") }
+                }
+            }
+        }
+    }
+}
+
+/** One shopping list for the week, by aisle, with the same ingredient added up across recipes. */
+@Composable
+internal fun ShopPage(state: UiState, prep: PrepWeek, actions: FoodActions, weekChips: @Composable () -> Unit, onPickRecipes: () -> Unit) {
     val week = prep.week
     val menu = menuFor(state, week)
-    val edits = state.data.recipeEdits
     val weekDays = state.schedule.days.filter { it.original.week == week }.map { it.day }
-    var cooking by rememberSaveable { mutableStateOf<String?>(null) }
-
-    // 1 — the plan.
-    SectionCard {
-        Text(if (prep.isNext) "Next week's prep" else "This week's prep", style = MaterialTheme.typography.titleMedium)
-        Text("${weekRange(state, week)} · ${MealPrep.MEALS_PER_WEEK} lunches & dinners, plus 7 breakfasts. Shop, then cook once.",
-            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Spacer(Modifier.height(6.dp))
-        weekChips()
-        if (!menu.chosen) {
-            Surface(shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.secondaryContainer,
-                modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
-                Column(Modifier.padding(12.dp)) {
-                    Text("You haven't picked recipes for this week, so it uses the default menu below.",
-                        style = MaterialTheme.typography.bodyMedium)
-                    Button(onClick = onPickRecipes, modifier = Modifier.padding(top = 6.dp)) { Text("🍽️  Swipe recipes") }
-                }
-            }
-        }
-        menu.picks.forEach { pk ->
-            val r = MealPrep.recipe(pk.recipeId) ?: return@forEach
-            Row(Modifier.fillMaxWidth().padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text(lookOf(r.style).emoji, style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(end = 8.dp))
-                Column(Modifier.weight(1f)) {
-                    Text(r.title, style = MaterialTheme.typography.titleSmall, maxLines = 2)
-                    Text(MealPrep.portion(r).description, style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2)
-                }
-                if (menu.chosen && menu.picks.size > 1) {
-                    IconButton(onClick = { actions.onAdjustPick(week, r.id, -1) }, enabled = pk.meals > 1) {
-                        Icon(Icons.Filled.Remove, contentDescription = "One meal fewer of ${r.title}")
-                    }
-                }
-                Text("${pk.meals}", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                if (menu.chosen && menu.picks.size > 1) {
-                    IconButton(onClick = { actions.onAdjustPick(week, r.id, +1) }) {
-                        Icon(Icons.Filled.Add, contentDescription = "One meal more of ${r.title}")
-                    }
-                } else Text(" meals", style = MaterialTheme.typography.labelMedium)
-                if (menu.chosen) {
-                    IconButton(onClick = { actions.onRemovePick(week, r.id) }) {
-                        Icon(Icons.Filled.Close, contentDescription = "Remove ${r.title}", tint = MaterialTheme.colorScheme.outline)
-                    }
-                }
-            }
-        }
-        if (menu.chosen) {
-            Row(Modifier.fillMaxWidth().padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text(if (menu.picks.size > 1) "− / + moves a meal between recipes. Lunch and dinner differ every day while no recipe has more than 7 meals."
-                    else "One recipe covers all 14 meals — add another for variety.",
-                    style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
-                if (menu.picks.size < MealPrep.MAX_PICKS) TextButton(onClick = onPickRecipes) { Text("+ Add") }
-            }
-        }
-        DayGrid(state, week)
-    }
-
-    // 2 — shopping.
-    val shop = MealPrep.shoppingList(state.data.nutrition, weekDays, menu, edits)
+    val shop = MealPrep.shoppingList(weekDays, menu, state.data.recipeEdits)
     val ticked = state.data.shopChecks[week].orEmpty()
     var hideTicked by rememberSaveable { mutableStateOf(false) }
+
+    WeekHeader(state, prep, if (prep.isNext) "Shopping for next week" else "Shopping for this week", weekChips, onPickRecipes)
     SectionCard {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("🛒  Shopping list", style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
-            Text("${shop.count { it.key in ticked }} / ${shop.size}", style = MaterialTheme.typography.labelLarge)
+            Text("🛒  ${shop.count { it.key in ticked }} of ${shop.size}", style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+            FilterChip(selected = hideTicked, onClick = { hideTicked = !hideTicked }, label = { Text("Hide ticked") })
         }
         LinearProgressIndicator(
             progress = { if (shop.isEmpty()) 0f else shop.count { it.key in ticked }.toFloat() / shop.size },
             color = StatusColors.done, trackColor = MaterialTheme.colorScheme.surfaceVariant,
             modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp).height(6.dp).clip(RoundedCornerShape(3.dp)),
         )
-        Text("Everything for the week by aisle, with your recipe changes. Tap to tick off. Cooked rice and chicken are " +
-            "the cooked amounts; the week's fuel servings are included.",
+        Text("Everything for the week's cook, with your recipe changes. The same ingredient is added up across recipes.",
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(top = 4.dp)) {
-            FilterChip(selected = hideTicked, onClick = { hideTicked = !hideTicked }, label = { Text("Hide ticked") })
-        }
         var dept: Dept? = null
         shop.filter { !hideTicked || it.key !in ticked }.forEach { item ->
             if (item.dept != dept) {
@@ -168,33 +125,42 @@ internal fun PrepPage(state: UiState, prep: PrepWeek, actions: FoodActions, week
                     Text(item.label, style = MaterialTheme.typography.bodyLarge,
                         textDecoration = if (done) TextDecoration.LineThrough else null,
                         color = if (done) MaterialTheme.colorScheme.outline else MaterialTheme.colorScheme.onSurface)
-                    if (item.forRecipes.isNotEmpty() && !done) {
+                    if (!done && item.forRecipes.isNotEmpty()) {
                         Text(item.forRecipes.joinToString(", "), style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
+                            color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
-                    if (item.note.isNotEmpty() && !done) {
+                    if (!done && item.note.isNotEmpty()) {
                         Text(item.note, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
                 Spacer(Modifier.width(8.dp))
-                Text(item.amount, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold,
+                Text(item.amount, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold,
                     color = if (done) MaterialTheme.colorScheme.outline else MaterialTheme.colorScheme.onSurface,
-                    modifier = Modifier.fillMaxWidth(0.42f))
+                    modifier = Modifier.fillMaxWidth(0.4f))
             }
         }
         if (hideTicked && shop.isNotEmpty() && shop.all { it.key in ticked }) {
             Text("✅ Got everything.", style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 8.dp))
         }
     }
+}
 
-    // 3 — cooking.
+/** Prep day: each batch to cook (tap for the cooking view), the plain chicken and rice, and storing the week. */
+@Composable
+internal fun CookPage(state: UiState, prep: PrepWeek, actions: FoodActions, weekChips: @Composable () -> Unit, onPickRecipes: () -> Unit) {
+    val week = prep.week
+    val menu = menuFor(state, week)
+    val edits = state.data.recipeEdits
     val cooked = state.data.cookChecks[week].orEmpty()
+    var cooking by rememberSaveable { mutableStateOf<String?>(null) }
+
+    WeekHeader(state, prep, if (prep.isNext) "Cooking for next week" else "Cooking for this week", weekChips, onPickRecipes)
     SectionCard {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("👩‍🍳  Cook", style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
-            Text("${menu.batches.count { it.recipe.id in cooked }} / ${menu.batches.size} done", style = MaterialTheme.typography.labelLarge)
+            Text("👩‍🍳  ${menu.batches.count { it.recipe.id in cooked }} of ${menu.batches.size} cooked", style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.weight(1f))
         }
-        Text("Tap a recipe for a cooking view with the amounts already multiplied and steps you can tick off.",
+        Text("Tap a recipe for the cooking view: amounts already multiplied, steps to tick off, screen kept on.",
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         menu.batches.forEach { b ->
             val done = b.recipe.id in cooked
@@ -219,17 +185,20 @@ internal fun PrepPage(state: UiState, prep: PrepWeek, actions: FoodActions, week
                 }
             }
         }
-        if (menu.batches.any { it.portion?.chickenGrams?.let { g -> g > 0 } == true }) {
-            val g = menu.batches.sumOf { b -> (b.portion?.chickenGrams ?: 0) * b.meals }
-            Text("Also: grill or bake about ${(g / MealPrep.OZ_G).roundToInt()} oz (cooked) of plain chicken breast to portion " +
-                "with the meals that list it.", style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 10.dp))
+        val chickenG = menu.batches.sumOf { b -> (b.portion?.chickenGrams ?: 0) * b.meals }
+        if (chickenG > 0) {
+            Text("Also: cook ${(chickenG / MealPrep.OZ_G).roundToInt()} oz (raw weight) of plain chicken breast, grilled or baked, " +
+                "to portion with the meals that list it. It's included in the chicken on your shopping list.",
+                style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 10.dp))
         }
-        if (menu.batches.any { (it.portion?.riceGrams ?: 0) > 0 }) {
-            val cups = menu.batches.sumOf { b -> (b.portion?.riceGrams ?: 0) * b.meals } / MealPrep.RICE_CUP_G.toDouble()
-            Text("Also: cook rice — ${amountText(cups)} cups cooked in all (about 1 cup dry makes 3 cooked).",
+        val riceG = menu.batches.sumOf { b -> (b.portion?.riceGrams ?: 0) * b.meals }
+        if (riceG > 0) {
+            Text("Also: cook rice — ${amountText(riceG / MealPrep.RICE_CUP_G.toDouble())} cups cooked in all (one cup per meal that lists it).",
                 style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 4.dp))
         }
-        HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant, modifier = Modifier.padding(vertical = 8.dp))
+        DayGrid(state, week)
+    }
+    SectionCard {
         Text("Storing a week of meals", style = MaterialTheme.typography.titleSmall)
         Text(Nutrition.PREP_STORAGE, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }

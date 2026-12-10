@@ -13,6 +13,7 @@ internal val usdaFoods: Map<String, Food> = mapOf(
     "bread" to Food("bread", 172688, "Bread, whole-wheat, commercially prepared", 252.0, 12.45, 42.71, 3.5),
     "broccoli" to Food("broccoli", 169967, "Broccoli, cooked, boiled, drained, without salt", 35.0, 2.38, 7.18, 0.41),
     "chicken" to Food("chicken", 171534, "Chicken, broiler or fryers, breast, skinless, boneless, meat only, cooked, grilled", 151.0, 30.54, 0.0, 3.17),
+    "chicken_raw" to Food("chicken_raw", 171077, "Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw", 120.0, 22.5, 0.0, 2.62),
     "cottage" to Food("cottage", 172182, "Cheese, cottage, lowfat, 2% milkfat", 81.0, 10.45, 4.76, 2.27),
     "egg" to Food("egg", 173424, "Egg, whole, cooked, hard-boiled", 155.0, 12.58, 1.12, 10.61),
     "honey" to Food("honey", 169640, "Honey", 304.0, 0.3, 82.4, 0.0),

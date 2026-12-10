@@ -75,9 +75,13 @@ dietitian/nutritionist for a personalized nutrition plan").
   mole, pineapple veggie chicken, sweet and sour chicken), plus the chicken cabbage stir-fry, which has almost no
   carbohydrate of its own (an app decision, marked in the recipe).
 - Shopping amounts convert Food Hero's "1 cup chopped onion (about 1 medium)" equivalence as published.
+- Chicken (Dec 10 2026): the plain top-up chicken is weighed raw, USDA FoodData Central 171077 (chicken breast,
+  boneless skinless, raw: 120 kcal, 22.5 g protein, 2.62 g fat per 100 g; fetched from the FDC API). Recipes that
+  count breasts are converted with that entry's "1 piece" = 272 g. The grilled entry (171534) is no longer used
+  for meals.
 - App decisions, not from a source: each lunch/dinner is sized to about 650 kcal and 60 g protein (in half
-  servings for cup-measured recipes), topped up with plain grilled chicken breast (USDA values) in whole ounces
-  when the recipe alone is short of protein; 2–4 recipes share a week's 14 meals; batches round up to the half
+  servings for cup-measured recipes), topped up with plain chicken breast (USDA values) in whole ounces
+  (weighed raw) when the recipe alone is short of protein; 2–4 recipes share a week's 14 meals; batches round up to the half
   batch. Your ingredient edits change the shopping list and cook view but not the nutrition, which stays the
   published label (the app says so).
 

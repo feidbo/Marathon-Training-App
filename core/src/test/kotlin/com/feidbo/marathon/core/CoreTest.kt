@@ -774,7 +774,8 @@ class NutritionTest {
             val menu = MealPrep.menu(week, null)
             val m = MealSlot.entries.map { menu.meal(it, dow).macros }.reduce { a, b -> a + b }
             assertTrue("protein ${m.protein}", m.protein >= 165)
-            assertTrue("kcal ${m.kcal}", m.kcal in 1650.0..2100.0)
+            // Light breakfast + two ~650 kcal meals (the plain chicken is counted at its raw weight since Dec 10).
+            assertTrue("kcal ${m.kcal}", m.kcal in 1600.0..2100.0)
             assertTrue("fat share", m.fat * 9 / m.kcal >= 0.15)
         }
         assertTrue(Nutrition.fuelOptions.all { it.macros.kcal in 215.0..275.0 })
@@ -857,7 +858,7 @@ class NutritionTest {
     @Test fun shoppingListScalesTheRecipesForOneCookPerWeek() {
         val weekDays = Plan.weekDays(5)
         val menu = MealPrep.menu(5, null)
-        val list = MealPrep.shoppingList(p, weekDays, menu, emptyMap())
+        val list = MealPrep.shoppingList(weekDays, menu, emptyMap())
         assertEquals(list.size, list.map { it.key }.toSet().size)
         assertEquals(list.map { it.dept.ordinal }.sorted(), list.map { it.dept.ordinal })
         // Every recipe batch covers its meals.
@@ -883,12 +884,45 @@ class NutritionTest {
                 0 to IngredientEdit(1.5, "lb", "Chicken thighs (boneless)")),
             added = listOf(RecipeIngredient("1 lime", 1.0, "", "Lime", Dept.PRODUCE)),
         )
-        val edited = MealPrep.shoppingList(p, Plan.weekDays(5), MealPrep.menu(5, null), mapOf(r.id to edit))
+        val edited = MealPrep.shoppingList(Plan.weekDays(5), MealPrep.menu(5, null), mapOf(r.id to edit))
         assertTrue(edited.any { it.label == "Lime" })
         assertTrue(edited.any { it.label == "Chicken thighs (boneless)" && it.amount.endsWith("lb") })
         assertTrue(edited.none { it.label == "Cornstarch" })   // the stir-fry was the week's only use
         assertTrue(r.cookLines(edit).first().edited)
         assertEquals("1½ lb Chicken thighs (boneless)", r.cookLines(edit).first().text)
+    }
+
+    @Test fun theSameIngredientAddsUpAcrossRecipes() {
+        fun line(item: String, amount: Double, unit: String, dept: Dept = Dept.MEAT) = ShopMerge.Line(item, amount, unit, dept, "r")
+        // Your example: 1 lb of chicken in one recipe and 1¼ lb of chicken breast in another → one line, 2¼ lb.
+        val chicken = ShopMerge.merge(listOf(line("Chicken, boneless & skinless (breasts or thighs)", 1.0, "lb"), line(ShopMerge.CHICKEN, 1.25, "lb")))
+        assertEquals(1, chicken.size)
+        assertEquals(ShopMerge.CHICKEN, chicken[0].label)
+        assertEquals("2¼ lb", chicken[0].amount)
+        // Counted breasts (USDA: 272 g each) and the plain chicken served with the meals (ounces, raw) join it.
+        val more = ShopMerge.merge(listOf(line(ShopMerge.CHICKEN, 1.0, "lb"), line(ShopMerge.CHICKEN, 2.0, "breast"),
+            ShopMerge.Line(ShopMerge.CHICKEN, 20.0, "oz", Dept.MEAT, ShopMerge.PLAIN_CHICKEN)))
+        assertEquals(1, more.size)
+        assertEquals("3½ lb", more[0].amount)   // 16 + 19.2 + 20 oz = 55.2 oz = 3.45 lb, rounded up to the eighth
+        // Teaspoons, tablespoons and cups of the same thing are one volume.
+        assertEquals("5 Tbsp", ShopMerge.merge(listOf(line("Vegetable oil", 3.0, "Tbsp", Dept.SPICES), line("Vegetable oil", 6.0, "tsp", Dept.SPICES)))[0].amount)
+        assertEquals("½ cup", ShopMerge.merge(listOf(line("Vegetable oil", 4.0, "Tbsp", Dept.SPICES), line("Vegetable oil", 0.25, "cup", Dept.SPICES)))[0].amount)
+        // "Turkey or beef" joins the beef already on the list; nearly-equal can sizes are one can.
+        val beef = ShopMerge.merge(listOf(line("Lean ground turkey or beef (15% fat)", 1.0, "lb"), line("Lean ground beef (15% fat)", 1.0, "lb")))
+        assertEquals(listOf("Lean ground beef (15% fat)" to "2 lb"), beef.map { it.label to it.amount })
+        val cans = ShopMerge.merge(listOf(line("Diced tomatoes", 1.0, "can (14.5 oz)", Dept.PANTRY), line("Diced tomatoes", 2.0, "can (15 oz)", Dept.PANTRY)))
+        assertEquals("3 cans (14.5–15 oz)", cans[0].amount)
+        // A real week: salsa chicken + white chicken chili + the plain chicken → a single chicken line, in pounds.
+        val menu = MealPrep.menu(10, listOf(PrepPick("salsa-chicken", 7), PrepPick("white-chicken-chili", 7)))
+        val list = MealPrep.shoppingList(Plan.weekDays(10), menu, emptyMap())
+        val meat = list.filter { it.dept == Dept.MEAT && it.label.contains("hicken") }
+        assertEquals(meat.toString(), 1, meat.size)
+        assertTrue(meat[0].amount, meat[0].amount.endsWith(" lb"))
+        val expectedOz = menu.batches.sumOf { b -> b.recipe.ingredients.filter { it.item.contains("hicken") && it.unit == "lb" }.sumOf { it.amount!! * 16 * b.batches } } +
+            menu.batches.sumOf { b -> (b.portion?.chickenGrams ?: 0) * b.meals } / MealPrep.OZ_G
+        assertEquals(Math.ceil(expectedOz / 16 * 8 - 1e-6) / 8, parseAmount(meat[0].amount.removeSuffix(" lb"))!!, 1e-9)
+        // No fuel servings: the list is only what the recipes and meals need.
+        assertTrue(list.none { it.label in setOf("Banana", "Plain bagels", "Honey") })
     }
 
     @Test fun noFishOrPorkAnywhere() {
