@@ -6,7 +6,13 @@ import java.time.temporal.ChronoUnit
 import kotlin.math.floor
 import kotlin.math.roundToInt
 
-enum class AdjustmentKind { LONG_RUN_CAP, REPEAT_WEEK, DROP_BACK, LIGHTER_WEEK }
+enum class AdjustmentKind {
+    LONG_RUN_CAP, REPEAT_WEEK, DROP_BACK, LIGHTER_WEEK,
+    /** Running paused: injury mode (Injury.kt). */
+    INJURY,
+    /** A hard session run easy while distance rebuilds after an injury (distance before speed). */
+    REBUILD,
+}
 
 data class Adjustment(val kind: AdjustmentKind, val message: String)
 
@@ -138,6 +144,7 @@ class Schedule(
     private val settings: Settings,
     private val today: LocalDate,
     plan: List<PlannedDay> = Plan.days,
+    private val injuries: List<Injury> = emptyList(),
 ) {
     private val _notices = mutableListOf<String>()
     /** Plain-language explanations of any restructuring, oldest first. */
@@ -149,7 +156,9 @@ class Schedule(
         applyMissedTime(working, plan)
         keepBlockedDaysFree(working)
         applyLighterWeeks(working)
+        applyInjuries(working)
         applyLongRunRule(working)
+        applyRebuild(working)
         days = working
     }
 
@@ -171,6 +180,8 @@ class Schedule(
         var last: PlannedDay? = null
         for (d in plan) {
             if (!d.isTrainingDay) continue
+            // Injury mode has its own way back (the return-to-run ladder); its days don't count as missed time.
+            if (injuries.any { it.covers(d.index) }) continue
             val status = logs[d.index]?.status
             when (status) {
                 DayStatus.MISSED -> {
@@ -304,6 +315,76 @@ class Schedule(
         }
     }
 
+    // ---- Injury mode ---------------------------------------------------------------------------
+
+    /** Run days inside an injury become cross-training; strength stays (without the forefoot moves, in the UI). */
+    private fun applyInjuries(working: MutableList<ScheduledDay>) {
+        for (inj in injuries) {
+            val end = minOf(inj.endDay ?: working.size, working.size)
+            for (i in maxOf(0, inj.startDay) until end) {
+                val sd = working[i]
+                val d = sd.day
+                if (!d.run.isRun || logs[i]?.run != null) continue
+                val strengthNote = STRENGTH_NOTE.find(d.text)?.value.orEmpty()
+                val text = "${InjuryMode.CROSS_PREFIX} no running. Cross-train ~${InjuryMode.crossMinutes(d.miles)} min instead " +
+                    "(cycling, pool running or swimming), only if it's pain-free." + strengthNote
+                working[i] = sd.copy(
+                    day = d.copy(run = RunKind.NONE, miles = 0.0, mpMiles = 0.0, text = text),
+                    adjustments = sd.adjustments + Adjustment(AdjustmentKind.INJURY,
+                        "Running paused (injury mode from ${shortDate(Plan.start.plusDays(inj.startDay.toLong()))}). " +
+                            "The plan had: ${d.text.replace(STRENGTH_NOTE, "").trim()}"),
+                )
+            }
+        }
+    }
+
+    /**
+     * After an injury, hard sessions run easy until your longest run in the last 30 days is back to what it was
+     * before the injury: "volume before speed" (Warden 2021; George 2024). Then the hard sessions come back. Also
+     * says honestly how far the long runs can build before the taper.
+     */
+    private fun applyRebuild(working: MutableList<ScheduledDay>) {
+        for (inj in injuries) {
+            val end = inj.endDay ?: continue
+            val start = working.getOrNull(inj.startDay) ?: continue
+            val before = longest30(start.date, working)
+            var converted = 0
+            for (i in end until working.size) {
+                val sd = working[i]
+                val d = sd.day
+                if (!d.run.isKey || d.run == RunKind.HALF_RACE || d.run == RunKind.RACE || logs[i] != null) continue
+                if (longest30(d.date, working) >= before - 0.01) break
+                val strengthNote = STRENGTH_NOTE.find(d.text)?.value.orEmpty()
+                working[i] = sd.copy(
+                    day = d.copy(run = RunKind.EASY, mpMiles = 0.0, text = "${formatMiles(d.miles)} mi easy$strengthNote"),
+                    adjustments = sd.adjustments + Adjustment(AdjustmentKind.REBUILD,
+                        "Easy instead of ${d.run.title.lowercase()} while your distance rebuilds after the injury " +
+                            "(distance before speed). Hard sessions come back once your longest run is back to ${formatMiles(before)} mi."),
+                )
+                converted++
+            }
+            val off = end - inj.startDay
+            val peakPlan = Plan.days.filter { it.week < 25 }.maxOf { it.miles }
+            val peak = working.filter { it.original.week < 25 && it.index >= end && it.day.run.isRun && it.day.run != RunKind.HALF_RACE }
+                .maxOfOrNull { it.day.miles }
+            _notices += "Back from injury mode after $off days without normal running. The long-run rule rebuilds your distance " +
+                "from your walk-runs" + (if (converted > 0) ", and $converted hard session${if (converted == 1) "" else "s"} run easy until it has" else "") +
+                "." + (if (peak != null && peak < peakPlan - 0.01) " If every run goes as planned, your longest run before the taper reaches " +
+                "${formatMiles(peak)} mi, not the plan's ${formatMiles(peakPlan)}. That makes the goal pace less likely; the Mar 7 half " +
+                "will show where you are, and it resets your marathon pace." else "") + halfWarning(working, end)
+        }
+    }
+
+    /** The half is never shortened by the long-run rule; after an injury, say so if it's a big jump. */
+    private fun halfWarning(working: List<ScheduledDay>, end: Int): String {
+        val half = working.firstOrNull { it.index >= end && it.day.run == RunKind.HALF_RACE } ?: return ""
+        val longest = longest30(half.date, working)
+        if (HALF_MILES <= longest * 1.10 + 0.01) return ""
+        return " Your longest run in the 30 days before the ${shortDate(half.date)} half would be ${formatMiles(longest)} mi, so " +
+            "racing 13.1 is a much bigger jump than the long-run rule's 10% (Frandsen 2025). Run it at an easy effort, or skip " +
+            "it, unless your doctor or PT is happy for you to race."
+    }
+
     // ---- Long-run rule -------------------------------------------------------------------------
 
     private fun applyLongRunRule(working: MutableList<ScheduledDay>) {
@@ -353,11 +434,18 @@ class Schedule(
 
     /** Actual miles for a logged day; plan miles for days not yet logged (assumed done as planned). */
     private fun milesRun(sd: ScheduledDay): Double {
+        val inj = injuries.firstOrNull { it.covers(sd.index) }
+        if (inj != null && logs[sd.index]?.run == null) {
+            // Running paused: only walk-runs count.
+            return inj.sessions.filter { it.dayIndex == sd.index }.sumOf { InjuryMode.sessionMiles(it) }
+        }
         val log = logs[sd.index] ?: return if (sd.day.run.isRun) sd.day.miles else 0.0
         if (log.status == DayStatus.MISSED) return 0.0
         return log.run?.distance ?: if (log.status == DayStatus.DONE && sd.day.run.isRun) sd.day.miles else 0.0
     }
 }
+
+private const val HALF_MILES = 13.1
 
 /** The " + Strength (15–20 min)" part of a plan day's text. */
 val STRENGTH_NOTE = Regex("""\s*\+\s*Strength(,\s*light)?\s*\([^)]*\)(,\s*last heavy session)?""")

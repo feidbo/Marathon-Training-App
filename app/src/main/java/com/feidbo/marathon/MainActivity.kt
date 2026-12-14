@@ -41,6 +41,7 @@ import com.feidbo.marathon.core.Plan
 import com.feidbo.marathon.ui.AmendmentsScreen
 import com.feidbo.marathon.ui.AppViewModel
 import com.feidbo.marathon.ui.CalfActions
+import com.feidbo.marathon.ui.InjuryActions
 import com.feidbo.marathon.ui.WHATS_NEW_VERSION
 import com.feidbo.marathon.ui.WhatsNewDialog
 import com.feidbo.marathon.ui.CatchUpDialog
@@ -126,6 +127,10 @@ private fun App(vm: AppViewModel) {
     var catchUp by remember { mutableStateOf(false) }
     var whatsNew by rememberSaveable { mutableStateOf(state.data.whatsNewSeen < WHATS_NEW_VERSION) }
     val calfActions = remember(vm) { CalfActions(vm::setCalf, vm::addCalfTest, vm::toggleCalfDay) }
+    val injuryActions = remember(vm) { InjuryActions(
+        vm::startInjury, vm::saveFootCheck, vm::startLadder, vm::setInjuryCleared, vm::logWalkRun, vm::undoWalkRun,
+        vm::toggleCrossTrain, vm::endInjury,
+    ) }
     val context = androidx.compose.ui.platform.LocalContext.current
     val foodActions = remember(vm) { FoodActions(
                 vm::toggleShopItem, vm::addPick, vm::removePick, vm::adjustPick, vm::saveRecipeEdit, vm::toggleCooked,
@@ -195,6 +200,7 @@ private fun App(vm: AppViewModel) {
                         calfActions = calfActions,
                         onMoveStrength = vm::moveStrength,
                         onSwapDay = vm::swapDay,
+                        injuryActions = injuryActions,
                     )
                     Tab.PROGRESS -> ProgressScreen(
                         state = state,

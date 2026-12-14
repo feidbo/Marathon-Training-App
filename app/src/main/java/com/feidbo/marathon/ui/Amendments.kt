@@ -25,7 +25,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
 /** Bump when there's a new "What's new" note to show once after updating. */
-const val WHATS_NEW_VERSION = 18
+const val WHATS_NEW_VERSION = 19
 
 /** One change from the original plan document, with what it rests on (docs/decisions.md, docs/evidence/). */
 private class Amendment(val title: String, val was: String, val now: String, val evidence: String, val strength: String)
@@ -153,6 +153,17 @@ private val amendments = listOf(
         "Android developer guidance on widget sizes and responsive layouts.",
         "—",
     ),
+    Amendment(
+        "Injury mode (from Dec 14 2026, left foot)",
+        "No guidance for an injury: the plan carried on.",
+        "Running paused; run days become cross-training of the same time, only if pain-free. A daily check-in; after 5 " +
+            "pain-free days in a row (no tender spot), a walk-run ladder on alternate days, each level twice, pain steps " +
+            "back a level. Back on the plan, distance rebuilds before hills, tempo and marathon pace return.",
+        "Warden 2021 (pain-free daily activities for 5 days; nothing that causes symptoms during, after or the next " +
+            "day; volume before speed); George 2024 scoping review (walk-run pattern); Kahanov 2015 (cross-training; " +
+            "high-risk foot bones). A clinician's timeline comes first.",
+        "Expert opinion",
+    ),
 )
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -216,6 +227,10 @@ fun WhatsNewDialog(onDismiss: () -> Unit, onOpenAmendments: () -> Unit) {
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 listOf(
+                    "🦶 Injury mode is on from Dec 14 for your left foot: no running. Run days are cross-training " +
+                        "(bike, pool running or swimming) of about the same time, only if it's pain-free; strength stays " +
+                        "without calf raises or hops. Check in each morning — after 5 pain-free days in a row, a walk-run " +
+                        "ladder brings running back on alternate days. Please see a doctor or physical therapist.",
                     "🥩 Protein top-ups are now more of the recipe's own meat: a beef dish gets more ground beef, a turkey " +
                         "dish more turkey, never chicken it didn't have. The extra adds into that meat's line on the " +
                         "shopping list and shows as its own line when you cook.",

@@ -173,10 +173,8 @@ fun LogScreen(
 
     // The calf guidance can take over the calf raises and hold back the hops (docs/decisions.md §4).
     val calf = state.data.calf
-    val options = SessionOptions(
-        skipCalfRaises = CalfGuide.skipRoutineCalfRaises(calf),
-        plyometrics = CalfGuide.plyometricsAllowed(calf),
-    )
+    // Injury mode also holds back the standing calf raises and the hops.
+    val options = com.feidbo.marathon.core.InjuryMode.sessionOptions(calf, state.data.injuredOn(day.index))
     val session = strengthSession(day.strength, options)
     // Exercises already logged for this day that today's routine doesn't list (e.g. machine lifts logged
     // before the dumbbell routine) stay editable, so saving never drops them.

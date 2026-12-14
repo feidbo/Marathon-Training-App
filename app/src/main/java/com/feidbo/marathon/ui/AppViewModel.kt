@@ -9,6 +9,10 @@ import com.feidbo.marathon.core.Cheers
 import com.feidbo.marathon.core.DayLog
 import com.feidbo.marathon.core.DayStatus
 import com.feidbo.marathon.core.ExerciseLog
+import com.feidbo.marathon.core.FootCheck
+import com.feidbo.marathon.core.Injury
+import com.feidbo.marathon.core.InjuryMode
+import com.feidbo.marathon.core.WalkRunLog
 import com.feidbo.marathon.core.Game
 import com.feidbo.marathon.core.LevelInfo
 import com.feidbo.marathon.core.MissReason
@@ -83,7 +87,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     private fun build(data: AppData, today: LocalDate): UiState {
-        val schedule = Schedule(data.logs, data.settings, today, data.planDays)
+        val schedule = data.schedule(today)
         return UiState(data, today, schedule, progressFor(data, schedule, today))
     }
 
@@ -293,6 +297,85 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    // ---- Injury mode (Injury.kt) ---------------------------------------------------------------------
+
+    private fun updateInjury(change: (Injury) -> Injury): Pair<UiState, UiState>? {
+        val current = _state.value.data.activeInjury ?: return null
+        return update { d -> d.copy(injuries = d.injuries.dropLast(1) + change(current)) }
+    }
+
+    fun startInjury(area: String) {
+        if (_state.value.data.activeInjury != null) return
+        val day = Plan.indexOf(_state.value.today)
+        update { d -> d.copy(injuries = d.injuries + Injury(startDay = day, area = area.trim())) }
+        _toast.value = Toast("🦶 Injury mode on. Running is paused.")
+    }
+
+    fun saveFootCheck(check: FootCheck) {
+        val (before, after) = updateInjury { i -> i.copy(checks = i.checks.filter { it.dayIndex != check.dayIndex } + check) } ?: return
+        val inj = after.data.activeInjury ?: return
+        val streak = InjuryMode.painFreeStreak(inj, check.dayIndex)
+        celebrateBadges(before, after, null) ?: run {
+            _toast.value = Toast(when {
+                !check.painFree -> "Saved. No running while it hurts."
+                inj.ladderDay == null -> "Saved · $streak of ${InjuryMode.PAIN_FREE_DAYS} pain-free days"
+                else -> "Saved · pain-free ✓"
+            })
+        }
+    }
+
+    fun startLadder(cleared: Boolean) {
+        val day = Plan.indexOf(_state.value.today)
+        updateInjury { it.copy(ladderDay = day, cleared = it.cleared || cleared) }
+    }
+
+    fun setInjuryCleared(cleared: Boolean) {
+        updateInjury { it.copy(cleared = cleared) }
+    }
+
+    fun logWalkRun(dayIndex: Int, painFree: Boolean, miles: Double?) {
+        val inj = _state.value.data.activeInjury ?: return
+        val level = InjuryMode.ladderState(inj).level.coerceAtMost(InjuryMode.ladder.size - 1)
+        val (before, after) = updateInjury { i ->
+            i.copy(sessions = i.sessions.filter { it.dayIndex != dayIndex } + WalkRunLog(dayIndex, level, painFree, miles))
+        } ?: return
+        celebrateBadges(before, after, null) ?: run {
+            _toast.value = Toast(if (painFree) "🏃 Walk-run done · +${after.progress.xp - before.progress.xp} XP"
+            else "Logged. Rest from running until it's pain-free.")
+        }
+    }
+
+    fun undoWalkRun(dayIndex: Int) {
+        updateInjury { i -> i.copy(sessions = i.sessions.filter { it.dayIndex != dayIndex }) }
+    }
+
+    fun toggleCrossTrain(dayIndex: Int) {
+        val inj = _state.value.data.activeInjury ?: return
+        val wasDone = dayIndex in inj.crossDays
+        val (before, after) = updateInjury { i -> i.copy(crossDays = if (wasDone) i.crossDays - dayIndex else i.crossDays + dayIndex) } ?: return
+        if (!wasDone) celebrateBadges(before, after, null) ?: run {
+            _toast.value = Toast("🚴 Cross-training done · +${after.progress.xp - before.progress.xp} XP")
+        }
+    }
+
+    /** Back to the plan: from tomorrow if you already did something for injury mode today, else from today. */
+    fun endInjury() {
+        val s = _state.value
+        val inj = s.data.activeInjury ?: return
+        val today = Plan.indexOf(s.today)
+        val usedToday = inj.sessionOn(today) != null || today in inj.crossDays
+        val end = maxOf(inj.startDay, if (usedToday) today + 1 else today)
+        val (before, after) = updateInjury { it.copy(endDay = end) } ?: return
+        _celebration.value = Celebration(
+            kind = Celebration.Kind.REST,
+            title = "Back to the plan 🦶✅",
+            xp = after.progress.xp - before.progress.xp,
+            levelUp = null,
+            newBadges = newBadges(before, after),
+            planChanges = planChanges(before, after),
+        )
+    }
+
     /** Shows the full celebration when a log earned a badge or level; returns null when there was nothing to show. */
     private fun celebrateBadges(before: UiState, after: UiState, title: String?): Unit? {
         val badges = newBadges(before, after)
@@ -434,7 +517,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         fun progressFor(data: AppData, schedule: Schedule, today: LocalDate): Progress = computeProgress(
             schedule, data.logs, data.stretchDays, today, data.settings.marathonPaceSec,
             calfDays = data.calfDays, calfTests = data.calfTests, easyHrCap = data.settings.easyHrCap,
-            mealDays = data.mealDays,
+            mealDays = data.mealDays, recoveryDays = data.recoveryDays,
         )
     }
 }

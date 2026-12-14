@@ -138,7 +138,7 @@ class TodayWidget : AppWidgetProvider() {
         }
 
         internal fun content(data: AppData, today: LocalDate): Content {
-            val schedule = Schedule(data.logs, data.settings, today, data.planDays)
+            val schedule = data.schedule(today)
             val progress = com.feidbo.marathon.ui.AppViewModel.progressFor(data, schedule, today)
             val toRace = ChronoUnit.DAYS.between(today, Plan.raceDay)
             val streak = "🔥 ${progress.streak} · Lv ${progress.level.level}"
@@ -170,7 +170,12 @@ class TodayWidget : AppWidgetProvider() {
             val log = data.logs[day.index]
             val missed = log?.status == DayStatus.MISSED
             val stretched = day.index in data.stretchDays
+            // Injury mode decides the day (Injury.kt).
+            val inj = data.injuries.lastOrNull { it.covers(day.index) }
+            val advice = inj?.let { com.feidbo.marathon.core.InjuryMode.advice(it, sd.original,
+                com.feidbo.marathon.core.Availability.isBlocked(sd.original, data.settings)) }
             val todo = buildList {
+                if (inj != null && inj.checkOn(day.index) == null) add("🦶" to "Check-in")
                 if (day.run.isRun && log?.run == null && !missed) add("🏃" to "Run")
                 if (day.strength.isPlanned && log?.strength.isNullOrEmpty() && !missed) add("🏋️" to if (day.strength == StrengthKind.ABS) "Abs" else "Lift")
                 if (calf.flagged && day.index !in data.calfDays) add("🦵" to "Calf")
@@ -186,21 +191,24 @@ class TodayWidget : AppWidgetProvider() {
                 header = "🦆 Day ${day.index + 1}",
                 streak = streak,
                 title = when {
+                    advice != null -> "Injury mode"
                     day.run.isRun -> workoutTitle(day)
                     day.strength.isPlanned -> "Strength day"
                     else -> "Rest day"
                 },
                 big = when {
+                    advice != null -> "🦶"
                     day.run.isRun -> "${formatMiles(day.miles)} mi"
                     day.strength.isPlanned -> "🏋️"
                     else -> "😴"
                 },
                 detail = when {
+                    advice != null -> advice.title
                     target != null -> "${target.rangeText} · effort ${target.effort}" + (cap?.let { " · HR < $it" } ?: "")
                     session != null -> "${session.minutes} · dumbbells or bodyweight"
                     else -> "Recover. Stretch if you like."
                 },
-                strength = session?.takeIf { day.run.isRun }?.let { "🏋️ + Strength · ${it.minutes}" },
+                strength = session?.takeIf { day.run.isRun || advice != null }?.let { "🏋️ + Strength · ${it.minutes}" },
                 todoShort = todoShort,
                 todoLong = todoLong,
                 footer = footer,

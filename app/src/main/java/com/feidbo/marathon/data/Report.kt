@@ -3,6 +3,8 @@ package com.feidbo.marathon.data
 import com.feidbo.marathon.core.CalfGuide
 import com.feidbo.marathon.core.DayStatus
 import com.feidbo.marathon.core.Exercises
+import com.feidbo.marathon.core.InjuryMode
+import com.feidbo.marathon.core.InjuryPhase
 import com.feidbo.marathon.core.MealPrep
 import com.feidbo.marathon.core.MealSlot
 import com.feidbo.marathon.core.Plan
@@ -65,7 +67,12 @@ fun progressReport(data: AppData, schedule: Schedule, progress: Progress, today:
             d.run.isRun -> "${workoutTitle(d)} ${formatMiles(d.miles)} mi"
             d.strength.isPlanned -> d.strength.short.replaceFirstChar { it.uppercase() }
             else -> "Rest"
-        } + if (sd.isAdjusted && sd.original.miles != d.miles) " (plan said ${formatMiles(sd.original.miles)})" else ""
+        } + when {
+            sd.adjustments.any { it.kind == com.feidbo.marathon.core.AdjustmentKind.INJURY } ->
+                " (injury mode; plan said ${workoutTitle(sd.original).lowercase()} ${formatMiles(sd.original.miles)} mi)"
+            sd.isAdjusted && sd.original.miles != d.miles -> " (plan said ${formatMiles(sd.original.miles)})"
+            else -> ""
+        }
         val result = when {
             log == null && d.isTrainingDay -> if (d.date < today) "NOT LOGGED" else "not logged yet"
             log == null -> "—"
@@ -88,6 +95,15 @@ fun progressReport(data: AppData, schedule: Schedule, progress: Progress, today:
         val extras = buildList {
             if (d.index in data.stretchDays) add("yoga")
             if (d.index in data.calfDays) add("calf work")
+            for (inj in data.injuries.filter { it.covers(d.index) }) {
+                inj.checkOn(d.index)?.let { add("foot " + InjuryMode.describe(it)) }
+                if (d.index in inj.crossDays) add("cross-trained")
+                inj.sessionOn(d.index)?.let { r ->
+                    val l = InjuryMode.ladder.getOrNull(r.level)
+                    add("walk-run ${if (l?.isWalk == true) "walking test" else "level ${r.level}"} (${l?.short ?: "?"})" +
+                        (r.miles?.let { ", ${formatMiles(it)} mi" } ?: "") + if (r.painFree) ", pain-free" else ", HURT")
+                }
+            }
             data.mealChecks[d.index]?.let { c ->
                 val meals = MealSlot.entries.count { it.name in c }
                 if (meals > 0) add("meals $meals/${MealSlot.entries.size}")
@@ -104,6 +120,27 @@ fun progressReport(data: AppData, schedule: Schedule, progress: Progress, today:
         }
     }
     appendLine()
+
+    if (data.injuries.isNotEmpty()) {
+        appendLine("INJURY MODE")
+        for (inj in data.injuries) {
+            val st = InjuryMode.ladderState(inj)
+            fun date(i: Int) = dayFmt.format(Plan.start.plusDays(i.toLong()))
+            appendLine("- ${inj.area.ifBlank { "Injury" }}: from ${date(inj.startDay)}" +
+                (inj.endDay?.let { " to ${date(it - 1)} (back on the plan ${date(it)})" } ?: " · ON NOW"))
+            appendLine("  · Phase: " + when (InjuryMode.phase(inj)) {
+                InjuryPhase.REST -> "resting, ${InjuryMode.painFreeStreak(inj, Plan.indexOf(today))} pain-free days in a row (${InjuryMode.PAIN_FREE_DAYS} needed)"
+                InjuryPhase.LADDER -> "return-to-run ladder since ${date(inj.ladderDay!!)}, level ${st.level} of ${InjuryMode.ladder.size - 1}" +
+                    if (st.stepBacks > 0) ", stepped back ${st.stepBacks}×" else ""
+                InjuryPhase.READY -> "ladder complete"
+            })
+            appendLine("  · Cleared to run by a doctor or PT: ${if (inj.cleared) "yes" else "not recorded"}" +
+                if (inj.everTender) " · a tender spot on the bone was reported" else "")
+            appendLine("  · Cross-training days: ${inj.crossDays.size} · walk-runs: ${inj.sessions.size}")
+            inj.checks.sortedBy { it.dayIndex }.forEach { appendLine("  · ${date(it.dayIndex)}: ${InjuryMode.describe(it)}") }
+        }
+        appendLine()
+    }
 
     val c = data.calf
     appendLine("CALF")

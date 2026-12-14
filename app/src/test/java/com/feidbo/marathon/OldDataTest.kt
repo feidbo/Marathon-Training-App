@@ -56,6 +56,9 @@ class OldDataTest {
         // Files from before Dec 10 2026 get your blocked days: 1st & 3rd Tuesday, 2nd Thursday.
         assertEquals(com.feidbo.marathon.core.Availability.DEFAULT, d.settings.blockedDays)
         assertEquals(setOf(0, 2, 3), d.stretchDays)
+        // Files from before injury mode get the left-foot injury from Dec 14 2026 (your request); nothing else changes.
+        assertEquals(listOf(Store.FOOT_INJURY_DEC_14), d.injuries)
+        assertEquals(LocalDate.of(2026, 12, 14), com.feidbo.marathon.core.Plan.start.plusDays(d.injuries.single().startDay.toLong()))
         assertEquals(3, d.logs.size)
         // New fields take safe defaults.
         assertEquals(CalfStatus(), d.calf)
@@ -112,6 +115,14 @@ class OldDataTest {
                 note = "Extra lime; \"freezes\" well",
             )),
             cookChecks = mapOf(9 to setOf("salsa-chicken")),
+            injuries = listOf(
+                com.feidbo.marathon.core.Injury(30, "Right shin", cleared = true, endDay = 50, ladderDay = 40,
+                    checks = listOf(com.feidbo.marathon.core.FootCheck(30, 4, tender = true, note = "sore \"spot\""),
+                        com.feidbo.marathon.core.FootCheck(31, 0)),
+                    sessions = listOf(com.feidbo.marathon.core.WalkRunLog(40, 0, true), com.feidbo.marathon.core.WalkRunLog(42, 1, false, 1.25)),
+                    crossDays = setOf(31, 33)),
+                com.feidbo.marathon.core.Injury(59, "Left foot"),
+            ),
             weighIns = listOf(com.feidbo.marathon.core.WeighIn(20, 184.0), com.feidbo.marathon.core.WeighIn(27, 182.5)),
             logs = d.logs + (5 to d.logs.getValue(0).copy(
                 dayIndex = 5,

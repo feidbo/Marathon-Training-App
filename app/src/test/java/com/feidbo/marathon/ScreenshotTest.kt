@@ -113,6 +113,32 @@ class ScreenshotTest {
         paparazzi.snapshot { Today(state(runAndLift.date, base()), runAndLift.date) }
     }
 
+    private fun injuredState(today: LocalDate, data: AppData): UiState {
+        val schedule = data.schedule(today)
+        return UiState(data, today, schedule, AppViewModel.progressFor(data, schedule, today))
+    }
+
+    @Test fun injuryModeFirstDay() {
+        paparazzi.unsafeUpdateConfig(DeviceConfig.PIXEL_5.copy(screenHeight = 5200, softButtons = false))
+        val today = LocalDate.of(2026, 12, 14)
+        val data = base().copy(injuries = listOf(com.feidbo.marathon.data.Store.FOOT_INJURY_DEC_14))
+        paparazzi.snapshot { Today(injuredState(today, data), today) }
+    }
+
+    @Test fun injuryModeWalkRunDay() {
+        paparazzi.unsafeUpdateConfig(DeviceConfig.PIXEL_5.copy(screenHeight = 5200, softButtons = false))
+        val inj = com.feidbo.marathon.data.Store.FOOT_INJURY_DEC_14
+        val today = LocalDate.of(2026, 12, 24)
+        val t = Plan.indexOf(today)
+        val data = base().copy(injuries = listOf(inj.copy(
+            checks = (inj.startDay..t).map { com.feidbo.marathon.core.FootCheck(it, if (it < inj.startDay + 3) 2 else 0) },
+            ladderDay = t - 4,
+            sessions = listOf(com.feidbo.marathon.core.WalkRunLog(t - 4, 0, true), com.feidbo.marathon.core.WalkRunLog(t - 2, 1, true)),
+            crossDays = setOf(inj.startDay, inj.startDay + 2),
+        )))
+        paparazzi.snapshot { Today(injuredState(today, data), today) }
+    }
+
     @Test fun tempoSteps() {
         paparazzi.snapshot { Today(state(tempo.date, base()), tempo.date) }
     }

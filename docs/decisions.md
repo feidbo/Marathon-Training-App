@@ -458,3 +458,38 @@ environment, so they weren't used.
 until the week of Feb 22 (each recipe's week is in `tools/spendsmart_recipes.json`). A week's new ones come first
 in the deck with a "🆕 New this week" badge (and a 🆕 filter); recipes you picked in the previous two weeks go to
 the back. The app stays offline: recipes are checked before they go in, not fetched live.
+
+
+### Amendment, Dec 14 2026 — injury mode (your request: left foot pain near the front of the arch)
+**Asked:** "My left foot is now painful when running… What should I do, how should the app change" — then "Do it"
+to building injury mode and starting it today. Evidence: `docs/evidence/injury.md`.
+
+**The advice first.** Stop running and don't run through it. See a doctor or physical therapist; go soon if you
+can't walk normally, it hurts at rest or at night, there's swelling, or one spot on the bone is sharply tender.
+The app can't diagnose, and a clinician's timeline overrides everything below — some foot bones (the navicular and
+the 5th metatarsal) are high-risk and need their own plan (Kahanov 2015).
+
+**What changed.**
+- **From Dec 14, running is paused.** Each run day becomes "Cross-train ~N min" (the run's time at an easy pace:
+  cycling, pool running or swimming), only if it's pain-free during, after and the next day (Warden 2021). Rest
+  days stay rest days. Pausing isn't counted as missed time, so no repeat or drop-back weeks are added; days you
+  can't train stay free.
+- **Strength stays,** minus the standing calf raises and the pogo hops, the moves that load the front of the foot
+  most (the app's choice). Skip any lift that hurts the foot.
+- **Daily check-in:** foot pain walking around (0–10), a tender spot on the bone (yes/no), and a note.
+- **Return-to-run ladder** once there are 5 pain-free check-ins in a row (Warden 2021's figure for low-risk bone
+  stress injuries; Kahanov 2015 uses 10–14 days, so a reported tender spot also needs a doctor's or PT's OK). A
+  30-minute walk first, then walk-runs on alternate days: 2 × 1 min, 4 × 1, 4 × 2, 4 × 3, 3 × 5, 3 × 7, 3 × 9 min
+  with 1-minute walks, then 30 minutes non-stop; each level twice; slow and flat (the pattern and ranges from
+  George 2024; the exact steps are app defaults). Pain during, after or the next morning: no running until a
+  check-in is pain-free, then one level down. About 5 weeks if nothing hurts (Kahanov 2015: 3–6 weeks).
+- **Back to the plan** when the ladder is done (or earlier if a clinician says so: "End injury mode"). The
+  long-run rule rebuilds distance from the walk-runs, and hills, tempo and marathon-pace runs run easy until the
+  longest run is back to what it was before the injury: distance before speed (Warden 2021; George 2024). The app
+  says how long the long runs can get before the taper if that falls short of the plan's peak, and warns if the
+  Mar 7 half would be a big jump from the longest run before it.
+- Cross-training and walk-runs earn XP like the calf work; injury days aren't training days, so they don't break
+  your streak. The progress report has an "Injury mode" section with every check-in, for a clinician.
+
+**Your data:** nothing logged is changed. Saves from before this update get the foot injury starting Dec 14; a run
+already logged inside the injury stays as logged.

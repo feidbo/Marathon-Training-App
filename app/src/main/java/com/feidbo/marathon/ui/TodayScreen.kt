@@ -78,6 +78,7 @@ import com.feidbo.marathon.core.primaryTarget
 import com.feidbo.marathon.core.runFeedback
 import com.feidbo.marathon.core.strengthSession
 import com.feidbo.marathon.core.CalfGuide
+import com.feidbo.marathon.core.InjuryMode
 import com.feidbo.marathon.core.LoadChange
 import com.feidbo.marathon.core.SessionOptions
 import com.feidbo.marathon.core.StepKind
@@ -119,6 +120,7 @@ fun TodayScreen(
     calfActions: CalfActions,
     onMoveStrength: (Int, Boolean) -> Unit = { _, _ -> },
     onSwapDay: (Int, Boolean) -> Unit = { _, _ -> },
+    injuryActions: InjuryActions = InjuryActions.NONE,
 ) {
     val sd = state.schedule.on(date)
     val today = state.today
@@ -172,7 +174,17 @@ fun TodayScreen(
                 Text("🏅 Eugene is done!", style = MaterialTheme.typography.headlineSmall)
                 Text("Check Progress for everything you accomplished.")
             }
-            else -> DayContent(state, sd, onLog, onMissed, onOpenExercise, onToggleStretch, onUndo, onStretchDone, calfActions, onMoveStrength, onSwapDay)
+            else -> {
+                // Injury mode sits on top: it decides what today is.
+                state.data.injuries.lastOrNull { it.covers(sd.index) }?.let { inj ->
+                    InjuryCard(
+                        inj, sd.original, isToday = sd.date == today, isFuture = sd.date > today,
+                        blocked = Availability.isBlocked(sd.original, state.settings), actions = injuryActions,
+                    )
+                }
+                DayContent(state, sd, onLog, onMissed, onOpenExercise, onToggleStretch, onUndo, onStretchDone, calfActions, onMoveStrength, onSwapDay)
+                if (state.data.activeInjury == null && sd.date == today) InjuryOffRow(injuryActions)
+            }
         }
 
         WeekStrip(state, date, onDateChange)
@@ -354,7 +366,8 @@ private fun DayContent(
         }
     }
 
-    val options = SessionOptions(CalfGuide.skipRoutineCalfRaises(calf), CalfGuide.plyometricsAllowed(calf))
+    val injured = state.data.injuredOn(day.index)
+    val options = InjuryMode.sessionOptions(calf, injured)
     strengthSession(day.strength, options)?.let { session ->
         SectionCard {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -364,6 +377,8 @@ private fun DayContent(
             Text(session.effort, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Text(
                 when {
+                    injured -> "Injury mode: no standing calf raises or hops. Do the rest only if the foot stays pain-free, " +
+                        "and skip any lift that hurts it. Tap an exercise to see how."
                     day.strength == StrengthKind.ABS -> "Abs after the run, or later in the day. Tap an exercise to see how."
                     else -> (if (calf.flagged && day.run.isRun) "Run first, then lift (calf guidance). " else "Lift first, then run. ") +
                         "Dumbbells or bodyweight — choose when you log. Tap an exercise to see how."
@@ -444,6 +459,9 @@ private fun QuestsCard(state: UiState, sd: ScheduledDay) {
         if (day.strength.isPlanned) add(Quest("🏋️", if (day.strength == StrengthKind.ABS) "Abs routine" else "Strength routine", 25, log?.strength?.any { e -> e.sets.any { it.reps > 0 } } == true))
         val calf = state.data.calf
         if (calf.flagged) add(Quest("🦵", "Calf exercises", Game.CALF_XP, day.index in state.data.calfDays))
+        if (state.data.injuredOn(day.index) && sd.original.run.isRun) {
+            add(Quest("🚴", "Cross-train or walk-run (only if pain-free)", Game.CALF_XP, day.index in state.data.recoveryDays))
+        }
         add(Quest("🧘", "Yoga video (optional mobility)", Game.stretchXp(day), stretched))
         if (day.isTrainingDay) add(Quest("✨", "Perfect day bonus", Game.PERFECT_DAY_XP, log?.status == DayStatus.DONE && stretched))
     }
@@ -516,6 +534,9 @@ private fun WorkoutHero(state: UiState, sd: ScheduledDay) {
                 if (sd.isAdjusted && sd.original.miles != day.miles) {
                     Text("Plan said ${formatMiles(sd.original.miles)} mi", color = Gold, style = MaterialTheme.typography.labelLarge)
                 }
+            } else if (sd.adjustments.any { it.kind == AdjustmentKind.INJURY }) {
+                Text(if (day.strength.isPlanned) "Strength is still on, without calf raises or hops." else "No running while the foot heals.",
+                    color = Color.White.copy(alpha = 0.9f))
             } else if (day.strength.isPlanned) {
                 Text("No run today — just strength.", color = Color.White.copy(alpha = 0.9f))
             } else {
@@ -552,7 +573,11 @@ private fun WorkoutHero(state: UiState, sd: ScheduledDay) {
                 }
             }
             Spacer(Modifier.height(4.dp))
-            Text(day.text.replace(STRENGTH_NOTE, ""), color = Color.White, style = MaterialTheme.typography.bodyLarge)
+            Text(
+                if (sd.adjustments.any { it.kind == AdjustmentKind.INJURY }) "Injury mode: today's cross-training or walk-run is in the card above."
+                else day.text.replace(STRENGTH_NOTE, ""),
+                color = Color.White, style = MaterialTheme.typography.bodyLarge,
+            )
             if (day.weekNote.isNotEmpty()) {
                 Text("📝 ${day.weekNote}", color = Color.White.copy(alpha = 0.85f), style = MaterialTheme.typography.bodySmall)
             }

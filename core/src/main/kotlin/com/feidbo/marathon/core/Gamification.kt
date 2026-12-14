@@ -134,6 +134,8 @@ fun computeProgress(
     calfTests: List<CalfTest> = emptyList(),
     easyHrCap: Int? = null,
     mealDays: Set<Int> = emptySet(),
+    /** Injury mode: days with cross-training or a walk-run done. */
+    recoveryDays: Set<Int> = emptySet(),
 ): Progress {
     val days = schedule.days
     var xp = 0
@@ -163,6 +165,7 @@ fun computeProgress(
         if (d.isTrainingDay && d.date <= today) plannedSoFar++
         if (d.index in calfDays) xp += Game.CALF_XP
         if (d.index in mealDays) xp += Game.MEALS_XP
+        if (d.index in recoveryDays) xp += Game.CALF_XP
         if (d.index in stretchDays) {
             xp += Game.stretchXp(d)
             if (!d.isTrainingDay) restStretches++

@@ -8,6 +8,9 @@ import com.feidbo.marathon.core.DayStatus
 import com.feidbo.marathon.core.ExerciseLog
 import com.feidbo.marathon.core.Dept
 import com.feidbo.marathon.core.Feel
+import com.feidbo.marathon.core.FootCheck
+import com.feidbo.marathon.core.Injury
+import com.feidbo.marathon.core.WalkRunLog
 import com.feidbo.marathon.core.IngredientEdit
 import com.feidbo.marathon.core.MealSlot
 import com.feidbo.marathon.core.MissReason
@@ -54,7 +57,17 @@ data class AppData(
     val recipeEdits: Map<String, RecipeEdit> = emptyMap(),
     /** Plan week → recipes cooked on prep day. */
     val cookChecks: Map<Int, Set<String>> = emptyMap(),
+    /** Injury mode, oldest first; the last one is on while it has no end day (Injury.kt). */
+    val injuries: List<Injury> = emptyList(),
 ) {
+    /** Whether plan day [dayIndex] falls inside injury mode (running paused). */
+    fun injuredOn(dayIndex: Int): Boolean = injuries.any { it.covers(dayIndex) }
+    /** The injury in progress, if any. */
+    val activeInjury: Injury? get() = injuries.lastOrNull()?.takeIf { it.active }
+    /** The schedule for [today]: the plan as you'll do it, adapted to your logs and any injury. */
+    fun schedule(today: java.time.LocalDate) = com.feidbo.marathon.core.Schedule(logs, settings, today, planDays, injuries)
+    /** Days with cross-training or a walk-run done (they earn XP like the calf work). */
+    val recoveryDays: Set<Int> get() = injuries.flatMap { i -> i.crossDays + i.sessions.map { it.dayIndex } }.toSet()
     /** Your swaps plus the automatic ones off days you can't train (Availability). */
     val effectiveSwaps: Set<Int>
         get() = com.feidbo.marathon.core.Plan.effectiveSwaps(settings, daySwaps, strengthMoves)
@@ -179,6 +192,7 @@ class Store(context: Context) {
             d.recipeEdits.forEach { (id, e) -> if (!e.isEmpty) put(id, encodeEdit(e)) }
         })
         put("daySwaps", JSONArray(d.daySwaps.sorted()))
+        put("injuries", JSONArray().apply { d.injuries.forEach { put(encodeInjury(it)) } })
         put("strengthMoves", JSONObject().apply { d.strengthMoves.forEach { (k, v) -> put(k.toString(), v) } })
         put("weighIns", JSONArray().apply { d.weighIns.forEach { put(JSONObject().put("day", it.dayIndex).put("lb", it.lb)) } })
             put("calfTests", JSONArray().apply {
@@ -391,7 +405,71 @@ class Store(context: Context) {
         return AppData(logs, stretch, settings, o.optBoolean("onboarded"), calf, calfTests, calfDays, o.optInt("whatsNewSeen"),
             nutrition, checks("mealChecks"), checks("shopChecks"), weighIns, moves,
             o.optJSONArray("daySwaps")?.let { a -> (0 until a.length()).mapNotNull { a.optInt(it, -1).takeIf { d -> d >= 0 } }.toSet() } ?: emptySet(),
-            prepPicks, recipeEdits, checks("cookChecks"))
+            prepPicks, recipeEdits, checks("cookChecks"), decodeInjuries(o.optJSONArray("injuries")))
+        }
+
+        /** Left foot, near the front of the arch: injury mode from Dec 14 2026, as you asked. */
+        internal val FOOT_INJURY_DEC_14 = Injury(
+            startDay = com.feidbo.marathon.core.Plan.indexOf(java.time.LocalDate.of(2026, 12, 14)),
+            area = "Left foot, near the front of the arch",
+        )
+
+        private fun encodeInjury(i: Injury) = JSONObject().apply {
+            put("start", i.startDay)
+            put("area", i.area)
+            i.ladderDay?.let { put("ladder", it) }
+            if (i.cleared) put("cleared", true)
+            i.endDay?.let { put("end", it) }
+            put("cross", JSONArray(i.crossDays.sorted()))
+            put("checks", JSONArray().apply {
+                i.checks.sortedBy { it.dayIndex }.forEach { c ->
+                    put(JSONObject().put("day", c.dayIndex).put("pain", c.pain).apply {
+                        if (c.tender) put("tender", true)
+                        if (c.note.isNotBlank()) put("note", c.note)
+                    })
+                }
+            })
+            put("sessions", JSONArray().apply {
+                i.sessions.sortedBy { it.dayIndex }.forEach { r ->
+                    put(JSONObject().put("day", r.dayIndex).put("level", r.level).put("ok", r.painFree).apply { r.miles?.let { put("mi", it) } })
+                }
+            })
+        }
+
+        /** Files from before injury mode have no "injuries": they get the foot injury from Dec 14 (your request). */
+        private fun decodeInjuries(a: JSONArray?): List<Injury> {
+            if (a == null) return listOf(FOOT_INJURY_DEC_14)
+            return (0 until a.length()).mapNotNull { k ->
+                val o = a.optJSONObject(k) ?: return@mapNotNull null
+                try {
+                    fun ints(key: String) = o.optJSONArray(key)?.let { x -> (0 until x.length()).mapNotNull { x.optInt(it, -1).takeIf { d -> d >= 0 } }.toSet() } ?: emptySet()
+                    Injury(
+                        startDay = o.getInt("start"),
+                        area = o.optString("area"),
+                        checks = o.optJSONArray("checks")?.let { x ->
+                            (0 until x.length()).mapNotNull { j ->
+                                val c = x.optJSONObject(j) ?: return@mapNotNull null
+                                if (!c.has("day")) return@mapNotNull null
+                                FootCheck(c.getInt("day"), c.optInt("pain", 0).coerceIn(0, 10), c.optBoolean("tender"), c.optString("note"))
+                            }
+                        } ?: emptyList(),
+                        sessions = o.optJSONArray("sessions")?.let { x ->
+                            (0 until x.length()).mapNotNull { j ->
+                                val r = x.optJSONObject(j) ?: return@mapNotNull null
+                                if (!r.has("day")) return@mapNotNull null
+                                WalkRunLog(r.getInt("day"), r.optInt("level", 0), r.optBoolean("ok", true),
+                                    if (r.has("mi") && !r.isNull("mi")) r.getDouble("mi") else null)
+                            }
+                        } ?: emptyList(),
+                        crossDays = ints("cross"),
+                        ladderDay = o.optIntOrNull("ladder"),
+                        cleared = o.optBoolean("cleared"),
+                        endDay = o.optIntOrNull("end"),
+                    )
+                } catch (_: Exception) {
+                    null
+                }
+            }
         }
 
         private fun encodeEdit(e: RecipeEdit) = JSONObject().apply {
