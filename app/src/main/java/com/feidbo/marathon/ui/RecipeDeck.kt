@@ -90,6 +90,9 @@ import kotlinx.coroutines.launch
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
+/** The "new this week" filter on the deck (not a cuisine). */
+private const val NEW = "🆕"
+
 /** Look of each recipe group on the deck. */
 internal data class StyleLook(val emoji: String, val band: Color)
 
@@ -135,6 +138,10 @@ private fun keyIngredients(r: Recipe): String = r.ingredients
     .map { it.item.substringBefore(" (").lowercase() }
     .distinct().take(7).joinToString(" · ")
 
+/** "⏱ 45 min · makes 8 cups" (time left out when the recipe doesn't give one). */
+private fun timeAndYield(r: Recipe): String =
+    listOfNotNull(timeText(r).takeIf { it.isNotBlank() }?.let { "⏱ $it" }, "makes ${r.makes.lowercase()}").joinToString(" · ")
+
 /** Weeks before [week] whose prep included the recipe. */
 private fun timesPicked(state: UiState, id: String, week: Int): Int =
     state.data.prepPicks.count { (w, picks) -> w < week && picks.any { it.recipeId == id } }
@@ -145,7 +152,7 @@ internal fun RecipesPage(state: UiState, prep: PrepWeek, actions: FoodActions, w
     val week = prep.week
     val picks = state.data.prepPicks[week].orEmpty()
     val pickedIds = picks.map { it.recipeId }.toSet()
-    var style by rememberSaveable { mutableStateOf<String?>(null) }
+    var style by rememberSaveable { mutableStateOf<String?>(null) }   // a cuisine, NEW, or null for all
     var listMode by rememberSaveable { mutableStateOf(false) }
     var open by rememberSaveable { mutableStateOf<String?>(null) }
     var message by remember { mutableStateOf<String?>(null) }
@@ -164,6 +171,10 @@ internal fun RecipesPage(state: UiState, prep: PrepWeek, actions: FoodActions, w
         return ok
     }
 
+    // New recipes join the deck each week; this week's come first, and ones you had in the last two weeks go last.
+    val newIds = MealPrep.newIn(week).map { it.id }.toSet()
+    val recent = (1..2).flatMap { state.data.prepPicks[week - it].orEmpty().map { p -> p.recipeId } }.toSet()
+
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(if (prep.isNext) "Next week's lunches & dinners" else "This week's lunches & dinners",
@@ -179,6 +190,10 @@ internal fun RecipesPage(state: UiState, prep: PrepWeek, actions: FoodActions, w
                 label = { Text("☰ List", maxLines = 1) })
             VerticalDivider(Modifier.height(24.dp))
             FilterChip(selected = style == null, onClick = { style = null }, label = { Text("All", maxLines = 1) })
+            if (newIds.isNotEmpty()) {
+                FilterChip(selected = style == NEW, onClick = { style = if (style == NEW) null else NEW },
+                    label = { Text("🆕 New (${newIds.size})", maxLines = 1) })
+            }
             MealPrep.styles.forEach { s ->
                 FilterChip(selected = style == s, onClick = { style = if (style == s) null else s },
                     label = { Text("${lookOf(s).emoji} $s", maxLines = 1) })
@@ -186,17 +201,23 @@ internal fun RecipesPage(state: UiState, prep: PrepWeek, actions: FoodActions, w
         }
     }
     message?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = StatusColors.warn) }
+    if (newIds.isNotEmpty() && style == null) {
+        Text("🆕 ${newIds.size} new recipe${if (newIds.size > 1) "s" else ""} this week — first in the deck.",
+            style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+    }
 
-    val inStyle = MealPrep.deck.filter { style == null || it.style == style }
+    val inStyle = MealPrep.deck(week).filter { style == null || (style == NEW && it.id in newIds) || it.style == style }
     if (listMode) {
-        inStyle.sortedBy { it.title }.forEach { r ->
-            RecipeListRow(r, state.data.recipeEdits[r.id], r.id in pickedIds,
+        inStyle.sortedWith(compareBy({ it.id !in newIds }, { it.title })).forEach { r ->
+            RecipeListRow(r, state.data.recipeEdits[r.id], r.id in pickedIds, isNew = r.id in newIds,
                 onOpen = { open = r.id },
                 onToggle = { if (r.id in pickedIds) actions.onRemovePick(week, r.id) else add(r.id) })
         }
     } else {
-        // A different order each week, so the same recipes don't always come first; skips go to the back.
+        // A different order each week, so the same recipes don't always come first: new ones first, ones you had in
+        // the last two weeks last. Skips go to the back.
         val order = inStyle.shuffled(kotlin.random.Random(week * 7919L))
+            .sortedBy { if (it.id in newIds) 0 else if (it.id in recent) 2 else 1 }
             .filter { it.id !in pickedIds }
             .sortedBy { skipped.indexOf(it.id) }
         val fresh = order.filter { it.id !in skipped }
@@ -382,7 +403,7 @@ private fun RecipeCard(r: Recipe, state: UiState, week: Int, modifier: Modifier,
                         Spacer(Modifier.width(12.dp))
                         Column {
                             Text(r.style.uppercase(), style = MaterialTheme.typography.labelMedium, color = Color(0xFF3A3A3A), fontWeight = FontWeight.Bold)
-                            Text("⏱ ${timeText(r)} · makes ${r.makes.lowercase()}", style = MaterialTheme.typography.labelMedium, color = Color(0xFF3A3A3A))
+                            Text(timeAndYield(r), style = MaterialTheme.typography.labelMedium, color = Color(0xFF3A3A3A))
                         }
                     }
                 }
@@ -397,12 +418,13 @@ private fun RecipeCard(r: Recipe, state: UiState, week: Int, modifier: Modifier,
                     Text("Your meal: ${portion.description}", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
                     Text(keyIngredients(r), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     val badges = listOfNotNull(
+                        if (r.deckWeek == week && r.deckWeek > 0) "🆕 New this week" else null,
                         if (times > 0) "🔁 Picked ${times}× before" else null,
                         if (edit?.changesIngredients == true) "✎ Your version" else null,
                         if (edit?.note?.isNotBlank() == true) "📝 ${edit.note.take(60)}${if (edit.note.length > 60) "…" else ""}" else null,
                     )
                     badges.forEach { Text(it, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary) }
-                    Text("Food Hero · Oregon State University", style = MaterialTheme.typography.labelSmall,
+                    Text("${r.source.title} · ${r.source.university}", style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
@@ -426,15 +448,16 @@ private fun RecipeCard(r: Recipe, state: UiState, week: Int, modifier: Modifier,
 }
 
 @Composable
-private fun RecipeListRow(r: Recipe, edit: RecipeEdit?, picked: Boolean, onOpen: () -> Unit, onToggle: () -> Unit) {
+private fun RecipeListRow(r: Recipe, edit: RecipeEdit?, picked: Boolean, isNew: Boolean, onOpen: () -> Unit, onToggle: () -> Unit) {
     val m = MealPrep.portion(r).macros
     SectionCard(onClick = onOpen) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(lookOf(r.style).emoji, style = MaterialTheme.typography.headlineSmall)
             Spacer(Modifier.width(10.dp))
             Column(Modifier.weight(1f)) {
-                Text(r.title, style = MaterialTheme.typography.titleSmall)
-                Text("${m.kcal.roundToInt()} kcal · ${m.protein.roundToInt()} g protein · ${timeText(r)}" +
+                Text((if (isNew) "🆕 " else "") + r.title, style = MaterialTheme.typography.titleSmall)
+                Text(listOf("${m.kcal.roundToInt()} kcal", "${m.protein.roundToInt()} g protein", timeText(r), r.source.title)
+                    .filter { it.isNotBlank() }.joinToString(" · ") +
                     (if (edit?.changesIngredients == true) " · ✎ yours" else "") + (if (edit?.note?.isNotBlank() == true) " · 📝" else ""),
                     style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
@@ -451,7 +474,7 @@ private fun RecipeListRow(r: Recipe, edit: RecipeEdit?, picked: Boolean, onOpen:
 
 /**
  * The full recipe, full screen: your meal and its nutrition, the ingredients (tap ✎ to change one, add your own),
- * your notes, and Food Hero's directions. Changes are saved for next time.
+ * your notes, and the recipe's directions. Changes are saved for next time.
  */
 @Composable
 internal fun RecipeDialog(
@@ -497,17 +520,18 @@ internal fun RecipeDialog(
                         Text(portion.description, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
                         Text(macroLine(portion.macros), style = MaterialTheme.typography.bodySmall)
                         r.sideNote?.let { Text("Rice: $it", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
-                        if (portion.chickenGrams > 0) {
-                            Text("The chicken breast tops the meal up to about ${MealPrep.MEAL_PROTEIN.roundToInt()} g of protein: grill or " +
-                                "bake plain breasts on prep day.", style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        portion.topUp?.takeIf { portion.topUpUnits > 0 }?.let { top ->
+                            Text("The recipe alone is short of about ${MealPrep.MEAL_PROTEIN.roundToInt()} g of protein a meal, so each " +
+                                "meal gets more of its own ${top.name} — cooked with the recipe's, and added into it on the shopping list.",
+                                style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         if (edit.changesIngredients) {
-                            Text("Nutrition is Food Hero's label for the recipe as published — your ingredient changes aren't counted.",
+                            Text("Nutrition is ${r.source.title}'s label for the recipe as published — your ingredient changes aren't counted.",
                                 style = MaterialTheme.typography.labelSmall, color = StatusColors.warn)
                         }
-                        Text("Makes ${r.makes} · prep ${r.prep} · cook ${r.cook} · label serving ${r.servingSize}" +
-                            if (timesPicked > 0) " · picked ${timesPicked}× before" else "",
+                        Text(listOfNotNull("Makes ${r.makes}", r.prep.takeIf { it.isNotBlank() }?.let { "prep $it" },
+                            r.cook.takeIf { it.isNotBlank() }?.let { "cook $it" }, "label serving ${r.servingSize}",
+                            if (timesPicked > 0) "picked ${timesPicked}× before" else null).joinToString(" · "),
                             style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
 
@@ -527,7 +551,7 @@ internal fun RecipeDialog(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text("Ingredients", style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
                             if (edit.changesIngredients) {
-                                TextButton(onClick = { editing = null; save(RecipeEdit(note = note)) }) { Text("Reset to Food Hero's") }
+                                TextButton(onClick = { editing = null; save(RecipeEdit(note = note)) }) { Text("Reset to the original") }
                             }
                         }
                         Text("Tap ✎ to change an amount or swap an ingredient; your version goes on the shopping list.",
@@ -574,10 +598,10 @@ internal fun RecipeDialog(
                         Text("Directions", style = MaterialTheme.typography.titleSmall)
                         r.steps.forEachIndexed { i, step -> Text("${i + 1}. $step", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 4.dp)) }
                         if (r.notes.isNotEmpty()) {
-                            Text("Food Hero's notes", style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 8.dp))
+                            Text("Notes from ${r.source.title}", style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 8.dp))
                             r.notes.forEach { Text("•  $it", style = MaterialTheme.typography.bodySmall) }
                         }
-                        Text("Recipe and nutrition label: Food Hero, Oregon State University Extension · ${r.url}",
+                        Text("Recipe and nutrition label: ${r.source.title}, ${r.source.publisher} · ${r.url}",
                             style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.padding(top = 8.dp))
                     }
@@ -610,7 +634,7 @@ private fun IngredientRow(line: CookLine, onEdit: () -> Unit, onRestore: () -> U
             )
             val pub = line.published
             if (line.edited && pub != null && !line.removed) {
-                Text("Food Hero: ${pub.line}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("Original: ${pub.line}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             if (line.published == null) {
                 Text("Added by you", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -637,7 +661,7 @@ private fun LineEditor(line: CookLine, onDone: (IngredientEdit) -> Unit, onCance
     var item by remember(line) { mutableStateOf(line.item) }
     Surface(shape = RoundedCornerShape(14.dp), color = MaterialTheme.colorScheme.surfaceVariant, modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
         Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            line.published?.let { Text("Food Hero: ${it.line}", style = MaterialTheme.typography.labelSmall) }
+            line.published?.let { Text("Original: ${it.line}", style = MaterialTheme.typography.labelSmall) }
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 NumberField(amount, { amount = it }, "Amount", Modifier.weight(1f))
                 OutlinedTextField(unit, { unit = it }, label = { Text("Unit") }, singleLine = true, modifier = Modifier.weight(1.2f))

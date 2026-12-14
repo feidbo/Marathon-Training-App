@@ -420,3 +420,41 @@ to eat more around big runs.
   chopped cooked chicken") stays its own line: turning it into raw weight would need a cooking-yield figure not
   checked for this app.
 
+
+### Amendment, Dec 14 2026 — top-ups in the recipe's own meat; more recipes, a few new each week (your requests)
+**Asked:** never add a meat like chicken when the base meat is something else — add more of the base protein to hit
+the protein level; add more recipes from other legitimate sources; add recipes automatically so the weekly swiping
+stays fresh.
+
+**Protein top-ups.** When a recipe alone is short of about 60 g protein a meal, the meal now gets more of that
+recipe's own meat (its first meat ingredient): more ground beef for a beef dish, more ground turkey for a turkey
+dish, more cooked chicken (in ¼ cups, USDA 140 g per cup chopped) for a dish made with cooked chicken, more chicken
+for a chicken dish. Ounces are weighed raw for raw meats. The extra adds into that meat's line on the shopping list
+(with a note saying how much of it is extra) and is its own tick-off line in the cook view. Meats the app doesn't
+top up (beef stew meat, a beef roast, a whole chicken, chicken thighs counted by the piece) are only in recipes that
+reach the protein without one (checked by a test). Values (USDA FoodData Central, SR Legacy, fetched from FDC):
+ground beef 85% lean raw 171796 (215 kcal, 18.6 g protein, 15.0 g fat per 100 g — the recipes ask for "lean" or
+15% fat ground beef, so the top-up is counted at 15% fat); ground turkey 93% lean raw 172850 (150 kcal, 18.7 g
+protein); chicken breast roasted 171477 (165 kcal, 31.0 g protein); turkey meat roasted 171481 (159 kcal, 29.1 g
+protein; USDA gives no cup weight, so cooked turkey is topped up in ounces). Chicken stays 171077 (raw breast).
+
+*Trade-off:* ground beef carries more fat per gram of protein than chicken breast, so beef dishes that need a
+top-up are now about 700–890 kcal a meal instead of about 650. The Food tab's note now gives the real range,
+worked out from the recipes.
+
+**More recipes.** 21 lunch/dinner recipes from Spend Smart. Eat Smart. (Iowa State University Extension and
+Outreach, spendsmart.extension.iastate.edu), a kitchen-tested university Extension recipe site like Food Hero:
+ingredients, directions and tips as published, nutrition from each recipe's label (checked against 4/4/9 kcal per
+gram; all within 4%). Chosen from the site's 228 English recipes: main dishes with chicken, turkey or beef; no
+pork or fish; none the page says to serve at once; none too low in protein for their calories (meatloaf, tamale
+pie); no near-duplicates of a Food Hero recipe already on the deck (their skillet lasagna). The site gives no
+prep or cook times, so those cards show none. Where a recipe gives a range or a choice, the shopping list uses
+the recipe's own wording: "1 whole chicken breast (2 halves)" is bought as ¾ lb (the recipe's tip says ½–¾ lb);
+the roast's homemade onion soup mix is bought as the 1.25 oz packet its tip allows. Other sites asked about in
+earlier research (MyPlate, the American Heart Association, Mayo Clinic, NHLBI) can't be reached from the build
+environment, so they weren't used.
+
+**Fresh each week.** The new recipes join the swipe deck 2–3 a week: 3 in the week of Dec 21, then 2 a week
+until the week of Feb 22 (each recipe's week is in `tools/spendsmart_recipes.json`). A week's new ones come first
+in the deck with a "🆕 New this week" badge (and a 🆕 filter); recipes you picked in the previous two weeks go to
+the back. The app stays offline: recipes are checked before they go in, not fetched live.

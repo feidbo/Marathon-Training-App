@@ -25,7 +25,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
 /** Bump when there's a new "What's new" note to show once after updating. */
-const val WHATS_NEW_VERSION = 17
+const val WHATS_NEW_VERSION = 18
 
 /** One change from the original plan document, with what it rests on (docs/decisions.md, docs/evidence/). */
 private class Amendment(val title: String, val was: String, val now: String, val evidence: String, val strength: String)
@@ -97,15 +97,18 @@ private val amendments = listOf(
         "Meal prep (new)",
         "—",
         "Food tab (simplified Dec 10 at your request): Recipes, Shop and Cook only. Three meals a day (no snacks, light " +
-            "breakfast). You swipe to pick 2–4 lunch/dinner recipes a week from 35 kitchen-tested Food Hero recipes " +
-            "(Oregon State University Extension), cooked once a week; each meal is sized to about 650 kcal and 60 g " +
-            "protein (topped up with plain chicken breast when the recipe is short), about 1,400–1,850 kcal a day with " +
-            "breakfast. Daily calorie targets, fuel servings, meal ticks and weigh-ins were removed (your past entries are kept).",
+            "breakfast). You swipe to pick 2–4 lunch/dinner recipes a week, cooked once a week, from kitchen-tested " +
+            "university Extension recipes: 35 from Food Hero (Oregon State University) and, from Dec 14, 21 from Spend " +
+            "Smart. Eat Smart. (Iowa State University), which join the deck 2–3 a week from Dec 21 to Feb 22. Each meal " +
+            "is sized to about 60 g protein and about 650 kcal; when a recipe is short of protein, the meal gets more of " +
+            "that recipe's own meat (more beef for a beef dish, never chicken), so ground-beef dishes run up to about " +
+            "900 kcal. Daily calorie targets, fuel servings, meal ticks and weigh-ins were removed (your past entries are kept).",
         "Slow loss kept muscle better than fast loss in athletes (Garthe 2011); 1.6–2.4 g/kg protein while losing " +
             "weight (Hector 2018); low energy availability harms hormones and bone in male endurance athletes (IOC 2023; " +
             "Cupka 2023). Resting energy by Mifflin-St Jeor (Frankenfield 2005); running cost from Brueckner 1991. The 1.4 " +
             "activity factor is an assumption. A deficit puts carbohydrate below the 5–7 g/kg endurance guideline. Recipe " +
-            "nutrition: each Food Hero label; plain foods: USDA FoodData Central. An estimate, not a dietitian's plan.",
+            "nutrition: each recipe's published label; plain foods and the meat top-ups: USDA FoodData Central. An " +
+            "estimate, not a dietitian's plan.",
         "Moderate (principles) / Judgment (menu)",
     ),
     Amendment(
@@ -213,13 +216,19 @@ fun WhatsNewDialog(onDismiss: () -> Unit, onOpenAmendments: () -> Unit) {
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 listOf(
+                    "🥩 Protein top-ups are now more of the recipe's own meat: a beef dish gets more ground beef, a turkey " +
+                        "dish more turkey, never chicken it didn't have. The extra adds into that meat's line on the " +
+                        "shopping list and shows as its own line when you cook.",
+                    "🆕 21 more recipes from Spend Smart. Eat Smart. (Iowa State University Extension) — beef stew, chicken " +
+                        "fajitas, Thai chicken curry, pad thai, white chili and more. They join the deck 2–3 a week from " +
+                        "next week, marked \"New this week\" and shown first; recipes you had in the last two weeks go to the back.",
                     "🥗 Food is now just Recipes, Shop and Cook. Calorie targets, fuel servings, meal ticks and weigh-ins " +
                         "are gone (anything you logged is kept). Pick 2–4 recipes, then − / + under \"In your prep\" shares " +
                         "the 14 meals between them.",
                     "➕ The shopping list adds up the same ingredient across recipes: 1 lb chicken + 1¼ lb chicken breast " +
-                        "is one line, 2¼ lb (counted breasts and the plain chicken served with meals included). Teaspoons, " +
+                        "is one line, 2¼ lb (counted breasts and any protein top-up included). Teaspoons, " +
                         "tablespoons and cups of the same thing add up too.",
-                    "🍽️ Food → Recipes: swipe through 35 Food Hero lunch and dinner recipes (Tex-Mex, Asian-style, " +
+                    "🍽️ Food → Recipes: swipe through lunch and dinner recipes (Tex-Mex, Asian-style, " +
                         "roasted, pasta, soups). Swipe right to add one to next week's prep — 2 to 4 recipes share the week's " +
                         "14 meals — or left to skip.",
                     "✎ Tap a recipe to change an amount, swap or leave out an ingredient, add your own, and write notes. " +

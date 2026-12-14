@@ -24,6 +24,7 @@ enum class Dept(val title: String) {
 private val deptOf: Map<String, Dept> = mapOf(
     "banana" to Dept.PRODUCE, "apple" to Dept.PRODUCE, "spinach" to Dept.PRODUCE, "potato" to Dept.PRODUCE, "sweet_potato" to Dept.PRODUCE,
     "chicken" to Dept.MEAT, "chicken_raw" to Dept.MEAT, "turkey" to Dept.MEAT, "beef" to Dept.MEAT,
+    "beef_raw" to Dept.MEAT, "turkey_raw" to Dept.MEAT, "chicken_roasted" to Dept.MEAT, "turkey_roasted" to Dept.MEAT,
     "yogurt" to Dept.DAIRY, "milk" to Dept.DAIRY, "egg" to Dept.DAIRY, "cottage" to Dept.DAIRY,
     "broccoli" to Dept.FROZEN, "blueberries" to Dept.FROZEN,
     "bread" to Dept.BAKERY, "bagel" to Dept.BAKERY,
@@ -58,7 +59,13 @@ data class RecipeIngredient(val line: String, val amount: Double?, val unit: Str
     val isHeading: Boolean get() = amount == null && dept == null && item.isEmpty() && line.isNotEmpty() && line == line.uppercase()
 }
 
-/** A recipe exactly as published by Food Hero (Oregon State University Extension), nutrition from its label. */
+/** Where a recipe comes from: kitchen-tested recipe sites run by university Extension services. */
+enum class RecipeSource(val title: String, val publisher: String, val university: String) {
+    FOOD_HERO("Food Hero", "Oregon State University Extension Service", "Oregon State University"),
+    SPEND_SMART("Spend Smart. Eat Smart.", "Iowa State University Extension and Outreach", "Iowa State University"),
+}
+
+/** A recipe exactly as published by its [source], nutrition from its label. */
 data class Recipe(
     val id: String,
     val title: String,
@@ -76,6 +83,11 @@ data class Recipe(
     val ingredients: List<RecipeIngredient>,
     val steps: List<String>,
     val notes: List<String>,
+    val source: RecipeSource = RecipeSource.FOOD_HERO,
+    /** The plan week the recipe joins the swipe deck (0: from the start). */
+    val deckWeek: Int = 0,
+    /** A meal's servings are counted in steps of this: ½ for food measured in cups, 1 for burritos, buns, pieces. */
+    val portionStep: Double = 1.0,
 )
 
 data class Meal(
@@ -93,7 +105,7 @@ data class Meal(
     /** How many of the recipe's label servings make one meal. */
     val recipeServings: Double = 0.0,
 ) {
-    val recipe: Recipe? get() = recipeId?.let { foodHeroRecipes.getValue(it) }
+    val recipe: Recipe? get() = recipeId?.let { allRecipes.getValue(it) }
     val macros: Macros get() = items.fold(recipe?.perServing?.times(recipeServings) ?: Macros.ZERO) { acc, i -> acc + i.macros }
 }
 
@@ -280,7 +292,7 @@ fun unitAmount(x: Double, unit: String): String {
     val first = unit.substringBefore(' ')
     val rest = unit.removePrefix(first)
     val plural = mapOf("cup" to "cups", "clove" to "cloves", "head" to "heads", "can" to "cans", "stalk" to "stalks",
-        "slice" to "slices", "package" to "packages", "jar" to "jars", "breast" to "breasts", "leaf" to "leaves")
+        "slice" to "slices", "package" to "packages", "jar" to "jars", "breast" to "breasts", "thigh" to "thighs", "leaf" to "leaves")
     val single = plural.entries.associate { (k, v) -> v to k }
     val word = when {
         x > 1.0 -> plural[first] ?: first

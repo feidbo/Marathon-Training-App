@@ -356,7 +356,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         update { d -> d.copy(prepPicks = d.prepPicks + (week to com.feidbo.marathon.core.MealPrep.adjust(d.prepPicks[week].orEmpty(), recipeId, delta))) }
     }
 
-    /** Saves your ingredient changes and notes for a recipe (an empty edit goes back to Food Hero's version). */
+    /** Saves your ingredient changes and notes for a recipe (an empty edit goes back to the published version). */
     fun saveRecipeEdit(recipeId: String, edit: com.feidbo.marathon.core.RecipeEdit) {
         update { d -> d.copy(recipeEdits = if (edit.isEmpty) d.recipeEdits - recipeId else d.recipeEdits + (recipeId to edit)) }
     }

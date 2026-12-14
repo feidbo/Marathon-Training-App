@@ -64,7 +64,7 @@ dietitian/nutritionist for a personalized nutrition plan").
 - Protein, carbohydrate, fat and calories per food come from USDA FoodData Central (SR Legacy), fetched
   through its public API; the FDC id of each food is stored with the app's food list.
 
-## Recipes and portions (updated Dec 10 2026)
+## Recipes and portions (updated Dec 14 2026)
 - Recipes: 35 lunch/dinner recipes and the breakfast muffins from Food Hero (Oregon State University
   Extension, foodhero.org), copied from the current pages: ingredients, directions and notes as published.
   Nutrition per serving is transcribed from each recipe's own label image and checked against
@@ -79,11 +79,23 @@ dietitian/nutritionist for a personalized nutrition plan").
   boneless skinless, raw: 120 kcal, 22.5 g protein, 2.62 g fat per 100 g; fetched from the FDC API). Recipes that
   count breasts are converted with that entry's "1 piece" = 272 g. The grilled entry (171534) is no longer used
   for meals.
+- More recipes (Dec 14 2026): 21 lunch/dinner recipes from Spend Smart. Eat Smart. (Iowa State University
+  Extension and Outreach, spendsmart.extension.iastate.edu), copied from the current pages (ingredients,
+  directions and tips as published; nutrition from each recipe's Nutrition Facts, checked the same way — all
+  within 4% of 4/4/9). Same rules for choosing: no pork or fish, nothing "serve immediately", enough protein for
+  its calories. They join the deck a few a week (see decisions.md, Dec 14 amendment).
+- Protein top-ups (Dec 14 2026): more of the recipe's own meat, never a different one. USDA FoodData Central
+  (SR Legacy, fetched from fdc.nal.usda.gov): 171077 chicken breast raw (120 kcal, 22.5 g protein, 2.62 g fat
+  per 100 g); 171796 ground beef 85% lean raw (215 kcal, 18.6 g protein, 15.0 g fat); 172850 ground turkey 93%
+  lean raw (150 kcal, 18.7 g protein, 8.34 g fat); 171477 chicken breast roasted (165 kcal, 31.0 g protein,
+  3.57 g fat; "1 cup, chopped or diced" = 140 g); 171481 turkey meat roasted (159 kcal, 29.1 g protein, 3.84 g
+  fat; no cup weight given, so counted in ounces).
 - App decisions, not from a source: each lunch/dinner is sized to about 650 kcal and 60 g protein (in half
-  servings for cup-measured recipes), topped up with plain chicken breast (USDA values) in whole ounces
-  (weighed raw) when the recipe alone is short of protein; 2–4 recipes share a week's 14 meals; batches round up to the half
-  batch. Your ingredient edits change the shopping list and cook view but not the nutrition, which stays the
-  published label (the app says so).
+  servings for cup-measured recipes, whole ones for burritos, tortillas, buns and pieces), topped up with more of
+  the recipe's own meat (whole ounces, raw weight; ¼ cups for cooked chicken) when the recipe alone is short of
+  protein — ground-beef dishes then run up to about 900 kcal; 2–4 recipes share a week's 14 meals; batches round
+  up to the half batch. Your ingredient edits change the shopping list and cook view but not the nutrition, which
+  stays the published label (the app says so).
 
 ## When to eat (added Nov 17 2026)
 

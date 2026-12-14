@@ -238,5 +238,37 @@
   "f": 2.62,
   "c": 0.0,
   "kcal": 120.0
+ },
+ "beef_raw": {
+  "fdc": 171796,
+  "desc": "Beef, ground, 85% lean meat / 15% fat, raw (Includes foods for USDA's Food Distribution Program)",
+  "p": 18.6,
+  "f": 15.0,
+  "c": 0.0,
+  "kcal": 215.0
+ },
+ "turkey_raw": {
+  "fdc": 172850,
+  "desc": "Turkey, ground, 93% lean, 7% fat, raw",
+  "p": 18.7,
+  "f": 8.34,
+  "c": 0.0,
+  "kcal": 150.0
+ },
+ "chicken_roasted": {
+  "fdc": 171477,
+  "desc": "Chicken, broilers or fryers, breast, meat only, cooked, roasted",
+  "p": 31.0,
+  "f": 3.57,
+  "c": 0.0,
+  "kcal": 165.0
+ },
+ "turkey_roasted": {
+  "fdc": 171481,
+  "desc": "Turkey, whole, meat only, cooked, roasted",
+  "p": 29.1,
+  "f": 3.84,
+  "c": 0.0,
+  "kcal": 159.0
  }
 }

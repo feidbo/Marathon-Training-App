@@ -1,0 +1,1988 @@
+{
+ "chicken-burrito-bowl": {
+  "title": "Chicken Burrito Bowl",
+  "url": "https://spendsmart.extension.iastate.edu/recipe/chicken-burrito-bowl/",
+  "source": "SPEND_SMART",
+  "deck_week": 10,
+  "makes": "4 servings",
+  "prep": "",
+  "cook": "",
+  "style": "Tex-Mex & Latin",
+  "side": null,
+  "step": null,
+  "label": {
+   "servings": 4,
+   "size": "1½ cups",
+   "kcal": 390.0,
+   "fat": 9.0,
+   "carbs": 48.0,
+   "protein": 33.0
+  },
+  "ingredients": [
+   {
+    "line": "1 cup instant brown rice",
+    "amount": 1,
+    "unit": "cup",
+    "item": "Instant brown rice (uncooked)",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "1 cup frozen corn, thawed",
+    "amount": 1,
+    "unit": "cup",
+    "item": "Corn (frozen or canned)",
+    "dept": "FROZEN"
+   },
+   {
+    "line": "1 can (14.5 ounces) diced tomatoes",
+    "amount": 1,
+    "unit": "can (14.5 oz)",
+    "item": "Diced tomatoes",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "1 can (15.25 ounces) black beans, drained and rinsed (or 1 1/2 cups cooked dry beans)",
+    "amount": 1,
+    "unit": "can (15.25 oz)",
+    "item": "Black beans",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "2 cups cooked chicken, shredded or cubed",
+    "amount": 2,
+    "unit": "cup chopped",
+    "item": "Cooked chicken",
+    "dept": "MEAT"
+   },
+   {
+    "line": "1 teaspoon cumin",
+    "amount": 1,
+    "unit": "tsp",
+    "item": "Cumin",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 tablespoon chili powder",
+    "amount": 1,
+    "unit": "Tbsp",
+    "item": "Chili powder",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1/2 cup shredded cheese",
+    "amount": 0.5,
+    "unit": "cup",
+    "item": "Shredded cheese",
+    "dept": "DAIRY"
+   }
+  ],
+  "steps": [
+   "Cook instant brown rice according to package directions.",
+   "Heat a large skillet over medium heat. Add brown rice, corn, tomatoes, black beans, cooked chicken, cumin, and chili powder to the skillet. Cook and stir 10 minutes.",
+   "Top with shredded cheese and serve."
+  ],
+  "notes": [
+   "Top with chopped vegetables such as avocado, onions, or peppers.",
+   "Use as a filling for burritos or stuffed peppers.",
+   "This recipe freezes well.",
+   "Use Preparing Dry Beans recipe to make dry beans ahead."
+  ]
+ },
+ "thai-chicken-curry": {
+  "title": "Thai Chicken Curry",
+  "url": "https://spendsmart.extension.iastate.edu/recipe/thai-chicken-curry/",
+  "source": "SPEND_SMART",
+  "deck_week": 10,
+  "makes": "4 servings",
+  "prep": "",
+  "cook": "",
+  "style": "Asian-style",
+  "side": null,
+  "step": 0.5,
+  "label": {
+   "servings": 4,
+   "size": "1 cup chicken curry, ⅓ cup rice",
+   "kcal": 290.0,
+   "fat": 7.0,
+   "carbs": 29.0,
+   "protein": 28.0
+  },
+  "ingredients": [
+   {
+    "line": "1 cup instant brown rice",
+    "amount": 1,
+    "unit": "cup",
+    "item": "Instant brown rice (uncooked)",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "1 pound boneless, skinless chicken",
+    "amount": 1,
+    "unit": "lb",
+    "item": "Chicken, boneless & skinless (breasts or thighs)",
+    "dept": "MEAT"
+   },
+   {
+    "line": "1 onion, chopped (about 1 cup)",
+    "amount": 1,
+    "unit": "",
+    "item": "Onions",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "2 carrots, chopped (about 1 cup)",
+    "amount": 2,
+    "unit": "",
+    "item": "Carrots",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "1/2 teaspoon ground black pepper",
+    "amount": 0.5,
+    "unit": "tsp",
+    "item": "Black pepper",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1/4 teaspoon salt",
+    "amount": 0.25,
+    "unit": "tsp",
+    "item": "Salt",
+    "dept": "SPICES"
+   },
+   {
+    "line": "2 tablespoons Thai red curry paste",
+    "amount": 2,
+    "unit": "Tbsp",
+    "item": "Thai red curry paste",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 cup light coconut milk (about 1/2 of 13.5 ounce can)",
+    "amount": 1,
+    "unit": "cup",
+    "item": "Light coconut milk",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "1 cup chopped spinach",
+    "amount": 1,
+    "unit": "cup chopped",
+    "item": "Spinach",
+    "dept": "PRODUCE"
+   }
+  ],
+  "steps": [
+   "Cook instant brown rice according to package directions. Set aside.",
+   "Cut chicken into 1 inch pieces.",
+   "Spray a large frying pan with nonstick cooking spray. Add chicken, onion, carrots, ground black pepper, and salt. Cook over medium high heat for 8 minutes.",
+   "Reduce heat to medium low. Stir in curry paste and coconut milk. Simmer for 5–10 minutes until vegetables are tender, stirring frequently.",
+   "Stir in spinach. Simmer for 3 minutes more, stirring frequently.",
+   "Serve curry over brown rice."
+  ],
+  "notes": [
+   "Use any vegetables you have on hand, adding them with the onion and carrots.",
+   "Wash and dry all produce before preparation.",
+   "Extra coconut milk can be used in place of dairy milk in most recipes, including smoothies and soups.",
+   "Use a 14 ounce package of firm tofu that has been drained and cut into small cubes in place of chicken."
+  ]
+ },
+ "crispy-baked-chicken": {
+  "title": "Crispy Baked Chicken",
+  "url": "https://spendsmart.extension.iastate.edu/recipe/crispy-baked-chicken/",
+  "source": "SPEND_SMART",
+  "deck_week": 10,
+  "makes": "4 servings",
+  "prep": "",
+  "cook": "",
+  "style": "Roasted & baked",
+  "side": "Added by the app: the chicken has little carbohydrate of its own.",
+  "step": 0.5,
+  "label": {
+   "servings": 4,
+   "size": "5 ounces",
+   "kcal": 260.0,
+   "fat": 7.0,
+   "carbs": 12.0,
+   "protein": 35.0
+  },
+  "ingredients": [
+   {
+    "line": "1 1/2 pounds boneless, skinless chicken",
+    "amount": 1.5,
+    "unit": "lb",
+    "item": "Chicken, boneless & skinless (breasts or thighs)",
+    "dept": "MEAT"
+   },
+   {
+    "line": "2 cups cornflakes",
+    "amount": 2,
+    "unit": "cup",
+    "item": "Corn flakes",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "1 teaspoon garlic powder",
+    "amount": 1,
+    "unit": "tsp",
+    "item": "Garlic powder",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1/4 cup nonfat milk",
+    "amount": 0.25,
+    "unit": "cup",
+    "item": "Milk (nonfat or 1%)",
+    "dept": "DAIRY"
+   },
+   {
+    "line": "Optional: Italian seasoning, dried basil, or dried oregano",
+    "amount": null,
+    "unit": "",
+    "item": "",
+    "dept": null
+   }
+  ],
+  "steps": [
+   "Preheat oven to 425°F. Cover a large baking sheet with foil and spray with nonstick cooking spray.",
+   "Cut chicken into four to eight pieces. The amount depends on the cut of the chicken chosen.",
+   "Put cornflakes and garlic powder (and any optional seasoning) into a large, sealable plastic bag or on a large plate. Crush cornflakes with hands or a rolling pin.",
+   "Pour milk into a small bowl.",
+   "Dip each chicken piece into milk and then roll in crushed cornflakes. Make sure each piece is coated on all sides.",
+   "Place coated chicken on baking sheet. Bake for 20-25 minutes until thoroughly cooked."
+  ],
+  "notes": [
+   "Wash hands after handling raw meat."
+  ]
+ },
+ "beef-stew": {
+  "title": "Beef Stew",
+  "url": "https://spendsmart.extension.iastate.edu/recipe/beef-stew/",
+  "source": "SPEND_SMART",
+  "deck_week": 11,
+  "makes": "5 servings",
+  "prep": "",
+  "cook": "",
+  "style": "Soups",
+  "side": null,
+  "step": null,
+  "label": {
+   "servings": 5,
+   "size": "1½ cups",
+   "kcal": 280.0,
+   "fat": 6.0,
+   "carbs": 23.0,
+   "protein": 33.0
+  },
+  "ingredients": [
+   {
+    "line": "1 1/2 pounds stew meat (beef chuck)",
+    "amount": 1.5,
+    "unit": "lb",
+    "item": "Beef stew meat (chuck)",
+    "dept": "MEAT"
+   },
+   {
+    "line": "1/4 teaspoon salt",
+    "amount": 0.25,
+    "unit": "tsp",
+    "item": "Salt",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1/4 teaspoon ground black pepper",
+    "amount": 0.25,
+    "unit": "tsp",
+    "item": "Black pepper",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 cup onion, chopped (1 medium onion)",
+    "amount": 1,
+    "unit": "",
+    "item": "Onions",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "1 teaspoon garlic powder",
+    "amount": 1,
+    "unit": "tsp",
+    "item": "Garlic powder",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 can (14.5 ounces) reduced sodium beef broth",
+    "amount": 1,
+    "unit": "can (14.5 oz)",
+    "item": "Low-sodium beef broth",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "2 cups carrots, chopped (4 large carrots)",
+    "amount": 4,
+    "unit": "",
+    "item": "Carrots",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "1 cup celery, chopped (2 large stalks celery)",
+    "amount": 2,
+    "unit": "stalk",
+    "item": "Celery",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "2 cups potatoes, chopped (2 medium potatoes)",
+    "amount": 2,
+    "unit": "",
+    "item": "Potatoes (medium)",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "1 teaspoon dried rosemary",
+    "amount": 1,
+    "unit": "tsp",
+    "item": "Rosemary",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1/4 cup water",
+    "amount": null,
+    "unit": "",
+    "item": "",
+    "dept": null
+   },
+   {
+    "line": "2 tablespoons cornstarch",
+    "amount": 2,
+    "unit": "Tbsp",
+    "item": "Cornstarch",
+    "dept": "SPICES"
+   }
+  ],
+  "steps": [
+   "Heat a large stockpot over medium high heat. Spray with nonstick cooking spray. Add stew meat. Sprinkle salt and ground black pepper over the meat. Cook and stir for 3 minutes.",
+   "Add onion and garlic powder. Cook and stir for 2 minutes.",
+   "Reduce heat to medium. Add broth, carrots, celery, potatoes, and rosemary. Cover with a lid. Cook for 45-60 minutes, or until meat is tender.",
+   "Stir together water and cornstarch. Add to stew. Stir until thickened (1-2 minutes)."
+  ],
+  "notes": [
+   "Substitute 2 cloves garlic, minced, for the garlic powder.",
+   "Substitute 2 teaspoons fresh rosemary for the dried rosemary, or use another dried herb such as basil or oregano.",
+   "This recipe can be cooked in the slow cooker. Place all of the ingredients, except the water and cornstarch, in the slow cooker. Cook for 6-8 hours on low or 4 hours on high. Follow step 4 above.",
+   "Wash and dry all fresh produce before preparation."
+  ]
+ },
+ "chicken-fajitas": {
+  "title": "Chicken Fajitas",
+  "url": "https://spendsmart.extension.iastate.edu/recipe/chicken-fajitas/",
+  "source": "SPEND_SMART",
+  "deck_week": 11,
+  "makes": "6 servings",
+  "prep": "",
+  "cook": "",
+  "style": "Tex-Mex & Latin",
+  "side": null,
+  "step": 1.0,
+  "label": {
+   "servings": 6,
+   "size": "1 tortilla with ⅔ cup filling",
+   "kcal": 280.0,
+   "fat": 9.0,
+   "carbs": 27.0,
+   "protein": 22.0
+  },
+  "ingredients": [
+   {
+    "line": "1 pound boneless, skinless chicken breast",
+    "amount": 1,
+    "unit": "lb",
+    "item": "Chicken breast (boneless, skinless)",
+    "dept": "MEAT"
+   },
+   {
+    "line": "2 teaspoons chili powder",
+    "amount": 2,
+    "unit": "tsp",
+    "item": "Chili powder",
+    "dept": "SPICES"
+   },
+   {
+    "line": "2 teaspoons garlic powder",
+    "amount": 2,
+    "unit": "tsp",
+    "item": "Garlic powder",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 1/2 tablespoons oil (canola or vegetable)",
+    "amount": 1.5,
+    "unit": "Tbsp",
+    "item": "Vegetable oil",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 red bell pepper (thinly sliced)",
+    "amount": 1,
+    "unit": "",
+    "item": "Red bell pepper",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "1 green bell pepper (thinly sliced)",
+    "amount": 1,
+    "unit": "",
+    "item": "Green bell peppers",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "1 medium onion (thinly sliced)",
+    "amount": 1,
+    "unit": "",
+    "item": "Onions",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "6 (8 inch) whole wheat tortillas",
+    "amount": 6,
+    "unit": "",
+    "item": "Whole wheat tortillas (8-inch)",
+    "dept": "BAKERY"
+   },
+   {
+    "line": "Optional ingredients: chopped cilantro, chopped tomato, shredded cheese, sliced jalapeno",
+    "amount": null,
+    "unit": "",
+    "item": "",
+    "dept": null
+   }
+  ],
+  "steps": [
+   "Freeze chicken 30 minutes until firm and easier to cut. Cut chicken into 1/4\" strips. Place in a single layer on a plate. Wash hands, knife, and cutting board. Sprinkle both sides of strips with chili and garlic powder.",
+   "Add oil to a 12 inch skillet. Heat to medium high. Add chicken strips. Cook about 3-5 minutes, stirring frequently.",
+   "Add bell peppers and onion. Stir and cook until vegetables are tender and chicken is no longer pink. (Heat chicken to at least 165°F).",
+   "Scoop chicken mixture ( 2/3 cup each) onto tortillas. Top with your favorite toppings.",
+   "Serve flat or rolled."
+  ],
+  "notes": [
+   "Use 1 can (15 ounces) black beans (drained and rinsed), beef or pork instead of chicken.",
+   "Use corn tortillas instead of whole wheat.",
+   "Heat cold tortillas to make them easier to fold. Cover tortillas with a moist paper towel and heat 30 seconds in microwave.",
+   "Wear plastic gloves to handle hot peppers. If you do not have gloves, wash hands with soap and water before touching your face, your cooking utensils, or another person.",
+   "3 cups pepper = 2 medium peppers"
+  ]
+ },
+ "sweet-sour-rice": {
+  "title": "Sweet and Sour Rice",
+  "url": "https://spendsmart.extension.iastate.edu/recipe/sweet-sour-rice/",
+  "source": "SPEND_SMART",
+  "deck_week": 12,
+  "makes": "5 servings",
+  "prep": "",
+  "cook": "",
+  "style": "Asian-style",
+  "side": null,
+  "step": 0.5,
+  "label": {
+   "servings": 5,
+   "size": "⅔ cup rice and 1¼ cup topping",
+   "kcal": 390.0,
+   "fat": 6.0,
+   "carbs": 59.0,
+   "protein": 27.0
+  },
+  "ingredients": [
+   {
+    "line": "1/4 cup sugar",
+    "amount": 0.25,
+    "unit": "cup",
+    "item": "Sugar",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 tablespoon cornstarch",
+    "amount": 1,
+    "unit": "Tbsp",
+    "item": "Cornstarch",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1/4 cup water",
+    "amount": null,
+    "unit": "",
+    "item": "",
+    "dept": null
+   },
+   {
+    "line": "1 1/2 tablespoons reduced sodium soy sauce",
+    "amount": 1.5,
+    "unit": "Tbsp",
+    "item": "Low-sodium soy sauce",
+    "dept": "SPICES"
+   },
+   {
+    "line": "2 tablespoons vinegar",
+    "amount": 2,
+    "unit": "Tbsp",
+    "item": "Vinegar",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 teaspoon ketchup",
+    "amount": 1,
+    "unit": "tsp",
+    "item": "Ketchup",
+    "dept": "SPICES"
+   },
+   {
+    "line": "2 cups instant brown rice, uncooked",
+    "amount": 2,
+    "unit": "cup",
+    "item": "Instant brown rice (uncooked)",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "1 package (16 ounces) frozen stir-fry vegetables",
+    "amount": 1,
+    "unit": "package (16 oz)",
+    "item": "Frozen stir-fry vegetables",
+    "dept": "FROZEN"
+   },
+   {
+    "line": "1 pound boneless, skinless chicken breast",
+    "amount": 1,
+    "unit": "lb",
+    "item": "Chicken breast (boneless, skinless)",
+    "dept": "MEAT"
+   },
+   {
+    "line": "1 teaspoon oil (canola or vegetable)",
+    "amount": 1,
+    "unit": "tsp",
+    "item": "Vegetable oil",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1/4 cup sweet and sour sauce (make your own or use prepared sauce)",
+    "amount": null,
+    "unit": "",
+    "item": "",
+    "dept": null
+   },
+   {
+    "line": "1 can (8 ounces) pineapple chunks in 100% juice",
+    "amount": 1,
+    "unit": "can (8 oz)",
+    "item": "Pineapple chunks",
+    "dept": "PANTRY"
+   }
+  ],
+  "steps": [
+   "For the sauce, mix the sugar and cornstarch in a small bowl. Stir in the water, soy sauce, vinegar, and ketchup. Set aside.",
+   "Cook rice according to package directions.",
+   "Remove stir-fry vegetables from freezer to thaw.",
+   "Cut chicken into 3/4\" pieces. Wash your hands thoroughly.",
+   "Heat oil in skillet over medium heat. When oil is hot, add chicken and cook until done. Remove chicken to a bowl and set aside.",
+   "Add sauce ingredients to the skillet if you are making your own. Cook over medium high heat. Bring to a boil, stirring constantly, or add the prepared sweet and sour sauce.",
+   "Stir in the pineapple (undrained), vegetables, and chicken. Reduce heat to medium low. Cook about 5 minutes.",
+   "Serve chicken and vegetable mixture on top of the rice."
+  ],
+  "notes": [
+   "You can substitute 2 cups cooked chicken in this recipe.",
+   "This recipe freezes well."
+  ]
+ },
+ "chicken-alfredo-pasta": {
+  "title": "Chicken Alfredo Pasta",
+  "url": "https://spendsmart.extension.iastate.edu/recipe/chicken-alfredo-pasta/",
+  "source": "SPEND_SMART",
+  "deck_week": 12,
+  "makes": "6 servings",
+  "prep": "",
+  "cook": "",
+  "style": "Pasta & comfort",
+  "side": null,
+  "step": null,
+  "label": {
+   "servings": 6,
+   "size": "1⅓ cups",
+   "kcal": 390.0,
+   "fat": 16.0,
+   "carbs": 32.0,
+   "protein": 30.0
+  },
+  "ingredients": [
+   {
+    "line": "1 pound boneless, skinless chicken breasts",
+    "amount": 1,
+    "unit": "lb",
+    "item": "Chicken breast (boneless, skinless)",
+    "dept": "MEAT"
+   },
+   {
+    "line": "1 tablespoon oil (canola or vegetable)",
+    "amount": 1,
+    "unit": "Tbsp",
+    "item": "Vegetable oil",
+    "dept": "SPICES"
+   },
+   {
+    "line": "2 1/2 cups whole wheat penne or rotini pasta",
+    "amount": 2.5,
+    "unit": "cup",
+    "item": "Whole wheat penne or rotini",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "1 package (16 ounces) frozen chopped broccoli",
+    "amount": 1,
+    "unit": "package (16 oz)",
+    "item": "Frozen chopped broccoli",
+    "dept": "FROZEN"
+   },
+   {
+    "line": "1 cup nonfat milk",
+    "amount": 1,
+    "unit": "cup",
+    "item": "Milk (nonfat or 1%)",
+    "dept": "DAIRY"
+   },
+   {
+    "line": "8 ounces low fat cream cheese, cubed",
+    "amount": 8,
+    "unit": "oz",
+    "item": "Low-fat cream cheese",
+    "dept": "DAIRY"
+   },
+   {
+    "line": "1/2 teaspoon garlic powder",
+    "amount": 0.5,
+    "unit": "tsp",
+    "item": "Garlic powder",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1/2 cup Parmesan cheese, grated",
+    "amount": 0.5,
+    "unit": "cup",
+    "item": "Parmesan cheese (grated)",
+    "dept": "DAIRY"
+   },
+   {
+    "line": "1/2 teaspoon salt",
+    "amount": 0.5,
+    "unit": "tsp",
+    "item": "Salt",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1/4 teaspoon ground black pepper",
+    "amount": 0.25,
+    "unit": "tsp",
+    "item": "Black pepper",
+    "dept": "SPICES"
+   }
+  ],
+  "steps": [
+   "Remove fat from chicken and cut meat into bite sized pieces on a cutting board. Wash hands.",
+   "Begin heating water to boiling in a large pot for pasta.",
+   "Heat oil in a large skillet on medium high. Add chicken cubes to skillet when oil is hot and stir to coat with oil. Cook the chicken for 20 seconds before stirring again. Cook the chicken for 7 to 9 minutes. Turn the chicken cubes every 20 to 30 seconds.",
+   "Remove chicken from skillet when it is done cooking and is 165ºF. Cover it to keep it warm.",
+   "Cook the pasta using directions on package. Add the frozen broccoli the last 3 minutes of cooking. Drain the water from the pasta and broccoli. Return food to the pot. Do not cover.",
+   "Add the milk and cream cheese to the skillet. Stir the mixture constantly over low heat. The mixture will thicken and be smooth.",
+   "Add the garlic powder, Parmesan cheese, salt, and pepper. Stir mixture. Then add cooked chicken and heat mixture.",
+   "Combine meat mixture with the pasta and broccoli mixture. Serve."
+  ],
+  "notes": [
+   "You can use boneless chicken thighs and legs or leftover chicken instead of chicken breasts.",
+   "You can use other vegetables instead of broccoli.",
+   "Add a few red pepper flakes for color and spice.",
+   "Be sure to use a clean cutting board. Wash your hands before and after handling raw chicken."
+  ]
+ },
+ "slow-cooker-roast": {
+  "title": "Slow Cooker Roast",
+  "url": "https://spendsmart.extension.iastate.edu/recipe/slow-cooker-roast/",
+  "source": "SPEND_SMART",
+  "deck_week": 13,
+  "makes": "8 servings",
+  "prep": "",
+  "cook": "",
+  "style": "Roasted & baked",
+  "side": null,
+  "step": 0.5,
+  "label": {
+   "servings": 8,
+   "size": "4 ounces beef, ½ cup vegetables",
+   "kcal": 350.0,
+   "fat": 11.0,
+   "carbs": 21.0,
+   "protein": 41.0
+  },
+  "ingredients": [
+   {
+    "line": "2 large carrots",
+    "amount": 2,
+    "unit": "",
+    "item": "Carrots",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "2 large potatoes, quartered",
+    "amount": 2,
+    "unit": "",
+    "item": "Potatoes (large)",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "1 large onion, quartered",
+    "amount": 1,
+    "unit": "",
+    "item": "Onions",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "3 pounds beef roast",
+    "amount": 3,
+    "unit": "lb",
+    "item": "Beef roast",
+    "dept": "MEAT"
+   },
+   {
+    "line": "1/3 cup homemade Dried Onion Soup Mix",
+    "amount": 1,
+    "unit": "package (1.25 oz)",
+    "item": "Onion soup mix (store-bought packet, per the recipe tip)",
+    "dept": "SPICES"
+   },
+   {
+    "line": "4 cups water",
+    "amount": null,
+    "unit": "",
+    "item": "",
+    "dept": null
+   }
+  ],
+  "steps": [
+   "Spray slow cooker with nonstick cooking spray. Place all ingredients in slow cooker, vegetables first.",
+   "Cook on low for at least 8 hours.",
+   "Use two forks to shred beef right before serving.",
+   "Use cooking liquid as a dripping sauce for the meat."
+  ],
+  "notes": [
+   "Substitute 1 package (1.25) ounces store-bought onion soup mix for the homemade Dried Onion Soup Mix.",
+   "Put meat on buns and use cooking liquid as a dipping sauce to make French dip sandwiches.",
+   "Substitute pork roast for beef roast.",
+   "Leftover cooking liquid can be used as broth for soup.",
+   "Wash and cut vegetables the night before. Store them separately from the raw meat."
+  ]
+ },
+ "white-chili": {
+  "title": "White Chili",
+  "url": "https://spendsmart.extension.iastate.edu/recipe/white-chili/",
+  "source": "SPEND_SMART",
+  "deck_week": 13,
+  "makes": "5 servings",
+  "prep": "",
+  "cook": "",
+  "style": "Tex-Mex & Latin",
+  "side": null,
+  "step": null,
+  "label": {
+   "servings": 5,
+   "size": "1½ cups",
+   "kcal": 360.0,
+   "fat": 3.5,
+   "carbs": 51.0,
+   "protein": 32.0
+  },
+  "ingredients": [
+   {
+    "line": "1 whole boneless, skinless chicken breast (2 breast halves), cubed",
+    "amount": 0.75,
+    "unit": "lb",
+    "item": "Chicken breast (boneless, skinless)",
+    "dept": "MEAT"
+   },
+   {
+    "line": "1 cup onion, diced",
+    "amount": 1,
+    "unit": "",
+    "item": "Onions",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "4 cups reduced sodium chicken broth",
+    "amount": 4,
+    "unit": "cup",
+    "item": "Low-sodium chicken broth",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "2 cans (15 ounces each) white beans (drained and rinsed) (cannellini, great northern) or 3 cups cooked dry beans",
+    "amount": 2,
+    "unit": "can (15 oz)",
+    "item": "White beans",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "2 cans (4 ounces each) diced green chiles",
+    "amount": 2,
+    "unit": "can (4 oz)",
+    "item": "Chopped green chiles",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "1 1/2 cups frozen corn",
+    "amount": 1.5,
+    "unit": "cup",
+    "item": "Corn (frozen or canned)",
+    "dept": "FROZEN"
+   },
+   {
+    "line": "1 teaspoon garlic powder",
+    "amount": 1,
+    "unit": "tsp",
+    "item": "Garlic powder",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 teaspoon ground cumin",
+    "amount": 1,
+    "unit": "tsp",
+    "item": "Cumin",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1/2 teaspoon dried oregano",
+    "amount": 0.5,
+    "unit": "tsp",
+    "item": "Oregano",
+    "dept": "SPICES"
+   }
+  ],
+  "steps": [
+   "Spray a large saucepan with nonstick cooking spray. Heat the saucepan over medium high heat. Add cubed chicken and diced onion. Cook and stir for 5 minutes.",
+   "Add chicken broth, white beans, diced green chiles, frozen corn, garlic powder, ground cumin, and oregano to the saucepan. Heat until boiling. Reduce heat to medium.",
+   "Cook until chicken is cooked to 165°F (about 15–20 minutes). Stir occasionally while cooking.",
+   "Use a potato masher to slightly mash beans to thicken the chili, if desired."
+  ],
+  "notes": [
+   "Serve with shredded cheese, sour cream or plain yogurt, or chopped vegetables (avocado, peppers, onions).",
+   "One whole boneless, skinless chicken breast weighs about 1/2–3/4 pound.",
+   "Substitute one can of corn (drained) for the frozen corn.",
+   "Use Preparing Dry Beans recipe to make dry beans ahead."
+  ]
+ },
+ "quick-pad-thai": {
+  "title": "Quick Pad Thai",
+  "url": "https://spendsmart.extension.iastate.edu/recipe/quick-pad-thai/",
+  "source": "SPEND_SMART",
+  "deck_week": 14,
+  "makes": "6 servings",
+  "prep": "",
+  "cook": "",
+  "style": "Asian-style",
+  "side": null,
+  "step": null,
+  "label": {
+   "servings": 6,
+   "size": "1¼ cups",
+   "kcal": 430.0,
+   "fat": 18.0,
+   "carbs": 44.0,
+   "protein": 23.0
+  },
+  "ingredients": [
+   {
+    "line": "6 ounces whole wheat thin spaghetti",
+    "amount": 6,
+    "unit": "oz",
+    "item": "Whole wheat thin spaghetti",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "2 tablespoons oil (canola or vegetable), divided",
+    "amount": 2,
+    "unit": "Tbsp",
+    "item": "Vegetable oil",
+    "dept": "SPICES"
+   },
+   {
+    "line": "24 ounces frozen vegetable mix",
+    "amount": 24,
+    "unit": "oz",
+    "item": "Frozen mixed vegetables",
+    "dept": "FROZEN"
+   },
+   {
+    "line": "3 tablespoons light soy sauce",
+    "amount": 3,
+    "unit": "Tbsp",
+    "item": "Low-sodium soy sauce",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1/4 cup water",
+    "amount": null,
+    "unit": "",
+    "item": "",
+    "dept": null
+   },
+   {
+    "line": "1/4 cup peanut butter",
+    "amount": 0.25,
+    "unit": "cup",
+    "item": "Peanut butter",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "2 tablespoons sugar",
+    "amount": 2,
+    "unit": "Tbsp",
+    "item": "Sugar",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1/2 pound boneless, skinless chicken breast (cut into bite sized pieces)",
+    "amount": 0.5,
+    "unit": "lb",
+    "item": "Chicken breast (boneless, skinless)",
+    "dept": "MEAT"
+   },
+   {
+    "line": "3 eggs",
+    "amount": 3,
+    "unit": "",
+    "item": "Eggs",
+    "dept": "DAIRY"
+   },
+   {
+    "line": "1/3 cup peanuts, chopped",
+    "amount": 0.3333,
+    "unit": "cup",
+    "item": "Peanuts",
+    "dept": "PANTRY"
+   }
+  ],
+  "steps": [
+   "Cook spaghetti according to package directions. Drain in colander. Toss with 1 tablespoon oil.",
+   "Defrost vegetables in microwave for 5 minutes as spaghetti cooks.",
+   "Combine soy sauce, water, peanut butter, and sugar in a small bowl. Stir until smooth. Set aside.",
+   "Heat 1 tablespoon of oil in large skillet over medium high heat. Add chicken pieces. Cook and stir until no longer pink.",
+   "Crack eggs into a small bowl and beat. Add to skillet with chicken. Scramble until firm. Add the vegetables and spaghetti to the pan with the chicken mixture. Stir to heat through.",
+   "Add the soy sauce mixture to the skillet. Stir to coat.",
+   "Place in serving bowl and sprinkle peanuts on top."
+  ],
+  "notes": [
+   "Wash hands, cutting board, and knife after handling raw chicken.",
+   "Use cooked fresh vegetables instead of frozen.",
+   "Use either smooth or chunky peanut butter.",
+   "Make your own light soy sauce by mixing equal parts water and regular soy sauce.",
+   "Add red pepper flakes and lime slices."
+  ]
+ },
+ "chicken-and-rice-soup": {
+  "title": "Chicken and Rice Soup",
+  "url": "https://spendsmart.extension.iastate.edu/recipe/chicken-and-rice-soup/",
+  "source": "SPEND_SMART",
+  "deck_week": 14,
+  "makes": "6 servings",
+  "prep": "",
+  "cook": "",
+  "style": "Soups",
+  "side": null,
+  "step": null,
+  "label": {
+   "servings": 6,
+   "size": "1½ cups",
+   "kcal": 270.0,
+   "fat": 8.0,
+   "carbs": 25.0,
+   "protein": 26.0
+  },
+  "ingredients": [
+   {
+    "line": "1 pound chicken (boneless, skinless)",
+    "amount": 1,
+    "unit": "lb",
+    "item": "Chicken, boneless & skinless (breasts or thighs)",
+    "dept": "MEAT"
+   },
+   {
+    "line": "3/4 cup rice (brown rice or wild rice)",
+    "amount": 0.75,
+    "unit": "cup",
+    "item": "Brown or wild rice (uncooked)",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "1 cup celery, sliced (2 large stalks celery)",
+    "amount": 2,
+    "unit": "stalk",
+    "item": "Celery",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "2 cups carrots, sliced (4 large carrots)",
+    "amount": 4,
+    "unit": "",
+    "item": "Carrots",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "1 cup onions, diced (1 medium onion)",
+    "amount": 1,
+    "unit": "",
+    "item": "Onions",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "4 cups reduced sodium chicken broth",
+    "amount": 4,
+    "unit": "cup",
+    "item": "Low-sodium chicken broth",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "2 cups water",
+    "amount": null,
+    "unit": "",
+    "item": "",
+    "dept": null
+   },
+   {
+    "line": "1 teaspoon ground black pepper",
+    "amount": 1,
+    "unit": "tsp",
+    "item": "Black pepper",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 1/2 teaspoons garlic powder",
+    "amount": 1.5,
+    "unit": "tsp",
+    "item": "Garlic powder",
+    "dept": "SPICES"
+   },
+   {
+    "line": "4 ounces 1/3 less fat cream cheese (Neufchatel)",
+    "amount": 4,
+    "unit": "oz",
+    "item": "⅓-less-fat cream cheese (Neufchâtel)",
+    "dept": "DAIRY"
+   }
+  ],
+  "steps": [
+   "Place chicken, rice, vegetables, chicken broth, water, ground black pepper, and garlic powder in a slow cooker. Stir.",
+   "Cook on high for 4 hours or low for 8 hours.",
+   "Remove the chicken from the slow cooker and shred with a fork. Return shredded chicken to the soup",
+   "Cut the cream cheese into cubes and stir into the soup until melted."
+  ],
+  "notes": [
+   "This soup can be cooked on the stovetop. Combine chicken, rice, vegetables, chicken broth, water, ground black pepper, and garlic powder in a large saucepan. Cover and heat on high until boiling. Reduce heat to medium low and simmer for 45 minutes, stirring occasionally. Continue with steps 3 and 4 as written above."
+  ]
+ },
+ "cheesy-chicken-enchilada-bake": {
+  "title": "Cheesy Chicken Enchilada Bake",
+  "url": "https://spendsmart.extension.iastate.edu/recipe/cheesy-chicken-enchilada-bake/",
+  "source": "SPEND_SMART",
+  "deck_week": 15,
+  "makes": "8 servings",
+  "prep": "",
+  "cook": "",
+  "style": "Tex-Mex & Latin",
+  "side": null,
+  "step": null,
+  "label": {
+   "servings": 8,
+   "size": "1 enchilada",
+   "kcal": 300.0,
+   "fat": 8.0,
+   "carbs": 37.0,
+   "protein": 23.0
+  },
+  "ingredients": [
+   {
+    "line": "1 pound boneless, skinless chicken breasts (about 2 cups)",
+    "amount": 1,
+    "unit": "lb",
+    "item": "Chicken breast (boneless, skinless)",
+    "dept": "MEAT"
+   },
+   {
+    "line": "1/2 cup water",
+    "amount": null,
+    "unit": "",
+    "item": "",
+    "dept": null
+   },
+   {
+    "line": "1 tablespoon chili powder",
+    "amount": 1,
+    "unit": "Tbsp",
+    "item": "Chili powder",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 can (15 ounces) low sodium black beans (drained and rinsed) or 1 1/2 cup cooked dry beans",
+    "amount": 1,
+    "unit": "can (15 oz)",
+    "item": "Black beans",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "1 cup frozen corn",
+    "amount": 1,
+    "unit": "cup",
+    "item": "Corn (frozen or canned)",
+    "dept": "FROZEN"
+   },
+   {
+    "line": "1 cup salsa",
+    "amount": 1,
+    "unit": "cup",
+    "item": "Salsa",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "8 (inch) whole wheat tortillas",
+    "amount": 8,
+    "unit": "",
+    "item": "Whole wheat tortillas (8-inch)",
+    "dept": "BAKERY"
+   },
+   {
+    "line": "1/2 cup cheddar cheese, shredded",
+    "amount": 0.5,
+    "unit": "cup",
+    "item": "Cheddar cheese (shredded)",
+    "dept": "DAIRY"
+   }
+  ],
+  "steps": [
+   "Preheat oven to 375°F.",
+   "Cut chicken breast into 4-5 chunks. Simmer in a large saucepan with water and chili powder. Cook until internal temperature is 165° F (about 10 minutes).",
+   "Remove chicken from pan. Shred or cut into small chunks and return to pan. Add beans, corn, and salsa to saucepan. Cook until hot, about 2 minutes. Remove from heat.",
+   "Spread 1/2 cup of chicken mixture down the center of each tortilla. Roll up and place seam side down in a greased 9\"×13\" pan.",
+   "Spread any leftover chicken mixture over the top of the enchiladas.",
+   "Bake at 375°F for 12-15 minutes.",
+   "Sprinkle cheese on top of the enchiladas during the last 5 minutes of cooking.",
+   "Serve immediately."
+  ],
+  "notes": [
+   "Wash hands with soap and warm water before and after working with raw chicken.",
+   "Complete steps 1 and 2 the day before you plan to serve. Cover and refrigerate overnight. Assemble enchiladas, cook, and serve.",
+   "Divide the enchiladas into 2 pans. Wrap and freeze half of them for another meal.",
+   "Use Preparing Dry Beans recipe to make dry beans ahead"
+  ]
+ },
+ "four-layer-supper": {
+  "title": "Four Layer Supper",
+  "url": "https://spendsmart.extension.iastate.edu/recipe/four-layer-supper/",
+  "source": "SPEND_SMART",
+  "deck_week": 15,
+  "makes": "6 servings",
+  "prep": "",
+  "cook": "",
+  "style": "Roasted & baked",
+  "side": null,
+  "step": null,
+  "label": {
+   "servings": 6,
+   "size": "1½ cups",
+   "kcal": 280.0,
+   "fat": 10.0,
+   "carbs": 23.0,
+   "protein": 22.0
+  },
+  "ingredients": [
+   {
+    "line": "1 pound lean ground beef",
+    "amount": 1,
+    "unit": "lb",
+    "item": "Lean ground beef",
+    "dept": "MEAT"
+   },
+   {
+    "line": "1 medium onion, diced (about 1 cup)",
+    "amount": 1,
+    "unit": "",
+    "item": "Onions",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "4 cups potatoes (sweet or white), cubed",
+    "amount": 4,
+    "unit": "cup cubed",
+    "item": "Potatoes (sweet or white)",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "1 can (14.5 ounces) green beans (drained and rinsed)",
+    "amount": 1,
+    "unit": "can (14.5 oz)",
+    "item": "Green beans (canned)",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "3/4 cup cheese (cubed or shredded)",
+    "amount": 0.75,
+    "unit": "cup",
+    "item": "Cheese (cubed or shredded)",
+    "dept": "DAIRY"
+   },
+   {
+    "line": "1/4 cup nonfat milk",
+    "amount": 0.25,
+    "unit": "cup",
+    "item": "Milk (nonfat or 1%)",
+    "dept": "DAIRY"
+   }
+  ],
+  "steps": [
+   "Preheat oven to 400 degrees F. Spray a baking dish with nonstick cooking spray.",
+   "Cook ground beef and onion in a skillet over medium high heat until cooked through.",
+   "Place potatoes in the baking dish. Put the green beans on top of the potatoes.",
+   "Spread the ground beef and onions on top of the potatoes and green beans.",
+   "Spread the cheese over the ground beef mixture. Pour the milk over the top.",
+   "Cover with foil and bake for 1 hour or until potatoes are tender."
+  ],
+  "notes": [
+   "To reduce cooking time, prick the potatoes with a fork and microwave for 5 minutes before cutting up. This will reduce the baking time by 15 to 20 minutes."
+  ]
+ },
+ "cheesy-chicken-casserole": {
+  "title": "Cheesy Chicken Casserole",
+  "url": "https://spendsmart.extension.iastate.edu/recipe/cheesy-chicken-casserole/",
+  "source": "SPEND_SMART",
+  "deck_week": 16,
+  "makes": "4 servings",
+  "prep": "",
+  "cook": "",
+  "style": "Pasta & comfort",
+  "side": null,
+  "step": null,
+  "label": {
+   "servings": 4,
+   "size": "1½ cups",
+   "kcal": 390.0,
+   "fat": 14.0,
+   "carbs": 32.0,
+   "protein": 32.0
+  },
+  "ingredients": [
+   {
+    "line": "1 tablespoon oil (canola, olive, or vegetable)",
+    "amount": 1,
+    "unit": "Tbsp",
+    "item": "Vegetable oil",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 cup onion, diced (1 medium onion)",
+    "amount": 1,
+    "unit": "",
+    "item": "Onions",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "1 clove garlic, minced",
+    "amount": 1,
+    "unit": "clove",
+    "item": "Garlic",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "1 1/2 cups reduced sodium chicken broth",
+    "amount": 1.5,
+    "unit": "cup",
+    "item": "Low-sodium chicken broth",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "1 cup instant brown rice, uncooked",
+    "amount": 1,
+    "unit": "cup",
+    "item": "Instant brown rice (uncooked)",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "2 cups frozen vegetables (broccoli, carrots, corn, mixed vegetables, peas)",
+    "amount": 2,
+    "unit": "cup",
+    "item": "Frozen mixed vegetables",
+    "dept": "FROZEN"
+   },
+   {
+    "line": "2 cups cooked chicken (shredded or cut up)",
+    "amount": 2,
+    "unit": "cup chopped",
+    "item": "Cooked chicken",
+    "dept": "MEAT"
+   },
+   {
+    "line": "3/4 cup cheddar cheese, shredded",
+    "amount": 0.75,
+    "unit": "cup",
+    "item": "Cheddar cheese (shredded)",
+    "dept": "DAIRY"
+   }
+  ],
+  "steps": [
+   "Heat oil in a skillet over medium heat. Add onion and garlic. Cook for 2 minutes.",
+   "Add chicken broth. Heat to boiling. Stir in rice and frozen vegetables.",
+   "Reduce heat to low. Cover and cook for 10 minutes.",
+   "Add chicken and cheese. Stir constantly until chicken is heated through and cheese is melted."
+  ],
+  "notes": [
+   "Use leftover chicken or turkey. Or cook your favorite way (bake, boil, or grill). Leftovers can be stored in the refrigerator for up to four days."
+  ]
+ },
+ "mexican-chicken-soup": {
+  "title": "Mexican Chicken Soup",
+  "url": "https://spendsmart.extension.iastate.edu/recipe/mexican-chicken-soup/",
+  "source": "SPEND_SMART",
+  "deck_week": 16,
+  "makes": "8 servings",
+  "prep": "",
+  "cook": "",
+  "style": "Tex-Mex & Latin",
+  "side": null,
+  "step": null,
+  "label": {
+   "servings": 8,
+   "size": "1 cup",
+   "kcal": 180.0,
+   "fat": 2.5,
+   "carbs": 22.0,
+   "protein": 19.0
+  },
+  "ingredients": [
+   {
+    "line": "2 cans (15 ounces) diced tomatoes (Mexican style)",
+    "amount": 2,
+    "unit": "can (15 oz)",
+    "item": "Diced tomatoes (Mexican style)",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "1 can (15 ounces) black beans (drained and rinsed) or 1 1/2 cup cooked dry beans",
+    "amount": 1,
+    "unit": "can (15 oz)",
+    "item": "Black beans",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "2 cups frozen corn or 1 can (15 ounces) corn (drained and rinsed)",
+    "amount": 2,
+    "unit": "cup",
+    "item": "Corn (frozen or canned)",
+    "dept": "FROZEN"
+   },
+   {
+    "line": "1 can (14.5 ounces) low sodium chicken broth OR 2 cups homemade chicken broth",
+    "amount": 1,
+    "unit": "can (14.5 oz)",
+    "item": "Low-sodium chicken broth",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "2 cloves garlic, minced, or 1/2 teaspoon garlic powder",
+    "amount": 2,
+    "unit": "clove",
+    "item": "Garlic",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "1 teaspoon chili powder",
+    "amount": 1,
+    "unit": "tsp",
+    "item": "Chili powder",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 teaspoon ground cumin (optional)",
+    "amount": 1,
+    "unit": "tsp",
+    "item": "Cumin",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1/4 teaspoon ground black pepper",
+    "amount": 0.25,
+    "unit": "tsp",
+    "item": "Black pepper",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 pound skinless, boneless chicken breast",
+    "amount": 1,
+    "unit": "lb",
+    "item": "Chicken breast (boneless, skinless)",
+    "dept": "MEAT"
+   },
+   {
+    "line": "Optional ingredients: baked tortilla chips, chopped cilantro, sliced or chopped avocado, light sour cream, shredded cheese",
+    "amount": null,
+    "unit": "",
+    "item": "",
+    "dept": null
+   }
+  ],
+  "steps": [
+   "Add tomatoes, beans, corn, broth, garlic, chili powder, cumin (if desired), and pepper to large saucepan.",
+   "Remove and discard any visible fat from chicken. Cut chicken into large chunks and add to the saucepan. Heat to boiling, reduce heat, and simmer (covered) for 20 minutes, or until chicken is tender.",
+   "Remove the chicken and place on a plate. Use forks to shred the chicken. Return the shredded chicken to soup.",
+   "Serve with choice of optional ingredients."
+  ],
+  "notes": [
+   "One cup of cooked dried beans (black, kidney, garbanzo) can be substituted for the canned, if desired.",
+   "This recipe can also be prepared in a slow cooker. Try Slow Cooker Mexican Chicken Soup.",
+   "Use Preparing Dry Beans recipe to make dry beans ahead"
+  ]
+ },
+ "italian-chicken-slow-cooker-pressure-cooker": {
+  "title": "Italian Chicken (Slow or Pressure Cooker)",
+  "url": "https://spendsmart.extension.iastate.edu/recipe/italian-chicken-slow-cooker-pressure-cooker/",
+  "source": "SPEND_SMART",
+  "deck_week": 17,
+  "makes": "8 servings",
+  "prep": "",
+  "cook": "",
+  "style": "Roasted & baked",
+  "side": "Spend Smart. Eat Smart.'s tip: serve with brown rice or whole wheat pasta.",
+  "step": 1.0,
+  "label": {
+   "servings": 8,
+   "size": "1 piece chicken",
+   "kcal": 240.0,
+   "fat": 4.5,
+   "carbs": 7.0,
+   "protein": 40.0
+  },
+  "ingredients": [
+   {
+    "line": "4 boneless and skinless chicken breast halves",
+    "amount": 4,
+    "unit": "breast",
+    "item": "Chicken breast (boneless, skinless)",
+    "dept": "MEAT"
+   },
+   {
+    "line": "1 can (14.5 ounces) diced tomatoes, undrained",
+    "amount": 1,
+    "unit": "can (14.5 oz)",
+    "item": "Diced tomatoes",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "1 can (14 ounces) quartered artichoke hearts, undrained",
+    "amount": 1,
+    "unit": "can (14 oz)",
+    "item": "Quartered artichoke hearts",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "1 teaspoon Italian seasoning",
+    "amount": 1,
+    "unit": "tsp",
+    "item": "Italian seasoning",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 teaspoon garlic powder",
+    "amount": 1,
+    "unit": "tsp",
+    "item": "Garlic powder",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1/2 cup shredded mozzarella or parmesan cheese (optional)",
+    "amount": 0.5,
+    "unit": "cup",
+    "item": "Mozzarella or Parmesan cheese (optional)",
+    "dept": "DAIRY"
+   }
+  ],
+  "steps": [
+   "Spray slow cooker or pressure cooker with nonstick spray.",
+   "Cut chicken breast halves in half (to make 8 pieces of chicken) and place in the bottom of the cooker.",
+   "Add tomatoes, artichoke hearts, Italian seasoning, and garlic powder to cooker.",
+   "Cook according to manufacturer's directions: Slow cooker-Cook on low for 4-6 hours. Pressure Cooker-Use manual setting with pressure set to high. Set cook time to 10 minutes. Allow pressure to naturally release for 10 minutes, then quick release remaining pressure.",
+   "Top with 1 tablespoon cheese before serving, if desired."
+  ],
+  "notes": [
+   "Adjust the amount of chicken up or down based on your needs.",
+   "Serve with brown rice or whole wheat pasta."
+  ]
+ },
+ "favorite-chicken-noodle-soup": {
+  "title": "Chicken Noodle Soup",
+  "url": "https://spendsmart.extension.iastate.edu/recipe/favorite-chicken-noodle-soup/",
+  "source": "SPEND_SMART",
+  "deck_week": 17,
+  "makes": "5 servings",
+  "prep": "",
+  "cook": "",
+  "style": "Soups",
+  "side": null,
+  "step": null,
+  "label": {
+   "servings": 5,
+   "size": "1½ cups",
+   "kcal": 220.0,
+   "fat": 4.5,
+   "carbs": 23.0,
+   "protein": 22.0
+  },
+  "ingredients": [
+   {
+    "line": "1 pound chicken (boneless, skinless)",
+    "amount": 1,
+    "unit": "lb",
+    "item": "Chicken, boneless & skinless (breasts or thighs)",
+    "dept": "MEAT"
+   },
+   {
+    "line": "2 cups water",
+    "amount": null,
+    "unit": "",
+    "item": "",
+    "dept": null
+   },
+   {
+    "line": "4 cups reduced sodium chicken broth",
+    "amount": 4,
+    "unit": "cup",
+    "item": "Low-sodium chicken broth",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "1 cup celery, sliced (2 large stalks celery)",
+    "amount": 2,
+    "unit": "stalk",
+    "item": "Celery",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "2 cups sliced carrots (4 large carrots)",
+    "amount": 4,
+    "unit": "",
+    "item": "Carrots",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "1 cup onion, diced (1 medium onion)",
+    "amount": 1,
+    "unit": "",
+    "item": "Onions",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "1 teaspoon garlic powder",
+    "amount": 1,
+    "unit": "tsp",
+    "item": "Garlic powder",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 teaspoon ground black pepper",
+    "amount": 1,
+    "unit": "tsp",
+    "item": "Black pepper",
+    "dept": "SPICES"
+   },
+   {
+    "line": "2 cups whole wheat wide egg noodles",
+    "amount": 2,
+    "unit": "cup",
+    "item": "Whole wheat wide egg noodles",
+    "dept": "PANTRY"
+   }
+  ],
+  "steps": [
+   "Put chicken, water, and broth in a large saucepan. Heat over medium heat. Bring to a boil. Cook until chicken is cooked to 165°F (about 15-20 minutes). Stir occasionally while cooking.",
+   "Wash and cut up celery, carrots, and onion while chicken cooks.",
+   "Remove chicken from the broth and shred with a fork. Return shredded chicken to the broth.",
+   "Add celery, carrots, onion, garlic powder, and ground black pepper. Return to a boil. Cook for 10 minutes. Stir occasionally while cooking.",
+   "Add noodles. Cook according to package directions (about 8 minutes)."
+  ],
+  "notes": [
+   "Any chicken part may be used for this recipe. Larger pieces will take longer to cook. The nutrition facts for this recipe were created using boneless, skinless chicken thighs."
+  ]
+ },
+ "sloppy-joes": {
+  "title": "Sloppy Joes",
+  "url": "https://spendsmart.extension.iastate.edu/recipe/sloppy-joes/",
+  "source": "SPEND_SMART",
+  "deck_week": 18,
+  "makes": "5 servings",
+  "prep": "",
+  "cook": "",
+  "style": "Pasta & comfort",
+  "side": null,
+  "step": 1.0,
+  "label": {
+   "servings": 5,
+   "size": "½ cup meat and 1 bun",
+   "kcal": 330.0,
+   "fat": 9.0,
+   "carbs": 34.0,
+   "protein": 27.0
+  },
+  "ingredients": [
+   {
+    "line": "1 pound ground beef",
+    "amount": 1,
+    "unit": "lb",
+    "item": "Ground beef",
+    "dept": "MEAT"
+   },
+   {
+    "line": "1/2 medium onion, chopped (about 1/2 cup)",
+    "amount": 0.5,
+    "unit": "",
+    "item": "Onions",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "1/2 cup celery, chopped (about 1 rib of celery)",
+    "amount": 1,
+    "unit": "stalk",
+    "item": "Celery",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "1/2 cup green or red pepper, chopped (about 1/2 large pepper)",
+    "amount": 0.5,
+    "unit": "",
+    "item": "Bell peppers",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "1/4 cup water",
+    "amount": null,
+    "unit": "",
+    "item": "",
+    "dept": null
+   },
+   {
+    "line": "1/2 cup tomato ketchup",
+    "amount": 0.5,
+    "unit": "cup",
+    "item": "Ketchup",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 tablespoon prepared mustard",
+    "amount": 1,
+    "unit": "Tbsp",
+    "item": "Prepared mustard",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 teaspoon sugar",
+    "amount": 1,
+    "unit": "tsp",
+    "item": "Sugar",
+    "dept": "SPICES"
+   },
+   {
+    "line": "5 whole wheat buns",
+    "amount": 5,
+    "unit": "",
+    "item": "Whole wheat buns",
+    "dept": "BAKERY"
+   }
+  ],
+  "steps": [
+   "Combine ground beef, onion, celery, and pepper in a medium skillet. Add water.",
+   "Cook over medium low heat for 15 minutes. Stir as needed. Cook until beef mixture reaches at least 160°F.",
+   "Put ground beef mixture in a colander set over a bowl. Pat mixture with paper towels and rinse with warm water to remove fat.*",
+   "Return to skillet. Add ketchup, mustard, and sugar. Heat 5-10 minutes on low heat.",
+   "Toast buns in an oven broiler, toaster oven, or skillet. To use a skillet, spread buns with margarine and place face side down in skillet. Cook over medium heat 1-2 minutes.",
+   "Prepare sandwiches by putting 1/2 cup of meat mixture on bottom of each bun and cover with top of bun."
+  ],
+  "notes": [
+   "*Do not pour grease down the drain. Let grease harden, then put it in the trash.",
+   "Make sloppy joe mixture ahead and freeze for a quick meal.",
+   "Try sloppy joe bowls. Roast potatoes following instructions in our Easy Roasted Veggies recipe. Put one cup of roasted potatoes on the bottom of a bowl. Put 1/2 cup of cooked sloppy joe meat on top of the potatoes. Top with chopped pickles."
+  ]
+ },
+ "salsa-verde-chicken": {
+  "title": "Salsa Verde Chicken",
+  "url": "https://spendsmart.extension.iastate.edu/recipe/salsa-verde-chicken/",
+  "source": "SPEND_SMART",
+  "deck_week": 18,
+  "makes": "6 servings",
+  "prep": "",
+  "cook": "",
+  "style": "Tex-Mex & Latin",
+  "side": "Spend Smart. Eat Smart.'s tip: serve over cooked brown rice or salad greens.",
+  "step": null,
+  "label": {
+   "servings": 6,
+   "size": "½ cup",
+   "kcal": 160.0,
+   "fat": 4.0,
+   "carbs": 4.0,
+   "protein": 26.0
+  },
+  "ingredients": [
+   {
+    "line": "1 1/2 pounds boneless, skinless chicken thighs or breasts",
+    "amount": 1.5,
+    "unit": "lb",
+    "item": "Chicken, boneless & skinless (breasts or thighs)",
+    "dept": "MEAT"
+   },
+   {
+    "line": "1/2 teaspoon chili powder",
+    "amount": 0.5,
+    "unit": "tsp",
+    "item": "Chili powder",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1/2 teaspoon cumin",
+    "amount": 0.5,
+    "unit": "tsp",
+    "item": "Cumin",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 jar (12 to 16 ounces) salsa verde",
+    "amount": 1,
+    "unit": "jar (12–16 oz)",
+    "item": "Salsa verde",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "1/2 cup water",
+    "amount": null,
+    "unit": "",
+    "item": "",
+    "dept": null
+   }
+  ],
+  "steps": [
+   "Spray slow cooker with non-stick cooking spray. Put chicken in the bottom of the slow cooker.",
+   "Sprinkle chicken with chili powder and cumin.",
+   "Pour salsa over chicken.",
+   "Pour water in salsa jar, put on lid, shake it up and pour into the slow cooker.",
+   "Cook on high for 4 to 5 hours or low for 6 to 8 hours.",
+   "Put chicken on a plate. Shred with a fork.",
+   "Spoon extra sauce from the slow cooker over the top of the shredded chicken."
+  ],
+  "notes": [
+   "Do not add frozen meat to a crock pot. Thaw the meat for 24 to 48 hours in the refrigerator before cooking.",
+   "Serve shredded chicken as a filling for tacos or over cooked brown rice or salad greens."
+  ]
+ },
+ "chicken-with-mushrooms": {
+  "title": "Chicken with Mushrooms",
+  "url": "https://spendsmart.extension.iastate.edu/recipe/chicken-with-mushrooms/",
+  "source": "SPEND_SMART",
+  "deck_week": 19,
+  "makes": "4 servings",
+  "prep": "",
+  "cook": "",
+  "style": "Roasted & baked",
+  "side": "Added by the app: the chicken and mushrooms have little carbohydrate of their own.",
+  "step": 1.0,
+  "label": {
+   "servings": 4,
+   "size": "1 piece of chicken and ¼ cup mushrooms",
+   "kcal": 230.0,
+   "fat": 6.0,
+   "carbs": 10.0,
+   "protein": 33.0
+  },
+  "ingredients": [
+   {
+    "line": "1/4 cup plus 1 tablespoon white flour, divided",
+    "amount": 5,
+    "unit": "Tbsp",
+    "item": "All-purpose flour",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1/2 teaspoon salt",
+    "amount": 0.5,
+    "unit": "tsp",
+    "item": "Salt",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1/2 teaspoon ground black pepper",
+    "amount": 0.5,
+    "unit": "tsp",
+    "item": "Black pepper",
+    "dept": "SPICES"
+   },
+   {
+    "line": "4 boneless, skinless chicken thighs",
+    "amount": 4,
+    "unit": "thigh",
+    "item": "Chicken thighs (boneless, skinless)",
+    "dept": "MEAT"
+   },
+   {
+    "line": "3/4 cup reduced sodium chicken broth",
+    "amount": 0.75,
+    "unit": "cup",
+    "item": "Low-sodium chicken broth",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "1/2 pound fresh mushrooms, sliced",
+    "amount": 0.5,
+    "unit": "lb",
+    "item": "Mushrooms",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "1 teaspoon garlic powder",
+    "amount": 1,
+    "unit": "tsp",
+    "item": "Garlic powder",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 tablespoon fresh (or 1 teaspoon dried) herbs, chopped (basil, chives, oregano, parsley)",
+    "amount": 1,
+    "unit": "tsp",
+    "item": "Dried herbs (basil, chives, oregano or parsley)",
+    "dept": "SPICES"
+   }
+  ],
+  "steps": [
+   "In a small bowl, use a fork to stir together 1/4 cup flour, salt, and ground black pepper. Dip each piece of chicken in the flour mixture to coat on all sides.",
+   "Heat a large skillet over medium heat. Spray with cooking spray. Add coated chicken to the skillet. Cover with a lid. Cook chicken for 5-6 minutes.",
+   "Using tongs or a spatula, flip chicken over. Cover with a lid. Cook for 5-6 minutes more or until the internal temperature of the chicken is 165°F. Use a clean fork to move chicken from the skillet to a plate.",
+   "Add the broth, mushrooms, garlic powder, and herbs to the skillet. Cover with a lid. Cook for 5 minutes, stirring occasionally.",
+   "Stir remaining 1 tablespoon flour into the mushroom mixture. Cook and stir until thickened, about 2 minutes.",
+   "Serve mushrooms as a topping for the chicken."
+  ],
+  "notes": [
+   "Use boneless, skinless chicken tenders in place of larger pieces of chicken. This would change the serving size to about 2 chicken tenders.",
+   "Adjust the amount of chicken up or down depending on how many people you plan to serve.",
+   "Use 1 clove minced garlic instead of garlic powder.",
+   "Do not wash raw chicken before cooking.",
+   "One serving of cooked chicken is about 3 ounces."
+  ]
+ },
+ "quick-turkey-rice-soup": {
+  "title": "Quick Turkey Rice Soup",
+  "url": "https://spendsmart.extension.iastate.edu/recipe/quick-turkey-rice-soup/",
+  "source": "SPEND_SMART",
+  "deck_week": 19,
+  "makes": "6 servings",
+  "prep": "",
+  "cook": "",
+  "style": "Soups",
+  "side": null,
+  "step": null,
+  "label": {
+   "servings": 6,
+   "size": "1½ cups",
+   "kcal": 270.0,
+   "fat": 7.0,
+   "carbs": 27.0,
+   "protein": 24.0
+  },
+  "ingredients": [
+   {
+    "line": "2 teaspoons oil (olive or vegetable)",
+    "amount": 2,
+    "unit": "tsp",
+    "item": "Vegetable oil",
+    "dept": "SPICES"
+   },
+   {
+    "line": "1 cup onions, chopped",
+    "amount": 1,
+    "unit": "",
+    "item": "Onions",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "1 cup fresh white mushrooms, sliced (optional)",
+    "amount": 1,
+    "unit": "cup sliced",
+    "item": "Mushrooms",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "1 clove garlic, minced or 1/4 teaspoon garlic powder",
+    "amount": 1,
+    "unit": "clove",
+    "item": "Garlic",
+    "dept": "PRODUCE"
+   },
+   {
+    "line": "1 can (15 ounces) diced tomatoes",
+    "amount": 1,
+    "unit": "can (15 oz)",
+    "item": "Diced tomatoes",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "3 cans (14.5 ounces) low sodium chicken broth",
+    "amount": 3,
+    "unit": "can (14.5 oz)",
+    "item": "Low-sodium chicken broth",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "1 can (10.75 ounces) reduced sodium cream of chicken soup",
+    "amount": 1,
+    "unit": "can (10.75 oz)",
+    "item": "Reduced-sodium cream of chicken soup",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "1 cup instant brown rice, uncooked",
+    "amount": 1,
+    "unit": "cup",
+    "item": "Instant brown rice (uncooked)",
+    "dept": "PANTRY"
+   },
+   {
+    "line": "2 cups chopped broccoli (frozen or fresh)",
+    "amount": 2,
+    "unit": "cup chopped",
+    "item": "Broccoli (fresh or frozen)",
+    "dept": "FROZEN"
+   },
+   {
+    "line": "2 cups cooked skinless turkey, chopped",
+    "amount": 2,
+    "unit": "cup chopped",
+    "item": "Cooked turkey",
+    "dept": "MEAT"
+   },
+   {
+    "line": "1/2 teaspoon ground black pepper",
+    "amount": 0.5,
+    "unit": "tsp",
+    "item": "Black pepper",
+    "dept": "SPICES"
+   }
+  ],
+  "steps": [
+   "Heat oil in large saucepan over medium high heat.",
+   "Add onions, mushrooms (if using), and garlic. Cook, stirring often, until onion is tender (about 5 minutes).",
+   "Add tomatoes, broth, soup, and rice. Cover and cook until rice is nearly tender (15-20 minutes).",
+   "Stir in the broccoli and turkey. Return to boil.",
+   "Reduce heat and simmer (partially covered) until broccoli is tender and turkey is heated through (about 5 minutes).",
+   "Remove from heat and stir in pepper."
+  ],
+  "notes": [
+   "Try using homemade chicken broth in place of the canned broth.",
+   "Substitute a can of drained beans (such as navy, garbanzo, or pinto) for the rice if desired. Or use beans and rice and omit the turkey for a vegetarian soup.",
+   "Turkey is often on sale around the holidays. It might be a good time to stock up if you have freezer space."
+  ]
+ }
+}

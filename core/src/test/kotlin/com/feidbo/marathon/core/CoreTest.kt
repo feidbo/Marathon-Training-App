@@ -782,25 +782,75 @@ class NutritionTest {
     }
 
     @Test fun everyDeckRecipeMakesAMealNearTheTargets() {
-        assertEquals(35, MealPrep.deck.size)
+        assertEquals(56, MealPrep.deck.size)
         for (r in MealPrep.deck) {
             val m = MealPrep.portion(r).macros
-            assertTrue("${r.title}: ${m.kcal} kcal", m.kcal in 480.0..800.0)
-            assertTrue("${r.title}: ${m.protein} g protein", m.protein in 54.0..80.0)
+            // Ground-beef dishes run highest: the beef that tops up their protein also brings fat.
+            assertTrue("${r.title}: ${m.kcal} kcal", m.kcal in 480.0..900.0)
+            assertTrue("${r.title}: ${m.protein} g protein", m.protein in 54.0..85.0)
         }
         // Across the deck the meals average the protein target, so any two picks land near 165 g a day with breakfast.
         assertTrue(MealPrep.deck.map { MealPrep.portion(it).macros.protein }.average() >= MealPrep.MEAL_PROTEIN)
         // A recipe rich in protein gets no top-up; the stir-fry keeps its cup of rice.
-        assertEquals(0, MealPrep.portion(foodHeroRecipes.getValue("chicken-pepper-bake")).chickenGrams)
-        assertEquals(158, MealPrep.portion(foodHeroRecipes.getValue("chicken-cabbage-stir-fry")).riceGrams)
-        assertEquals("2 cups (506 g)", MealPrep.portion(foodHeroRecipes.getValue("chicken-pepper-bake")).amount)
-        assertTrue(MealPrep.portion(foodHeroRecipes.getValue("chicken-and-black-bean-salsa-burritos")).amount.startsWith("1 burrito"))
+        assertEquals(0.0, MealPrep.portion(allRecipes.getValue("chicken-pepper-bake")).topUpUnits, 0.0)
+        assertEquals(158, MealPrep.portion(allRecipes.getValue("chicken-cabbage-stir-fry")).riceGrams)
+        assertEquals("2 cups (506 g)", MealPrep.portion(allRecipes.getValue("chicken-pepper-bake")).amount)
+        assertTrue(MealPrep.portion(allRecipes.getValue("chicken-and-black-bean-salsa-burritos")).amount.startsWith("1 burrito"))
+        // Two-part servings are counted as servings: "2 servings (each 1 cup chicken curry, ⅓ cup rice)".
+        assertEquals("2 servings (each 1 cup chicken curry, ⅓ cup rice)", MealPrep.portion(allRecipes.getValue("thai-chicken-curry")).amount)
     }
 
-    @Test fun recipesAreFoodHerosAsPublished() {
-        assertEquals(36, foodHeroRecipes.size)   // 35 lunch/dinner recipes + the breakfast quiche muffins
-        for (r in foodHeroRecipes.values) {
-            assertTrue(r.url, r.url.startsWith("https://foodhero.org/recipes/"))
+    @Test fun proteinTopUpsAreAlwaysMoreOfTheRecipesOwnMeat() {
+        var topped = 0
+        for (r in MealPrep.deck) {
+            val po = MealPrep.portion(r)
+            if (po.topUpUnits == 0.0) continue
+            topped++
+            val meat = r.ingredients.first { it.dept == Dept.MEAT }
+            assertEquals(r.title, meat.item, po.topUp!!.item)
+            // Never chicken for a beef or turkey dish (or the other way round).
+            val chickenDish = meat.item.contains("hicken")
+            assertEquals(r.title, chickenDish, po.topUp.foodId.startsWith("chicken"))
+            assertTrue(r.title, po.description.contains("more ${po.topUp.name}"))
+        }
+        assertTrue(topped > 20)
+        // Beef dishes get more beef; turkey dishes more turkey; cooked-chicken dishes more cooked chicken (in cups).
+        val beef = MealPrep.portion(allRecipes.getValue("cheesy-beef-pasta"))
+        assertEquals("beef_raw", beef.topUp!!.foodId)
+        assertTrue(beef.description, beef.description.endsWith("oz more ground beef (raw weight)"))
+        assertEquals("turkey_raw", MealPrep.portion(allRecipes.getValue("turkey-pumpkin-chili")).topUp!!.foodId)
+        val cooked = MealPrep.portion(allRecipes.getValue("sesame-noodles-broccoli-and-chicken"))
+        assertEquals("cup chopped", cooked.topUp!!.unit)
+        assertEquals(cooked.topUpUnits * MealPrep.COOKED_CHICKEN_CUP_G, cooked.topUpGrams.toDouble(), 0.5)
+        // Meats the app doesn't top up (stew meat, a roast, a whole chicken) don't need it.
+        for (id in listOf("beef-stew", "slow-cooker-roast", "chicken-mole-mole-de-pollo")) {
+            assertNull(id, MealPrep.portion(allRecipes.getValue(id)).topUp)
+            assertTrue(id, MealPrep.portion(allRecipes.getValue(id)).macros.protein >= 54)
+        }
+    }
+
+    @Test fun newRecipesJoinTheDeckAFewAWeek() {
+        val ss = allRecipes.values.filter { it.source == RecipeSource.SPEND_SMART }
+        assertEquals(21, ss.size)
+        assertTrue(allRecipes.values.filter { it.source == RecipeSource.FOOD_HERO }.all { it.deckWeek == 0 })
+        assertTrue(ss.all { it.deckWeek in 10..19 })
+        for (w in 0..30) assertTrue("week $w", MealPrep.newIn(w).size <= MealPrep.NEW_PER_WEEK_MAX)
+        assertEquals(35, MealPrep.deck(9).size)
+        assertEquals(3, MealPrep.newIn(10).size)
+        assertEquals(38, MealPrep.deck(10).size)
+        assertEquals(MealPrep.deck.size, MealPrep.deck(19).size)
+        // Every week from 10 to 19 brings something new; the default menus are on the deck from the start.
+        assertTrue((10..19).all { MealPrep.newIn(it).isNotEmpty() })
+        for (w in 0..1) assertTrue(MealPrep.defaultPicks(w).all { pk -> MealPrep.deck(0).any { it.id == pk.recipeId } })
+        // No two recipes with the same title.
+        assertEquals(allRecipes.size, allRecipes.values.map { it.title.lowercase() }.toSet().size)
+    }
+
+    @Test fun recipesAreAsPublished() {
+        assertEquals(57, allRecipes.size)   // 56 lunch/dinner recipes + the breakfast quiche muffins
+        for (r in allRecipes.values) {
+            val prefix = if (r.source == RecipeSource.FOOD_HERO) "https://foodhero.org/recipes/" else "https://spendsmart.extension.iastate.edu/recipe/"
+            assertTrue(r.url, r.url.startsWith(prefix))
             assertTrue(r.ingredients.isNotEmpty() && r.steps.isNotEmpty())
             // Label energy roughly matches its own macros (4/4/9 kcal per g), so a transcription slip would show.
             val m = r.perServing
@@ -808,8 +858,9 @@ class NutritionTest {
             assertFalse(r.title, r.style == "Breakfast" && r in MealPrep.deck)
         }
         // As published: the stir-fry starts with 3 chicken breast halves; section headings are kept.
-        assertEquals("3 chicken breast halves, cut into strips", foodHeroRecipes.getValue("chicken-cabbage-stir-fry").ingredients.first().line)
-        assertTrue(foodHeroRecipes.getValue("cheesy-polenta-pie").ingredients.first().isHeading)
+        assertEquals("3 chicken breast halves, cut into strips", allRecipes.getValue("chicken-cabbage-stir-fry").ingredients.first().line)
+        assertTrue(allRecipes.getValue("cheesy-polenta-pie").ingredients.first().isHeading)
+        assertEquals("1 1/2 pounds stew meat (beef chuck)", allRecipes.getValue("beef-stew").ingredients.first().line)
         // No breakfast, snack or dessert on the deck; three meals a day, and a light breakfast.
         assertEquals(3, MealSlot.entries.size)
         assertTrue(Nutrition.breakfast.macros.kcal < 500)
@@ -877,7 +928,7 @@ class NutritionTest {
         assertFalse(onions.amount, onions.amount.contains("½"))
         assertTrue(list.first { it.label == "Cornstarch" }.forRecipes.isNotEmpty())
         // Your edits carry into the list: drop the cornstarch, swap the chicken for thighs, add a lime.
-        val r = foodHeroRecipes.getValue("chicken-cabbage-stir-fry")
+        val r = allRecipes.getValue("chicken-cabbage-stir-fry")
         val cs = r.ingredients.indexOfFirst { it.item == "Cornstarch" }
         val edit = RecipeEdit(
             lines = mapOf(cs to IngredientEdit(1.0, "Tbsp", "Cornstarch", removed = true),
@@ -899,11 +950,12 @@ class NutritionTest {
         assertEquals(1, chicken.size)
         assertEquals(ShopMerge.CHICKEN, chicken[0].label)
         assertEquals("2¼ lb", chicken[0].amount)
-        // Counted breasts (USDA: 272 g each) and the plain chicken served with the meals (ounces, raw) join it.
+        // Counted breasts (USDA: 272 g each) and the extra chicken that tops meals up to protein (ounces, raw) join it.
         val more = ShopMerge.merge(listOf(line(ShopMerge.CHICKEN, 1.0, "lb"), line(ShopMerge.CHICKEN, 2.0, "breast"),
-            ShopMerge.Line(ShopMerge.CHICKEN, 20.0, "oz", Dept.MEAT, ShopMerge.PLAIN_CHICKEN)))
+            ShopMerge.Line(ShopMerge.CHICKEN, 20.0, "oz", Dept.MEAT, "r", extra = true)))
         assertEquals(1, more.size)
         assertEquals("3½ lb", more[0].amount)   // 16 + 19.2 + 20 oz = 55.2 oz = 3.45 lb, rounded up to the eighth
+        assertTrue(more[0].note, more[0].note.contains("Includes 1¼ lb more to bring meals up to protein"))
         // Teaspoons, tablespoons and cups of the same thing are one volume.
         assertEquals("5 Tbsp", ShopMerge.merge(listOf(line("Vegetable oil", 3.0, "Tbsp", Dept.SPICES), line("Vegetable oil", 6.0, "tsp", Dept.SPICES)))[0].amount)
         assertEquals("½ cup", ShopMerge.merge(listOf(line("Vegetable oil", 4.0, "Tbsp", Dept.SPICES), line("Vegetable oil", 0.25, "cup", Dept.SPICES)))[0].amount)
@@ -912,22 +964,37 @@ class NutritionTest {
         assertEquals(listOf("Lean ground beef (15% fat)" to "2 lb"), beef.map { it.label to it.amount })
         val cans = ShopMerge.merge(listOf(line("Diced tomatoes", 1.0, "can (14.5 oz)", Dept.PANTRY), line("Diced tomatoes", 2.0, "can (15 oz)", Dept.PANTRY)))
         assertEquals("3 cans (14.5–15 oz)", cans[0].amount)
-        // A real week: salsa chicken + white chicken chili + the plain chicken → a single chicken line, in pounds.
+        // Recipes that name cheese or beef less exactly join the item already on the list.
+        val cheese = ShopMerge.merge(listOf(line("Cheese (cubed or shredded)", 0.75, "cup", Dept.DAIRY), line("Cheddar cheese (shredded)", 0.5, "cup", Dept.DAIRY)))
+        assertEquals(listOf("Cheddar cheese (shredded)" to "1¼ cups"), cheese.map { it.label to it.amount })
+        val ground = ShopMerge.merge(listOf(line("Ground beef", 1.0, "lb"), line("Lean ground beef", 1.0, "lb"), line("Lean ground beef (15% fat)", 1.0, "lb")))
+        assertEquals(listOf("Lean ground beef (15% fat)" to "3 lb"), ground.map { it.label to it.amount })
+        // A real week: salsa chicken + white chicken chili + the extra chicken → a single chicken line, in pounds.
         val menu = MealPrep.menu(10, listOf(PrepPick("salsa-chicken", 7), PrepPick("white-chicken-chili", 7)))
         val list = MealPrep.shoppingList(Plan.weekDays(10), menu, emptyMap())
         val meat = list.filter { it.dept == Dept.MEAT && it.label.contains("hicken") }
         assertEquals(meat.toString(), 1, meat.size)
         assertTrue(meat[0].amount, meat[0].amount.endsWith(" lb"))
         val expectedOz = menu.batches.sumOf { b -> b.recipe.ingredients.filter { it.item.contains("hicken") && it.unit == "lb" }.sumOf { it.amount!! * 16 * b.batches } } +
-            menu.batches.sumOf { b -> (b.portion?.chickenGrams ?: 0) * b.meals } / MealPrep.OZ_G
-        assertEquals(Math.ceil(expectedOz / 16 * 8 - 1e-6) / 8, parseAmount(meat[0].amount.removeSuffix(" lb"))!!, 1e-9)
+            menu.batches.sumOf { b -> (b.portion?.topUpUnits ?: 0.0) * b.meals }
+        assertEquals(unitAmount(Math.ceil(expectedOz / 16 * 8 - 1e-6) / 8, "lb"), meat[0].amount)
         // No fuel servings: the list is only what the recipes and meals need.
         assertTrue(list.none { it.label in setOf("Banana", "Plain bagels", "Honey") })
+        // A beef week buys no chicken at all: the protein top-up is more beef, in the beef line.
+        val beefMenu = MealPrep.menu(10, listOf(PrepPick("cheesy-beef-pasta", 7), PrepPick("one-pan-spaghetti", 7)))
+        val beefList = MealPrep.shoppingList(Plan.weekDays(10), beefMenu, emptyMap())
+        assertTrue(beefList.toString(), beefList.none { it.dept == Dept.MEAT && it.label.contains("hicken", ignoreCase = true) })
+        val beefLine = beefList.single { it.label == "Lean ground beef (15% fat)" }
+        assertTrue(beefLine.note, beefLine.note.contains("more to bring meals up to protein"))
+        val recipeOz = beefMenu.batches.sumOf { b -> b.recipe.ingredients.filter { it.dept == Dept.MEAT }.sumOf { it.amount!! * 16 * b.batches } }
+        val extraOz = beefMenu.batches.sumOf { b -> (b.portion?.topUpUnits ?: 0.0) * b.meals }
+        assertTrue(extraOz > 0)
+        assertEquals(unitAmount(Math.ceil((recipeOz + extraOz) / 16 * 8 - 1e-6) / 8, "lb"), beefLine.amount)
     }
 
     @Test fun noFishOrPorkAnywhere() {
         val words = listOf("pork", "fish", "salmon", "tuna", "bacon", "ham ", "sausage", "shrimp")
-        for (r in foodHeroRecipes.values) {
+        for (r in allRecipes.values) {
             val text = (listOf(r.title) + r.ingredients.map { it.line + " " + it.item }).joinToString(" ")
             for (w in words) assertFalse("$w in ${r.title}", text.contains(w, ignoreCase = true))
         }

@@ -185,11 +185,14 @@ internal fun CookPage(state: UiState, prep: PrepWeek, actions: FoodActions, week
                 }
             }
         }
-        val chickenG = menu.batches.sumOf { b -> (b.portion?.chickenGrams ?: 0) * b.meals }
-        if (chickenG > 0) {
-            Text("Also: cook ${(chickenG / MealPrep.OZ_G).roundToInt()} oz (raw weight) of plain chicken breast, grilled or baked, " +
-                "to portion with the meals that list it. It's included in the chicken on your shopping list.",
-                style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 10.dp))
+        menu.batches.forEachIndexed { i, b ->
+            val p = b.portion ?: return@forEachIndexed
+            val top = p.topUp ?: return@forEachIndexed
+            if (p.topUpUnits <= 0) return@forEachIndexed
+            Text("Also for ${b.recipe.title}: ${top.text(p.topUpUnits * b.meals)} for protein. Cook it with the recipe's own, " +
+                "then give each of its ${b.meals} containers ${top.text(p.topUpUnits).replace(" more ", " of ")}. It's in the " +
+                "${top.name} on your shopping list.",
+                style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = if (i == 0) 10.dp else 4.dp))
         }
         val riceG = menu.batches.sumOf { b -> (b.portion?.riceGrams ?: 0) * b.meals }
         if (riceG > 0) {
@@ -306,11 +309,33 @@ private fun CookDialog(b: PrepBatch, state: UiState, week: Int, actions: FoodAct
                                 }
                             }
                         }
+                        b.portion?.takeIf { it.topUpUnits > 0 }?.let { p ->
+                            val top = p.topUp!!
+                            val got = "top" in have
+                            Row(
+                                Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp))
+                                    .clickable { if (got) have.remove("top") else have.add("top") }.padding(vertical = 5.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Icon(if (got) Icons.Filled.CheckCircle else Icons.Outlined.Circle, contentDescription = null,
+                                    tint = if (got) StatusColors.done else MaterialTheme.colorScheme.outline, modifier = Modifier.size(22.dp))
+                                Spacer(Modifier.width(10.dp))
+                                Column(Modifier.weight(1f)) {
+                                    Text("＋ ${top.text(p.topUpUnits * b.meals)}", style = MaterialTheme.typography.bodyLarge,
+                                        fontWeight = FontWeight.SemiBold,
+                                        color = if (got) MaterialTheme.colorScheme.outline else MaterialTheme.colorScheme.onSurface,
+                                        textDecoration = if (got) TextDecoration.LineThrough else null)
+                                    Text("Not in the recipe: extra for protein. Cook it with the recipe's own, then give each of the " +
+                                        "${b.meals} containers ${top.text(p.topUpUnits).replace(" more ", " of ")}.",
+                                        style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                }
+                            }
+                        }
                     }
                     SectionCard {
                         Text("Steps · tap when done", style = MaterialTheme.typography.titleSmall)
                         if (b.batches != 1.0) {
-                            Text("Food Hero's directions are for one batch; use the multiplied amounts above, and a bigger pan or two.",
+                            Text("The recipe's directions are for one batch; use the multiplied amounts above, and a bigger pan or two.",
                                 style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         r.steps.forEachIndexed { i, step ->
@@ -329,7 +354,7 @@ private fun CookDialog(b: PrepBatch, state: UiState, week: Int, actions: FoodAct
                             }
                         }
                         if (r.notes.isNotEmpty()) {
-                            Text("Food Hero's notes", style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 8.dp))
+                            Text("Notes from ${r.source.title}", style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 8.dp))
                             r.notes.forEach { Text("•  $it", style = MaterialTheme.typography.bodySmall) }
                         }
                     }

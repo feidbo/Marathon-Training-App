@@ -32,6 +32,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import com.feidbo.marathon.core.MealPrep
+import com.feidbo.marathon.core.Nutrition
 import com.feidbo.marathon.core.Plan
 import com.feidbo.marathon.core.RecipeEdit
 import com.feidbo.marathon.core.WeekMenu
@@ -116,13 +117,25 @@ fun FoodScreen(state: UiState, actions: FoodActions, initialTab: FoodTab = FoodT
                 FoodTab.SHOP -> ShopPage(state, prepWeek, actions, weekChips) { tab = FoodTab.RECIPES }
                 FoodTab.COOK -> CookPage(state, prepWeek, actions, weekChips) { tab = FoodTab.RECIPES }
             }
-            Text("Each lunch and dinner is about 650 kcal and 60 g protein; with breakfast that's about 1,400–1,850 kcal a " +
-                "day, below what you burn, especially on running days — eat more around big runs, and more overall if you feel run down. " +
-                "Recipes and nutrition labels: Food Hero (Oregon State University Extension). Plain foods: USDA FoodData Central.",
-                style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(footerText(), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(Modifier.height(8.dp))
         }
     }
+}
+
+/** The meals' range, worked out from the recipes themselves so it stays true as recipes are added. */
+internal fun footerText(): String {
+    val meals = MealPrep.deck.map { MealPrep.portion(it).macros.kcal }
+    val lo = meals.min()
+    val hi = meals.max()
+    val breakfast = Nutrition.breakfast.macros.kcal
+    fun r50(x: Double) = "%,d".format((Math.round(x / 50) * 50).toInt())
+    return "Each lunch and dinner has about ${MealPrep.MEAL_PROTEIN.toInt()} g protein and about ${MealPrep.MEAL_KCAL.toInt()} kcal " +
+        "(${r50(lo)}–${r50(hi)}; the ground-beef dishes run highest, since the extra beef that tops up their protein also adds fat). " +
+        "With breakfast that's about ${r50(breakfast + 2 * lo)}–${r50(breakfast + 2 * hi)} kcal a day, usually below what you burn, " +
+        "especially on running days — eat more around big runs, and more overall if you feel run down. Recipes and nutrition " +
+        "labels: Food Hero (Oregon State University Extension Service) and Spend Smart. Eat Smart. (Iowa State University " +
+        "Extension and Outreach). Plain foods and protein top-ups: USDA FoodData Central."
 }
 
 @Composable
