@@ -542,32 +542,121 @@ def roman_chair_leg_raise():
     return props, s, e
 
 
+# A head in profile, facing +x with the crown at +y, about 1 unit tall (for close-ups where a nod must show).
+HEAD_PROFILE = [
+    (-0.42, 0.00), (-0.40, 0.20), (-0.30, 0.38), (-0.14, 0.49), (0.05, 0.52), (0.22, 0.46),      # skull
+    (0.32, 0.33), (0.36, 0.20), (0.34, 0.13),                                                   # forehead, brow
+    (0.38, 0.08), (0.44, 0.00), (0.52, -0.07), (0.42, -0.10),                                   # nose
+    (0.41, -0.15), (0.43, -0.19), (0.39, -0.22), (0.41, -0.26), (0.37, -0.30),                  # lips
+    (0.40, -0.36), (0.36, -0.43), (0.26, -0.47), (0.10, -0.44),                                 # chin, jaw
+    (-0.10, -0.30), (-0.26, -0.24), (-0.38, -0.14),                                             # nape
+]
+
+
+def head_outline(center, size, facing, crown):
+    """HEAD_PROFILE placed at center, scaled to size, face toward `facing`, top of the head toward `crown`."""
+    return [head_point(center, size, facing, crown, x, y) for x, y in HEAD_PROFILE]
+
+
+def head_point(center, size, facing, crown, x, y):
+    """One point given in HEAD_PROFILE coordinates, placed like head_outline."""
+    fr, cr = math.radians(facing), math.radians(crown)
+    return pt(center[0] + size * (x * math.cos(fr) + y * math.cos(cr)),
+              center[1] - size * (x * math.sin(fr) + y * math.sin(cr)))
+
+
+def rest_on(outline, floor_y):
+    """Shift an outline up or down so its lowest point just touches floor_y."""
+    dy = floor_y - max(p[1] for p in outline)
+    return [pt(x, y + dy) for x, y in outline], dy
+
+
+def arrow(a, b, w=1.8, head=3.2):
+    """A small gold arrow from a to b (motion cue; drawn under the figure)."""
+    ang = math.degrees(math.atan2(-(b[1] - a[1]), b[0] - a[0]))
+    return [line(a, b, w, "WEIGHT"),
+            line(b, polar(b, head, ang + 150), w, "WEIGHT"),
+            line(b, polar(b, head, ang - 150), w, "WEIGHT")]
+
+
+def curved_arrow(center, radius, a0, a1, w=1.8, head=3.2, steps=6):
+    """A gold arc around center from angle a0 to a1 (degrees), arrowhead at a1."""
+    pts = [polar(center, radius, a0 + (a1 - a0) * i / steps) for i in range(steps + 1)]
+    out = [line(pts[i], pts[i + 1], w, "WEIGHT") for i in range(steps)]
+    tangent = a1 + (90 if a1 > a0 else -90)
+    b = pts[-1]
+    out += [line(b, polar(b, head, tangent + 150), w, "WEIGHT"), line(b, polar(b, head, tangent - 150), w, "WEIGHT")]
+    return out
+
+
 def chin_nod():
-    # On the back, knees bent, head on the floor: a small nod, chin toward the throat, the back of the head stays down.
-    hip = (62, 86)
-    shoulder = polar(hip, TORSO, 180)
-    neck_top = polar(shoulder, NECK, 180)
+    # Close-up, lying on the back, knees bent (the thigh rises out of frame), no pillow; the arms lie by the
+    # sides, hidden behind the body in this side view. A small "yes" nod: the chin
+    # draws toward the throat while the back of the head stays on the floor.
+    k = 2.6                                   # close-up scale
+    size = 2.1 * HEAD_R * k                   # head height
+    floor_y = 80
+    axis_y = floor_y - 6 * k + 0.4            # torso line, as in the full-size figures
+    center0 = pt(20, floor_y - 0.44 * size)
+    shoulder = pt(center0[0] + (NECK + HEAD_R) * k + 2, axis_y)
+    hip = pt(shoulder[0] + TORSO * k, axis_y)
+    hip = pt(min(hip[0], 90), hip[1])         # the body runs out of the frame; a bent thigh rises at the edge
+    knee_out = polar(hip, 22, 58)
     def pose(nod):
-        # A small turn about the top of the neck; the back of the head stays on the floor.
-        head_c = polar(neck_top, HEAD_R, 180 - nod)
+        facing = 90 - nod                     # 90 = looking at the ceiling; the nod turns the face toward the chest
+        crown = facing + 90
+        outline, dy = rest_on(head_outline(center0, size, facing, crown), floor_y - 0.3)
+        c = pt(center0[0], center0[1] + dy)
+        neck_end = head_point(c, size, facing, crown, -0.05, -0.30)
         chains = [
-            ([hip, (74, 68), (86, 89), (93, 89)], False),
+            ([hip, knee_out], False),
             ([hip, shoulder], False),
-            ([shoulder, neck_top], False),
-            ([shoulder, (46, 83), (55, 86)], False),
+            ([shoulder, neck_end], False),
+            (outline + [outline[0]], False, True),
         ]
-        return head_c, chains
-    return [FLOOR], pose(0), pose(12)
+        return c, chains
+    props = [line((2, floor_y + 1), (98, floor_y + 1), 2.0, "FLOOR")]
+    props += curved_arrow(center0, 0.62 * size + 3, 62, 22)   # chin toward the throat
+    return props, pose(0), pose(18), 0.0
 
 
 def prone_y_raise():
-    # Face down, arms overhead in a Y with thumbs up: lift the arms and the chest a little, chin tucked.
-    hip = (45, 87)
-    def pose(torso, hand):
-        return figure(hip, torso, hand, 1, (3, 87.5), 1, 180, far_hand=(hand[0] + 1, hand[1] - 1))
-    s = pose(0, (97, 88))
-    e = pose(10, (96, 73))
-    return [FLOOR], s, e
+    # Face down, forehead on a folded towel, arms overhead in a Y (thumbs up). Lift the arms and the chest a few
+    # inches, chin tucked (eyes on the floor), legs stay down. Inset, top left: the Y seen from above.
+    hip = (34, 85.5)
+    ankle, toe = (8, 87.5), (3, 90)
+    def pose(torso, arm_deg):
+        shoulder = polar(hip, TORSO, torso)
+        head_c = polar(shoulder, NECK + HEAD_R, torso)
+        facing = torso - 90                   # eyes on the floor, head in line with the body
+        hand = polar(shoulder, UPPER_ARM + FOREARM - 0.5, arm_deg)
+        far_hand = polar(pt(shoulder[0] + 2, shoulder[1] - 1.5), UPPER_ARM + FOREARM - 0.5, arm_deg + 2)
+        knee = pt((hip[0] + ankle[0]) / 2 + 0.5, hip[1] + 0.8)
+        outline = head_outline(head_c, 2.1 * HEAD_R, facing, torso)
+        chains = [
+            ([pt(shoulder[0] + 2, shoulder[1] - 1.5), far_hand], True),
+            ([hip, knee, ankle, toe], False),
+            ([hip, shoulder], False),
+            ([shoulder, hand], False),
+            (outline + [outline[0]], False, True),
+        ]
+        return head_c, chains
+    s, e = pose(5, -6), pose(14, 22)
+    forehead = head_point(s[0], 2.1 * HEAD_R, 5 - 90, 5, 0.34, 0.2)      # brow, where the towel goes
+    # Top view of the Y: head, body and two arms angled out overhead.
+    # Same direction as the figure (head to the right), lying flat.
+    cy, hx = 22, 62
+    inset = [
+        rect(30, 9, 46, 26, "BACKREST"),                      # the floor seen from above
+        circle(hx, cy, 2.8, "RAIL"),
+        line((hx - 3, cy), (hx - 17, cy), 2.4, "RAIL"),        # body
+        line((hx - 4, cy), (hx + 8, cy - 9), 1.8, "RAIL"),     # arms out in a Y
+        line((hx - 4, cy), (hx + 8, cy + 9), 1.8, "RAIL"),
+        line((hx - 17, cy), (hx - 28, cy - 3), 1.8, "RAIL"),   # legs
+        line((hx - 17, cy), (hx - 28, cy + 3), 1.8, "RAIL"),
+    ]
+    props = [FLOOR, rect(forehead[0] - 3, forehead[1] + 1.0, 10, 92 - forehead[1] - 1.0, "PAD")] + inset + arrow((94, 79), (94, 63))
+    return props, s, e, 0.0
 
 
 EXERCISES = {
@@ -602,6 +691,11 @@ EXERCISES = {
 }
 
 
+def unpack(result):
+    """An exercise returns (props, start, end) or, for a close-up, (props, start, end, head_radius)."""
+    return (*result, HEAD_R) if len(result) == 3 else result
+
+
 def kt_f(x):
     return f"{x:.2f}f"
 
@@ -614,7 +708,7 @@ def to_kotlin():
         "internal val illustrations: Map<String, Illustration> = mapOf(",
     ]
     for name, fn in EXERCISES.items():
-        props, (sh, sc), (eh, ec) = fn()
+        props, (sh, sc), (eh, ec), head_r = unpack(fn())
         assert len(sc) == len(ec), name
         out.append(f'    "{name}" to Illustration(')
         out.append("        shapes = listOf(")
@@ -623,13 +717,16 @@ def to_kotlin():
             out.append(f"            Shape(ShapeKind.{kind}, floatArrayOf({vals}), {kt_f(w)}, ShapeStyle.{style}),")
         out.append("        ),")
         out.append(f"        head = floatArrayOf({kt_f(sh[0])}, {kt_f(sh[1])}, {kt_f(eh[0])}, {kt_f(eh[1])}),")
-        out.append(f"        headRadius = {kt_f(HEAD_R)},")
+        out.append(f"        headRadius = {kt_f(head_r)},")
         out.append("        chains = listOf(")
-        for (spts, far), (epts, _) in zip(sc, ec):
+        for sch, ech in zip(sc, ec):
+            spts, far, filled = (*sch, False)[:3]
+            epts = ech[0]
             assert len(spts) == len(epts), name
             vals = ", ".join(kt_f(v) for p in spts for v in p)
             evals = ", ".join(kt_f(v) for p in epts for v in p)
-            out.append(f"            Chain(floatArrayOf({vals}), floatArrayOf({evals}), far = {'true' if far else 'false'}),")
+            fill = ", filled = true" if filled else ""
+            out.append(f"            Chain(floatArrayOf({vals}), floatArrayOf({evals}), far = {'true' if far else 'false'}{fill}),")
         out.append("        ),")
         out.append("    ),")
     out.append(")")
@@ -647,7 +744,7 @@ def preview():
               "WEIGHT": (230, 160, 40), "BACKREST": (200, 210, 220)}
     sheet = Image.new("RGB", (len(EXERCISES) * 100 * S, 2 * 100 * S), "white")
     for col, (name, fn) in enumerate(EXERCISES.items()):
-        props, s, e = fn()
+        props, s, e, head_r = unpack(fn())
         for row, (pose, idx) in enumerate(((s, 1), (e, 2))):
             img = Image.new("RGB", (100 * S, 100 * S), "white")
             d = ImageDraw.Draw(img)
@@ -660,9 +757,13 @@ def preview():
                 else:
                     d.ellipse([(c[0] - c[2]) * S, (c[1] - c[2]) * S, (c[0] + c[2]) * S, (c[1] + c[2]) * S], fill=colors[style])
             head, chains = pose
-            for pts, far in chains:
+            for ch in chains:
+                pts, far, filled = (*ch, False)[:3]
+                if filled:
+                    d.polygon([(x * S, y * S) for x, y in pts], fill=(14, 107, 77))
+                    continue
                 d.line([v * S for p in pts for v in p], fill=(140, 200, 170) if far else (14, 107, 77), width=int(4.5 * S), joint="curve")
-            d.ellipse([(head[0] - HEAD_R) * S, (head[1] - HEAD_R) * S, (head[0] + HEAD_R) * S, (head[1] + HEAD_R) * S], fill=(14, 107, 77))
+            d.ellipse([(head[0] - head_r) * S, (head[1] - head_r) * S, (head[0] + head_r) * S, (head[1] + head_r) * S], fill=(14, 107, 77))
             d.text((4, 4), f"{name} {'start' if idx == 1 else 'end'}", fill="black")
             sheet.paste(img, (col * 100 * S, row * 100 * S))
     sheet.save(outdir / "sheet.png")

@@ -29,8 +29,11 @@ enum class ShapeStyle { FLOOR, FRAME, RAIL, PAD, WEIGHT, BACKREST }
 /** A machine part. [coords] holds the start-pose values followed by the end-pose values. */
 class Shape(val kind: ShapeKind, val coords: FloatArray, val width: Float, val style: ShapeStyle)
 
-/** A limb as a polyline; [start] and [end] are flattened x,y pairs. Far-side limbs are drawn lighter. */
-class Chain(val start: FloatArray, val end: FloatArray, val far: Boolean)
+/**
+ * A limb as a polyline; [start] and [end] are flattened x,y pairs. Far-side limbs are drawn lighter.
+ * A [filled] chain is a closed outline drawn solid, without a stroke (a face in profile, so a nod can be seen).
+ */
+class Chain(val start: FloatArray, val end: FloatArray, val far: Boolean, val filled: Boolean = false)
 
 class Illustration(val shapes: List<Shape>, val head: FloatArray, val headRadius: Float, val chains: List<Chain>)
 
@@ -86,7 +89,12 @@ fun ExerciseIllustration(id: String, modifier: Modifier = Modifier, animate: Boo
                     val y = lerp(chain.start[2 * i + 1], chain.end[2 * i + 1]) * s
                     if (i == 0) path.moveTo(x, y) else path.lineTo(x, y)
                 }
-                drawPath(path, if (chain.far) bodyFar else body, style = stroke)
+                if (chain.filled) {
+                    path.close()
+                    drawPath(path, if (chain.far) bodyFar else body)
+                } else {
+                    drawPath(path, if (chain.far) bodyFar else body, style = stroke)
+                }
             }
         }
         drawCircle(body, ill.headRadius * s, Offset(lerp(ill.head[0], ill.head[2]) * s, lerp(ill.head[1], ill.head[3]) * s))
