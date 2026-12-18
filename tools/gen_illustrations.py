@@ -542,6 +542,34 @@ def roman_chair_leg_raise():
     return props, s, e
 
 
+def chin_nod():
+    # On the back, knees bent, head on the floor: a small nod, chin toward the throat, the back of the head stays down.
+    hip = (62, 86)
+    shoulder = polar(hip, TORSO, 180)
+    neck_top = polar(shoulder, NECK, 180)
+    def pose(nod):
+        # A small turn about the top of the neck; the back of the head stays on the floor.
+        head_c = polar(neck_top, HEAD_R, 180 - nod)
+        chains = [
+            ([hip, (74, 68), (86, 89), (93, 89)], False),
+            ([hip, shoulder], False),
+            ([shoulder, neck_top], False),
+            ([shoulder, (46, 83), (55, 86)], False),
+        ]
+        return head_c, chains
+    return [FLOOR], pose(0), pose(12)
+
+
+def prone_y_raise():
+    # Face down, arms overhead in a Y with thumbs up: lift the arms and the chest a little, chin tucked.
+    hip = (45, 87)
+    def pose(torso, hand):
+        return figure(hip, torso, hand, 1, (3, 87.5), 1, 180, far_hand=(hand[0] + 1, hand[1] - 1))
+    s = pose(0, (97, 88))
+    e = pose(10, (96, 73))
+    return [FLOOR], s, e
+
+
 EXERCISES = {
     "leg_press": leg_press,
     "calf_raise": calf_raise,
@@ -569,6 +597,8 @@ EXERCISES = {
     "curl_up": curl_up,
     "ab_rollout": ab_rollout,
     "russian_twist": russian_twist,
+    "chin_nod": chin_nod,
+    "prone_y_raise": prone_y_raise,
 }
 
 

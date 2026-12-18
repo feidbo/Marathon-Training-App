@@ -313,16 +313,18 @@ class ProgressionTest {
         // Dumbbells, then bodyweight, then the machine; the pull-up is always last (user request, Nov 2026).
         assertEquals(listOf("split_squat", "calf_raise_straight", "single_leg_rdl", "dumbbell_row",
             "crunch_weighted", "roman_chair_leg_raise", "assisted_pull_up"), p1.items.map { it.exercise.id })
-        assertEquals(listOf("crunch_weighted", "roman_chair_leg_raise"), strengthSession(StrengthKind.ABS)!!.items.map { it.exercise.id })
-        assertTrue(strengthSession(StrengthKind.ABS)!!.items.all { it.sets == 3 && it.toFailure })
+        assertEquals(listOf("crunch_weighted", "roman_chair_leg_raise", "prone_y_raise", "chin_nod"),
+            strengthSession(StrengthKind.ABS)!!.items.map { it.exercise.id })
+        assertTrue(strengthSession(StrengthKind.ABS)!!.items.filter { it.exercise.id != "prone_y_raise" && it.exercise.id != "chin_nod" }
+            .all { it.sets == 3 && it.toFailure })
         for (k in StrengthKind.entries) strengthSession(k)?.let { s ->
             assertTrue(s.items.none { it.exercise.retired })
             if (k != StrengthKind.ABS) assertEquals("assisted_pull_up", s.items.last().exercise.id)
             val groups = s.items.map { if (it.exercise.inverted) 2 else if (it.exercise.usesWeight) 0 else 1 }
             assertEquals(groups.sorted(), groups)
         }
-        assertEquals(listOf("pogo_hops", "roman_chair_leg_raise", "assisted_pull_up"),
-            strengthSession(StrengthKind.PHASE2)!!.items.map { it.exercise.id }.takeLast(3))
+        assertEquals(listOf("pogo_hops", "roman_chair_leg_raise", "prone_y_raise", "chin_nod", "assisted_pull_up"),
+            strengthSession(StrengthKind.PHASE2)!!.items.map { it.exercise.id }.takeLast(5))
         val row = p1.items.first { it.exercise.id == "dumbbell_row" }
         assertEquals(p1.items.first { it.exercise.id == "assisted_pull_up" }.sets, row.sets)
         assertEquals("8–10/arm", row.repsShown)
@@ -335,6 +337,39 @@ class ProgressionTest {
         assertTrue(strengthSession(StrengthKind.PHASE2, SessionOptions(plyometrics = false))!!.items.none { it.exercise.id == "pogo_hops" })
         assertTrue(strengthSession(StrengthKind.PHASE1, SessionOptions(skipCalfRaises = true))!!.items.none { it.exercise.calf })
         assertTrue(strengthSession(StrengthKind.LIGHT)!!.items.none { it.exercise.id == "pogo_hops" })
+    }
+
+    @Test fun postureMovesTwiceAWeekAndThreePullUpSets() {
+        // Your request, Dec 18 2026: the shortest posture series, on every day the abs are trained (twice a week),
+        // from Phase 2 on. The learning week and Phase 1 were already over and stay as they were.
+        val past = setOf(StrengthKind.LEARN, StrengthKind.PHASE1)
+        var checked = 0
+        for (w in 1..30) {
+            val week = Plan.weekDays(w)
+            if (week.none { it.strength.isPlanned } || week.any { it.strength in past }) continue
+            assertEquals("week $w", 2, week.count { d -> strengthSession(d.strength)?.items?.any { it.exercise.id == "chin_nod" } == true })
+            checked++
+        }
+        assertTrue(checked >= 15)
+        for (k in StrengthKind.entries) strengthSession(k)?.let { s ->
+            val ids = s.items.map { it.exercise.id }
+            if (k in past) { assertTrue(k.name, "chin_nod" !in ids && "prone_y_raise" !in ids); return@let }
+            val y = s.items.first { it.exercise.id == "prone_y_raise" }
+            val nod = s.items.first { it.exercise.id == "chin_nod" }
+            assertEquals(2, y.sets); assertEquals(12, y.reps)
+            assertEquals(1, nod.sets); assertEquals("10 × 10-s holds", nod.repsShown)
+            assertTrue(!y.toFailure && !nod.toFailure)
+            // The pull-up machine stays last.
+            if (k != StrengthKind.ABS) assertEquals("assisted_pull_up", ids.last())
+        }
+        // Both are on the floor with nothing on the feet, so injury mode keeps them.
+        assertTrue(strengthSession(StrengthKind.PHASE2, InjuryMode.sessionOptions(CalfStatus(), injured = true))!!
+            .items.any { it.exercise.id == "chin_nod" })
+        // Pull-ups (or rows): 3 sets in Phase 2, so 6 sets a week (Ralston 2017's medium band). Phase 1 kept its 2.
+        val p2 = strengthSession(StrengthKind.PHASE2)!!
+        assertEquals(3, p2.items.first { it.exercise.id == "assisted_pull_up" }.sets)
+        assertEquals(3, p2.items.first { it.exercise.id == "dumbbell_row" }.sets)
+        assertEquals(2, strengthSession(StrengthKind.PHASE1)!!.items.first { it.exercise.id == "assisted_pull_up" }.sets)
     }
 
     @Test fun easierThanTargetAddsOneDumbbellStep() {

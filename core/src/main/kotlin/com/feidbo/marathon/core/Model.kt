@@ -31,7 +31,7 @@ enum class StrengthKind(val title: String) {
     PHASE3("Strength · heavy, once a week"),
     LIGHT("Strength · light"),
     /** The second ab session of the week in Phase 3 and the light weeks (your request, Nov 28 2026). */
-    ABS("Abs · second session this week");
+    ABS("Abs + posture · second session this week");
 
     val isPlanned: Boolean get() = this != NONE
     /** A full strength session (not the abs-only day): counts toward lift totals and badges. */

@@ -493,3 +493,29 @@ the 5th metatarsal) are high-risk and need their own plan (Kahanov 2015).
 
 **Your data:** nothing logged is changed. Saves from before this update get the foot injury starting Dec 14; a run
 already logged inside the injury stays as logged.
+
+
+### Amendment, Dec 18 2026 — two posture moves for a "neck hump"; two strength days checked (your request)
+**Asked:** add the shortest possible series of exercises to the strength days to fix a neck hump; make sure two days
+of strength is enough for gains in legs, abs and pull-ups ("I could do three if that is better"). Evidence:
+`docs/evidence/posture.md`, `docs/evidence/strength-dose.md` (S13–S14).
+
+**Posture, about 4 minutes, on both of the week's abs days (so twice a week from Phase 2 to the taper; the
+learning week and Phase 1 are past and unchanged):**
+- **Prone Y raise, 2 × 12:** face down, chin tucked, lift arms in a Y and the chest a
+  little. For the rounded upper back: strengthening beat stretching in the kyphosis meta-analysis (González-Gálvez
+  2019); spine strengthening reduced kyphosis in a trial (Katzman 2017). The exercise and dose are app choices.
+- **Chin nod, 10 × 10-second holds:** the deep-neck-flexor exercise from Suvarnnato 2019, which improved the
+  head-to-neck angle in 6 weeks. The 10-second hold is an app default; the trial also had daily home practice, so a
+  set on other days is suggested as a bonus.
+- Both are on the floor with nothing on the feet, so they stay in injury mode. The rows and pull-ups already train
+  the muscles that pull the shoulder blades back.
+- Honest limits: trials used longer sessions (20–60 min, mostly 2–3 a week, 4–30 weeks), so this is a smaller dose
+  than tested; certainty is low to moderate; and a soft pad of tissue at the base of the neck isn't a posture problem.
+
+**Two days or three:** keep two. When weekly sets are the same, more days don't add strength (Grgic 2018) or muscle
+(Schoenfeld 2019; Pelland 2026); extra days help only by adding sets. Two days already give the legs, calves and abs
+6 hard sets a week each. Pull-ups were the exception at 4 sets a week, so they (and the row) go from 2 to 3 sets in
+Phase 2 (Dec 14 – Feb 7), adding the volume a third day would have, for about 3 more minutes, without another day of fatigue in
+marathon training. Phase 3 (from Feb 8) stays one heavy session a week: it's meant to hold strength while the long
+runs peak, not to build it.

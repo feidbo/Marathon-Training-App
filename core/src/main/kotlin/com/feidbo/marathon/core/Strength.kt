@@ -383,6 +383,44 @@ object Exercises {
             "see the weighted crunch.",
     )
 
+    // ---- Posture: forward head and a rounded upper back (docs/evidence/posture.md, Dec 18 2026) ----------
+
+    val proneYRaise = Exercise(
+        id = "prone_y_raise", name = "Prone Y raise", block = "2d",
+        machine = "Floor space (a folded towel under your forehead)",
+        muscles = "Upper-back and spine extensors, lower trapezius", load = LoadType.BODYWEIGHT,
+        steps = listOf(
+            "Lie face down, forehead on a folded towel, arms overhead in a Y with your thumbs pointing up.",
+            "Tuck your chin a little, as if making a double chin.",
+            "Draw your shoulder blades back and down, then lift your arms and chest a few inches off the floor.",
+            "Hold 2 seconds at the top, lower slowly. That's one rep.",
+        ),
+        cues = listOf("Keep the chin tucked — look at the floor, not ahead.", "Small lift; it's the upper back working, not the lower back.",
+            "Stop if it pinches your lower back or neck."),
+        why = "For a rounded upper back, exercise programs reduced the kyphosis angle in a meta-analysis of trials, and " +
+            "strengthening looked more useful than stretching (González-Gálvez 2019). A spine-strengthening program " +
+            "reduced kyphosis in a 6-month trial (Katzman 2017). This exercise, and 2 × 12 twice a week, are the app's " +
+            "choice: the trials used longer sessions, mostly 2–3 times a week.",
+    )
+    val chinNod = Exercise(
+        id = "chin_nod", name = "Chin nod (deep neck flexors)", block = "2e",
+        machine = "Floor space",
+        muscles = "Deep neck flexors (longus colli and capitis)", load = LoadType.BODYWEIGHT,
+        steps = listOf(
+            "Lie on your back, knees bent, head on the floor (no pillow).",
+            "Slowly nod as if saying \"yes\": your chin draws toward your throat and the back of your head slides up the " +
+                "floor a little. Don't lift your head.",
+            "Hold 10 seconds, relax for a few seconds. Do 10.",
+        ),
+        cues = listOf("Gentle: if the big muscles at the front-sides of your neck stand out, make the nod smaller.",
+            "It shouldn't hurt.", "Bonus: a set on non-lifting days too — the trial added daily practice at home."),
+        why = "Exercise improved the head-to-neck angle (craniovertebral angle) of people with forward head posture in " +
+            "meta-analyses of randomized trials (Sheikhhoseini 2018; Xing 2026; Carrasco-Uribarren 2026 — low to moderate " +
+            "certainty). This is the deep-neck-flexor exercise from a trial where it improved that angle in 6 weeks: sets " +
+            "of 10 twice a week with a therapist, plus practice twice a day at home (Suvarnnato 2019). The 10-second hold " +
+            "is an app default.",
+    )
+
     // ---- Daily stretches (docs/decisions.md §3) --------------------------------------------------
 
     val quadStretch = Exercise(
@@ -447,7 +485,7 @@ object Exercises {
     val legCurlMachine = retired("leg_curl", "Seated leg curl (machine)", "Hamstrings")
 
     /** Grouped by equipment: dumbbells (block 1), then bodyweight (block 2), then the machine (block 3, always last). */
-    val routine = listOf(splitSquat, calfRaiseStraight, singleLegRdl, dumbbellRow, weightedCrunch, legRaise, pullUp)
+    val routine = listOf(splitSquat, calfRaiseStraight, singleLegRdl, dumbbellRow, weightedCrunch, legRaise, proneYRaise, chinNod, pullUp)
     /** The pulling slot: do one of these — the pull-up with a machine, the row without. */
     val pullChoices = listOf(pullUp, dumbbellRow)
     /** Dropped from the routine but kept so logged sets still show. */
@@ -485,6 +523,9 @@ fun strengthSession(kind: StrengthKind, options: SessionOptions = SessionOptions
     fun build(items: List<Prescription>) = withRow(items).filter { !(options.skipCalfRaises && it.exercise.calf) }
     // Abs (your system, Nov 28 2026): 3 sets, the last to failure, on working days; 1 easy set on light days.
     fun abs(sets: Int, fail: Boolean) = listOf(p(e.weightedCrunch, sets, 12, toFailure = fail), p(e.legRaise, sets, 10, toFailure = fail))
+    // Posture (your request, Dec 18 2026): two short floor moves wherever the abs are, so twice a week from Phase 2 on.
+    // Learning week and Phase 1 were over by then and stay as they were.
+    fun posture(sets: Int) = listOf(p(e.proneYRaise, sets, 12), p(e.chinNod, 1, 10, "10 × 10-s holds"))
     // Calves: one exercise, 3 sets, the last to failure (your system, Nov 28 2026).
     fun calf(sets: Int, fail: Boolean) = p(e.calfRaiseStraight, sets, 20, toFailure = fail)
     val plyo = options.plyometrics
@@ -506,33 +547,34 @@ fun strengthSession(kind: StrengthKind, options: SessionOptions = SessionOptions
             )) + abs(3, true),
             effort = "Hard, about 3 reps left in the tank",
             rest = "60–90 s between sets", minutes = "25–30 min", restSec = 90, targetRir = 3,
-            notes = standardNotes + "Main lifts 3 sets (was 2 × 12): more weekly sets give a bit more strength (Ralston 2017).",
+            notes = standardNotes(posture = false) + "Main lifts 3 sets (was 2 × 12): more weekly sets give a bit more strength (Ralston 2017).",
         )
         StrengthKind.PHASE2 -> StrengthSession(
             kind, build(listOf(
                 p(e.splitSquat, 3, 6, "5–6"), calf(3, true),
-                p(e.singleLegRdl, 3, 6, "5–6"), p(e.pullUp, 2, 8),
-            ) + if (plyo) listOf(p(e.pogoHops, 3, 10)) else emptyList()) + abs(3, true),
+                p(e.singleLegRdl, 3, 6, "5–6"), p(e.pullUp, 3, 8),
+            ) + if (plyo) listOf(p(e.pogoHops, 3, 10)) else emptyList()) + abs(3, true) + posture(2),
             effort = "Heavy, about 2 reps left in the tank",
-            rest = "90 s – 2 min between sets", minutes = "25–30 min", restSec = 120, targetRir = 2,
-            notes = standardNotes + "Heavy loads (≈ 5–6 hard reps) are what improved runners' economy and race times " +
+            rest = "90 s – 2 min between sets", minutes = "30–35 min", restSec = 120, targetRir = 2,
+            notes = standardNotes() + "Heavy loads (≈ 5–6 hard reps) are what improved runners' economy and race times " +
                 "in the meta-analyses (Llanos-Lagos 2024).",
         )
         StrengthKind.PHASE3 -> StrengthSession(
             kind, build(listOf(
                 p(e.splitSquat, 2, 5), calf(3, true),
                 p(e.singleLegRdl, 2, 5), p(e.pullUp, 1, 8),
-            ) + if (plyo) listOf(p(e.pogoHops, 2, 10)) else emptyList()) + abs(3, true),
+            ) + if (plyo) listOf(p(e.pogoHops, 2, 10)) else emptyList()) + abs(3, true) + posture(2),
             effort = "Heavy, about 2 reps left in the tank — keep the loads heavy",
-            rest = "90 s – 2 min between sets", minutes = "About 20 min", restSec = 120, targetRir = 2,
-            notes = standardNotes + "One heavy session a week holds your strength (Spiering 2021).",
+            rest = "90 s – 2 min between sets", minutes = "About 25 min", restSec = 120, targetRir = 2,
+            notes = standardNotes() + "One heavy session a week holds your strength (Spiering 2021).",
         )
         StrengthKind.ABS -> StrengthSession(
-            kind, abs(3, true),
+            kind, abs(3, true) + posture(2),
             effort = "Hard — sets 1–2 at the target, set 3 to failure",
-            rest = "60–90 s between sets", minutes = "About 10 min", restSec = 90, targetRir = 2,
+            rest = "60–90 s between sets", minutes = "About 15 min", restSec = 90, targetRir = 2,
             notes = listOf(
                 "Your second ab session this week, so the abs get trained twice a week all the way to the taper.",
+                "The two posture moves (prone Y raise, chin nod) come along, so they're twice a week too.",
                 "Do it after the run, or later in the day.",
                 "Same targets as this week's strength day: set 3 from last week sets the reps.",
             ),
@@ -541,9 +583,9 @@ fun strengthSession(kind: StrengthKind, options: SessionOptions = SessionOptions
             kind, build(listOf(
                 p(e.splitSquat, 1, 5), calf(1, false),
                 p(e.singleLegRdl, 1, 5), p(e.pullUp, 1, 8),
-            )) + abs(3, true),
+            )) + abs(3, true) + posture(2),
             effort = "Light — about 60% of your working weight (abs as usual)",
-            rest = "As needed", minutes = "About 10 min", restSec = 60, targetRir = 5,
+            rest = "As needed", minutes = "About 15 min", restSec = 60, targetRir = 5,
             notes = listOf("A light session: 1 set each for the legs and pull. Leave feeling fresh.",
                 "Abs stay at 3 sets, the last to failure — they're not the running muscles, and you asked for abs twice a week throughout."),
         )
@@ -552,11 +594,12 @@ fun strengthSession(kind: StrengthKind, options: SessionOptions = SessionOptions
     return session?.let { it.copy(items = it.items.sortedBy { rx -> rx.exercise.block }) }
 }
 
-private val standardNotes = listOf(
+private fun standardNotes(posture: Boolean = true) = listOf(
     "Lift first, then run — or run later in the day (Eddens 2018).",
     "Warm up with one light set of split squats and single-leg RDLs.",
     "Block 1, dumbbells: split squat, calf raise, single-leg RDL (and the dumbbell row on days without a pull-up " +
-        "machine), weighted crunch. Block 2, bodyweight: pogo hops (from mid-December), Roman chair leg raise. Block 3, " +
+        "machine), weighted crunch. Block 2, bodyweight: pogo hops (from mid-December), Roman chair leg raise" +
+        (if (posture) ", then the posture pair, prone Y raise and chin nod (about 4 minutes)" else "") + ". Block 3, " +
         "machine: the assisted pull-up, always last. One set of each in a block, then repeat the block.",
     "Calf raise, crunch and leg raise: sets 1–2 at the target, set 3 to failure. Set 3's reps are next week's target.",
     "Add weight when every set feels easier than the target effort.",

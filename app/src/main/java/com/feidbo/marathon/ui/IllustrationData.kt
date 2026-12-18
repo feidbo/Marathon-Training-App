@@ -445,4 +445,30 @@ internal val illustrations: Map<String, Illustration> = mapOf(
             Chain(floatArrayOf(54.00f, 52.00f, 28.00f, 68.00f), floatArrayOf(62.00f, 52.00f, 72.00f, 68.00f), far = false),
         ),
     ),
+    "chin_nod" to Illustration(
+        shapes = listOf(
+            Shape(ShapeKind.LINE, floatArrayOf(4.00f, 92.00f, 96.00f, 92.00f, 4.00f, 92.00f, 96.00f, 92.00f), 2.00f, ShapeStyle.FLOOR),
+        ),
+        head = floatArrayOf(25.00f, 86.00f, 25.13f, 84.75f),
+        headRadius = 6.00f,
+        chains = listOf(
+            Chain(floatArrayOf(62.00f, 86.00f, 74.00f, 68.00f, 86.00f, 89.00f, 93.00f, 89.00f), floatArrayOf(62.00f, 86.00f, 74.00f, 68.00f, 86.00f, 89.00f, 93.00f, 89.00f), far = false),
+            Chain(floatArrayOf(62.00f, 86.00f, 35.00f, 86.00f), floatArrayOf(62.00f, 86.00f, 35.00f, 86.00f), far = false),
+            Chain(floatArrayOf(35.00f, 86.00f, 31.00f, 86.00f), floatArrayOf(35.00f, 86.00f, 31.00f, 86.00f), far = false),
+            Chain(floatArrayOf(35.00f, 86.00f, 46.00f, 83.00f, 55.00f, 86.00f), floatArrayOf(35.00f, 86.00f, 46.00f, 83.00f, 55.00f, 86.00f), far = false),
+        ),
+    ),
+    "prone_y_raise" to Illustration(
+        shapes = listOf(
+            Shape(ShapeKind.LINE, floatArrayOf(4.00f, 92.00f, 96.00f, 92.00f, 4.00f, 92.00f, 96.00f, 92.00f), 2.00f, ShapeStyle.FLOOR),
+        ),
+        head = floatArrayOf(82.00f, 87.00f, 81.44f, 80.58f),
+        headRadius = 6.00f,
+        chains = listOf(
+            Chain(floatArrayOf(74.50f, 85.50f, 87.24f, 79.70f, 98.00f, 87.00f), floatArrayOf(74.09f, 80.81f, 84.04f, 70.96f, 97.00f, 72.00f), far = true),
+            Chain(floatArrayOf(45.00f, 87.00f, 24.00f, 87.25f, 4.00f, 87.49f, -3.00f, 87.49f), floatArrayOf(45.00f, 87.00f, 24.00f, 87.25f, 4.00f, 87.49f, -3.00f, 87.49f), far = false),
+            Chain(floatArrayOf(45.00f, 87.00f, 72.00f, 87.00f), floatArrayOf(45.00f, 87.00f, 71.59f, 82.31f), far = false),
+            Chain(floatArrayOf(72.00f, 87.00f, 85.24f, 82.46f, 97.00f, 88.00f), floatArrayOf(71.59f, 82.31f, 83.06f, 74.29f, 96.00f, 73.00f), far = false),
+        ),
+    ),
 )

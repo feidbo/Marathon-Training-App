@@ -113,3 +113,26 @@ running) improved maximal treadmill test performance; no change in running econo
 - Injury prevention: strong for strength training across sports (S10), but a low-dose, self-directed
   programme did not reduce injuries in first-time marathoners (S11).
 - Not found: a trial testing different weekly-set doses specifically in recreational marathon runners.
+
+## Added Dec 18 2026: is twice a week enough for legs, abs and pull-ups? Would three be better?
+
+### S13. Grgic J, Schoenfeld BJ, Davies TB, et al. Sports Med 2018;48:1207–1220. PMID 29470825 — ABS
+Meta-analysis, 22 studies. Strength gains rose with frequency (ES 0.74, 0.82, 0.93, 1.08 for 1, 2, 3, 4+ times a
+week), "However, these effects seem to be primarily driven by training volume because when the volume is equated,
+there was no significant effect of RT frequency on muscular strength gains." "Greater training frequencies can be
+used for additional RT volume". Frequency mattered for "multi-joint exercises in the upper body" (unequated
+volume). Mostly untrained people.
+
+### S14. Schumann M, Feuerbacher JF, Sünkeler M, et al. Sports Med 2022;52:601–612. PMID 34757594 (PMC8891239) — ABS
+Meta-analysis, 43 studies: adding aerobic training to strength training did not reduce gains in maximal strength
+(SMD −0.06) or muscle size (−0.01); explosive strength was blunted (−0.28), more when both were in the same session.
+
+Also in docs/evidence/abs.md: for hypertrophy, frequency "does not significantly or meaningfully impact muscle
+hypertrophy when volume is equated" (Schoenfeld 2019, A13); growth rises with weekly sets with diminishing returns
+(Pelland 2026, A14).
+
+**Reading for this plan:** what counts is weekly sets per muscle at a hard effort, not the number of days. Twice a
+week in Phases 1–2 gives 6 hard sets a week for each leg lift, the calf raise, the crunch and the leg raise (Ralston
+2017's "medium" band, S5). Pull-ups were at 4 sets a week ("low"), so from Dec 18 they get a third set in Phase 2 (6 a week). Phase 3 is one heavy session a week on purpose,
+to keep strength (S8) while the running peaks; it maintains, it doesn't build. Running alongside doesn't stop
+strength or size gains (S14).

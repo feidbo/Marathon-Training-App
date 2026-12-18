@@ -25,7 +25,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
 /** Bump when there's a new "What's new" note to show once after updating. */
-const val WHATS_NEW_VERSION = 19
+const val WHATS_NEW_VERSION = 20
 
 /** One change from the original plan document, with what it rests on (docs/decisions.md, docs/evidence/). */
 private class Amendment(val title: String, val was: String, val now: String, val evidence: String, val strength: String)
@@ -41,7 +41,8 @@ private val amendments = listOf(
     Amendment(
         "Strength, Phase 2 (Dec 14 – Feb 7)",
         "Leg press and hip thrust 3 × 6 (start light the first week); leg curl 2 × 8; others 2 sets.",
-        "Main lifts 3 × 5–6, heavy (about 2 reps left), plus 3 × 10 pogo hops once your calf is cleared.",
+        "Main lifts 3 × 5–6, heavy (about 2 reps left); pull-up (or row) 3 sets from Dec 18; plus 3 × 10 pogo hops " +
+            "once your calf is cleared.",
         "Heavy loads, and heavy loads combined with jumping, improved runners' economy and performance most in two " +
             "meta-analyses (Llanos-Lagos 2024). Hop sets and reps are an app default.",
         "Moderate",
@@ -164,6 +165,19 @@ private val amendments = listOf(
             "high-risk foot bones). A clinician's timeline comes first.",
         "Expert opinion",
     ),
+    Amendment(
+        "Posture pair and pull-up volume (Dec 18 2026)",
+        "No posture work; pull-ups 2 sets in Phase 2.",
+        "On both of the week's abs days (about 4 minutes): prone Y raise 2 × 12 and chin nod 10 × 10-second holds, " +
+            "for the forward head and rounded upper back behind a \"neck hump\" — a set of nods on other days is a bonus. " +
+            "Still two strength days, not three; pull-up (or row) up to 3 sets in Phase 2.",
+        "Exercise improved the head-to-neck angle in meta-analyses (Sheikhhoseini 2018; Xing 2026, moderate " +
+            "certainty) and the upper-back curve, strengthening more than stretching (González-Gálvez 2019); the chin " +
+            "nod is the deep-neck-flexor exercise from Suvarnnato 2019. Trials used longer, often more frequent " +
+            "sessions; sets, reps and holds here are app defaults. For the same weekly sets, more days add no strength " +
+            "(Grgic 2018) or muscle (Schoenfeld 2019); running alongside doesn't blunt either (Schumann 2022).",
+        "Weak to moderate",
+    ),
 )
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -227,6 +241,10 @@ fun WhatsNewDialog(onDismiss: () -> Unit, onOpenAmendments: () -> Unit) {
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 listOf(
+                    "🧍 New on both abs days, about 4 minutes: prone Y raise and chin nod, for the forward head and rounded " +
+                        "upper back behind a \"neck hump\". Chin nods are fine daily too. Two strength days a week is " +
+                        "enough — weekly sets matter, not days — so instead of a third day, pull-ups (or rows) go up to 3 " +
+                        "sets. From Feb 8, one strength day keeps what you built while the long runs peak.",
                     "🦶 Injury mode is on from Dec 14 for your left foot: no running. Run days are cross-training " +
                         "(bike, pool running or swimming) of about the same time, only if it's pain-free; strength stays " +
                         "without calf raises or hops. Check in each morning — after 5 pain-free days in a row, a walk-run " +
