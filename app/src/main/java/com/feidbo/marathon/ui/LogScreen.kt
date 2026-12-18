@@ -5,10 +5,13 @@ import android.content.pm.PackageManager
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -29,6 +32,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.KeyboardArrowUp
+import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Circle
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -477,12 +482,15 @@ private fun ExerciseEditor(
     val targetRir = strengthSession(day.strength)?.targetRir ?: 2
     val allDone = e.sets.all { it.done }
     val perSide = ex.perSideFor(e.bodyweight)
+    // Full instructions open right here, since this is the screen that's up during a session (your request, Dec 2026).
+    var howTo by rememberSaveable(ex.id) { mutableStateOf(false) }
     Column(Modifier.padding(top = 16.dp)) {
         HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
         Spacer(Modifier.height(10.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
             ExerciseIllustration(if (e.bodyweight && ex.id == Exercises.singleLegRdl.id) SLIDING_LEG_CURL else ex.id,
-                Modifier.size(48.dp), animate = false)
+                Modifier.size(48.dp).clip(RoundedCornerShape(8.dp)).clickable(onClickLabel = "How to do it") { howTo = !howTo },
+                animate = false)
             Spacer(Modifier.width(8.dp))
             Column(Modifier.weight(1f)) {
                 Text(
@@ -499,6 +507,13 @@ private fun ExerciseEditor(
             }
             TextButton(onClick = { e.skipped = !e.skipped; onChange() }) { Text(if (e.skipped) "Undo skip" else "Skip") }
         }
+        TextButton(onClick = { howTo = !howTo }, contentPadding = PaddingValues(horizontal = 4.dp)) {
+            Icon(if (howTo) Icons.Filled.KeyboardArrowUp else Icons.Outlined.Info, contentDescription = null,
+                modifier = Modifier.size(18.dp))
+            Spacer(Modifier.width(6.dp))
+            Text(if (howTo) "Hide how-to" else "How to do it")
+        }
+        AnimatedVisibility(howTo) { ExerciseHowTo(ex, e.bodyweight) }
         if (ex.retired) {
             Text("No longer in your routine. Kept so your history stays complete.",
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -509,7 +524,7 @@ private fun ExerciseEditor(
                 FilterChip(selected = !e.bodyweight, onClick = { e.bodyweight = false; onChange() }, label = { Text("Dumbbells") })
                 FilterChip(selected = e.bodyweight, onClick = { e.bodyweight = true; onChange() }, label = { Text("Bodyweight") })
             }
-            if (e.bodyweight) {
+            if (e.bodyweight && !howTo) {
                 ex.bodyweightSteps.forEach {
                     Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }

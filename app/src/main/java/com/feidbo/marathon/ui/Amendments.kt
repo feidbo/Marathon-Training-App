@@ -25,7 +25,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
 /** Bump when there's a new "What's new" note to show once after updating. */
-const val WHATS_NEW_VERSION = 20
+const val WHATS_NEW_VERSION = 21
 
 /** One change from the original plan document, with what it rests on (docs/decisions.md, docs/evidence/). */
 private class Amendment(val title: String, val was: String, val now: String, val evidence: String, val strength: String)
@@ -241,6 +241,9 @@ fun WhatsNewDialog(onDismiss: () -> Unit, onOpenAmendments: () -> Unit) {
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 listOf(
+                    "ℹ️ While you log strength, tap \"How to do it\" under any exercise (or its little picture) for the " +
+                        "moving illustration, steps, form cues and why it's in your plan — no need to leave the log. " +
+                        "The chin nod and Y raise pictures are redrawn so you can see the movement.",
                     "🧍 New on both abs days, about 4 minutes: prone Y raise and chin nod, for the forward head and rounded " +
                         "upper back behind a \"neck hump\". Chin nods are fine daily too. Two strength days a week is " +
                         "enough — weekly sets matter, not days — so instead of a third day, pull-ups (or rows) go up to 3 " +

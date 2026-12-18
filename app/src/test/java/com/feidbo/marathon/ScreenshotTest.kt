@@ -33,6 +33,7 @@ import com.feidbo.marathon.ui.theme.MarathonTheme
 import com.feidbo.marathon.widget.TodayWidget
 import org.junit.Rule
 import org.junit.Test
+import androidx.compose.foundation.layout.padding
 import java.time.LocalDate
 
 /**
@@ -173,7 +174,22 @@ class ScreenshotTest {
         }
     }
 
-@Test fun foodRecipes() = food(com.feidbo.marathon.ui.FoodTab.RECIPES, 3400)
+@Test fun exerciseHowToInTheLog() {
+        // The panel that opens under an exercise in the strength log ("How to do it").
+        paparazzi.unsafeUpdateConfig(DeviceConfig.PIXEL_5.copy(screenHeight = 3600, softButtons = false))
+        paparazzi.snapshot {
+            MarathonTheme {
+                Box(Modifier.background(androidx.compose.material3.MaterialTheme.colorScheme.background)) {
+                    androidx.compose.foundation.layout.Column(Modifier.padding(androidx.compose.ui.unit.Dp(16f))) {
+                        com.feidbo.marathon.ui.ExerciseHowTo(com.feidbo.marathon.core.Exercises.chinNod, bodyweight = false)
+                        com.feidbo.marathon.ui.ExerciseHowTo(com.feidbo.marathon.core.Exercises.proneYRaise, bodyweight = false)
+                    }
+                }
+            }
+        }
+    }
+
+    @Test fun foodRecipes() = food(com.feidbo.marathon.ui.FoodTab.RECIPES, 3400)
 
     @Test fun foodShop() = food(com.feidbo.marathon.ui.FoodTab.SHOP, 7200)
 

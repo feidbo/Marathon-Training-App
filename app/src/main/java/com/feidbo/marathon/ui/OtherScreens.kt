@@ -149,12 +149,7 @@ fun ExerciseScreen(state: UiState, exerciseId: String, dayIndex: Int, onBack: ()
             }
             SectionCard {
                 Text("How to do it", style = MaterialTheme.typography.titleMedium)
-                ex.steps.forEachIndexed { i, s ->
-                    Row(Modifier.padding(top = 6.dp)) {
-                        Text("${i + 1}.", fontWeight = FontWeight.Bold, modifier = Modifier.width(24.dp))
-                        Text(s, style = MaterialTheme.typography.bodyMedium)
-                    }
-                }
+                HowToSteps(ex.steps)
             }
             if (ex.bodyweightName != null && !ex.retired) {
                 SectionCard {
@@ -177,11 +172,7 @@ fun ExerciseScreen(state: UiState, exerciseId: String, dayIndex: Int, onBack: ()
             }
             SectionCard {
                 Text("Form cues", style = MaterialTheme.typography.titleMedium)
-                ex.cues.forEach { Text("✓ $it", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 4.dp)) }
-                if (ex.inverted) {
-                    Text("Remember: on this machine, LESS counterweight = harder. Progress by lowering it.",
-                        style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 8.dp))
-                }
+                FormCues(ex)
             }
             if (ex.why.isNotEmpty()) {
                 SectionCard {
