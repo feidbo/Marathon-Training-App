@@ -184,6 +184,12 @@ fun strengthFeedback(
 
     val minReps = sets.minOf { it.reps }
     val maxReps = sets.maxOf { it.reps }
+    if (ex.controlWork) {
+        return listOf(
+            if (sets.size >= rx.sets && minReps >= rx.reps) Tip(TipLevel.GREAT, "Done. Slow and controlled is the whole point here.")
+            else Tip(TipLevel.INFO, "Logged. Build up to ${rx.doseShown()} over the next sessions — keep it pain-free."),
+        )
+    }
     val heavier = if (ex.inverted) "less counterweight" else "more weight"
     val lighter = if (ex.inverted) "more counterweight" else "less weight"
 

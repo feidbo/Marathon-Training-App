@@ -123,6 +123,24 @@ object Plan {
         return out
     }
 
+    /**
+     * Changing the days you can't train only changes the plan from today on. Automatic swaps already behind you
+     * become fixed swaps, and past days the new rules would block are marked free, so a past day never turns into a
+     * missed workout (or a logged workout into a rest day) after the fact. Returns the new settings and swaps.
+     */
+    fun keepPastSwaps(old: Settings, new: Settings, swaps: Set<Int>, moves: Map<Int, Int>, todayIndex: Int): Pair<Settings, Set<Int>> {
+        if (old.blockedDays == new.blockedDays) return new to swaps
+        // A swap trades day i with day i + 1; only pairs fully in the past are fixed.
+        val kept = swaps + blockedSwaps(old, swaps, moves).filter { it + 1 < todayIndex }
+        var settings = new
+        repeat(10) {
+            val added = blockedSwaps(settings, kept, moves).filter { it + 1 < todayIndex }
+            if (added.isEmpty()) return settings to kept
+            settings = settings.copy(freeDays = settings.freeDays + added)
+        }
+        return settings to kept
+    }
+
     /** Your swaps plus the automatic ones for days you can't train. */
     fun effectiveSwaps(settings: Settings, swaps: Set<Int>, moves: Map<Int, Int>): Set<Int> =
         swaps + blockedSwaps(settings, swaps, moves)

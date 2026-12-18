@@ -84,15 +84,16 @@ fun SectionCard(
 }
 
 @Composable
-fun Pill(text: String, container: Color, content: Color, modifier: Modifier = Modifier) {
+fun Pill(text: String, container: Color, content: Color, modifier: Modifier = Modifier, wrap: Boolean = false) {
     Box(
         modifier
-            .clip(RoundedCornerShape(50))
+            .clip(if (wrap) RoundedCornerShape(14.dp) else RoundedCornerShape(50))
             .background(container)
             .padding(horizontal = 10.dp, vertical = 4.dp),
     ) {
+        // [wrap]: may take a second line at large text sizes rather than being cut off.
         Text(text, color = content, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold,
-            maxLines = 1, softWrap = false)
+            maxLines = if (wrap) 2 else 1, softWrap = wrap)
     }
 }
 

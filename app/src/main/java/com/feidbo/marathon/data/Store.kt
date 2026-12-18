@@ -89,9 +89,21 @@ data class DraftExercise(
 )
 data class DraftSet(val weight: String, val reps: String, val done: Boolean)
 
-class Store(context: Context) {
-    private val file = File(context.filesDir, "training.json")
-    private val draftFile = File(context.filesDir, "strength_draft.json")
+/**
+ * Reads and writes the save file in [dir] (the app's private files folder on the phone).
+ *
+ * Saving never leaves you without a readable copy: the new file is written beside the old one, flushed to
+ * storage, and only then swapped in, and the last good file is kept as `training.prev.json`. If the main file
+ * can't be read, loading falls back to the unfinished new file and then to that previous copy, and every
+ * unreadable file is kept under its own name (never overwritten) so nothing is thrown away.
+ */
+class Store(private val dir: File) {
+    constructor(context: Context) : this(context.filesDir)
+
+    private val file = File(dir, "training.json")
+    private val tmpFile = File(dir, "training.json.tmp")
+    private val prevFile = File(dir, "training.prev.json")
+    private val draftFile = File(dir, "strength_draft.json")
 
     fun loadDraft(): StrengthDraft? = try {
         if (!draftFile.exists()) null else JSONObject(draftFile.readText()).let { o ->
@@ -129,27 +141,63 @@ class Store(context: Context) {
                 })
             }
         })
-        val tmp = File(draftFile.parentFile, "strength_draft.json.tmp")
-        tmp.writeText(o.toString())
-        tmp.renameTo(draftFile)
+        writeSafely(File(dir, "strength_draft.json.tmp"), draftFile, o.toString())
     }
 
     fun clearDraft() {
         draftFile.delete()
     }
 
-    fun load(): AppData = try {
-        if (file.exists()) decode(JSONObject(file.readText())) else AppData()
-    } catch (e: Exception) {
-        // Keep a copy of anything we couldn't read rather than silently losing it.
-        file.copyTo(File(file.parentFile, "training.corrupt.json"), overwrite = true)
-        AppData()
+    /** Your saved data: the main file, else an unfinished save, else the previous good copy, else a fresh start. */
+    fun load(): AppData {
+        for (f in listOf(file, tmpFile, prevFile)) {
+            if (!f.exists()) continue
+            try {
+                return decode(JSONObject(f.readText())).also { mainIsGood = f == file }
+            } catch (e: Exception) {
+                keepUnreadable(f)
+            }
+        }
+        return AppData()
     }
 
     fun save(data: AppData) {
-        val tmp = File(file.parentFile, "training.json.tmp")
-        tmp.writeText(encode(data).toString())
-        tmp.renameTo(file)
+        val text = encode(data).toString()
+        // Keep the current file as the previous copy, but only if it is readable: a damaged file must never
+        // replace a good backup.
+        if (file.exists() && (mainIsGood || readable(file))) {
+            try { file.copyTo(prevFile, overwrite = true) } catch (_: Exception) {}
+        }
+        writeSafely(tmpFile, file, text)
+        mainIsGood = true
+    }
+
+    /** True once this Store has read or written the main file successfully, so it needn't be checked again. */
+    private var mainIsGood = false
+
+    private fun readable(f: File) = try { decode(JSONObject(f.readText())); true } catch (_: Exception) { false }
+
+    /** Copy an unreadable file aside under a name taken from its contents, so no copy overwrites another. */
+    private fun keepUnreadable(f: File) {
+        try {
+            val bytes = f.readBytes()
+            val crc = java.util.zip.CRC32().apply { update(bytes) }.value
+            val copy = File(dir, "training.corrupt-%08x.json".format(crc))
+            if (!copy.exists()) copy.writeBytes(bytes)
+        } catch (_: Exception) {}
+    }
+
+    /** Write [text] to [tmp], flush it to storage, then swap it in for [target] in one step. */
+    private fun writeSafely(tmp: File, target: File, text: String) {
+        java.io.FileOutputStream(tmp).use { out ->
+            out.write(text.toByteArray(Charsets.UTF_8))
+            out.flush()
+            out.fd.sync()
+        }
+        if (!tmp.renameTo(target)) {
+            tmp.copyTo(target, overwrite = true)
+            tmp.delete()
+        }
     }
 
     companion object Codec {

@@ -27,7 +27,10 @@ class InjuryTest {
         assertEquals(StrengthKind.PHASE2, mon.day.strength)               // strength stays
         assertTrue(mon.day.text.startsWith(InjuryMode.CROSS_PREFIX))
         assertTrue(mon.adjustments.any { it.kind == AdjustmentKind.INJURY })
-        assertEquals("Running paused", workoutTitle(mon.day))
+        // A strength day says so, rather than only "Running paused" (which read like a day off).
+        assertEquals("Strength · running paused", workoutTitle(mon.day))
+        val crossOnly = s.days.drop(dec14).first { it.day.text.startsWith(InjuryMode.CROSS_PREFIX) && !it.day.strength.isPlanned }
+        assertEquals("Running paused", workoutTitle(crossOnly.day))
         assertEquals(RunKind.NONE, s[dec14 + 2]!!.day.run)                // Wed hills: no running
         // Nothing before the injury changes, and no run is left anywhere after it while it's on.
         assertEquals(Plan.days[dec14 - 1].run, s[dec14 - 1]!!.day.run)

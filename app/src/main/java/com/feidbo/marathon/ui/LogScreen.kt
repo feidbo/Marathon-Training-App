@@ -66,6 +66,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
@@ -179,7 +180,8 @@ fun LogScreen(
     // The calf guidance can take over the calf raises and hold back the hops (docs/decisions.md §4).
     val calf = state.data.calf
     // Injury mode also holds back the standing calf raises and the hops.
-    val options = com.feidbo.marathon.core.InjuryMode.sessionOptions(calf, state.data.injuredOn(day.index))
+    val injured = state.data.injuredOn(day.index)
+    val options = com.feidbo.marathon.core.InjuryMode.sessionOptions(calf, injured)
     val session = strengthSession(day.strength, options)
     // Exercises already logged for this day that today's routine doesn't list (e.g. machine lifts logged
     // before the dumbbell routine) stay editable, so saving never drops them.
@@ -308,7 +310,7 @@ fun LogScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Log: ${workoutTitle(day)}") },
+                title = { Text("Log: ${workoutTitle(day)}", maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 navigationIcon = { IconButton(onClick = ::leave) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") } },
             )
         },
@@ -395,11 +397,15 @@ fun LogScreen(
                                     .joinToString(". ") + ". Warm up first with a light set of split squats and single-leg RDLs.",
                             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
-                        if (options.skipCalfRaises) {
+                        if (injured) {
+                            Text("Injury mode: no standing calf raises or hops today. Do the rest only if the foot stays " +
+                                "pain-free, and skip any lift that hurts it.",
+                                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+                        } else if (options.skipCalfRaises) {
                             Text("Calf raises are left out today — your Calf card on the Today screen has your calf exercises.",
                                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
                         }
-                        if (!options.plyometrics && day.strength in setOf(StrengthKind.PHASE2, StrengthKind.PHASE3)) {
+                        if (!injured && !options.plyometrics && day.strength in setOf(StrengthKind.PHASE2, StrengthKind.PHASE3)) {
                             Text("Pogo hops join once your calf passes its hop test (Calf card).",
                                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
                         }
@@ -494,7 +500,7 @@ private fun ExerciseEditor(
             Spacer(Modifier.width(8.dp))
             Column(Modifier.weight(1f)) {
                 Text(
-                    "${if (allDone) "✅ " else ""}${ex.nameFor(e.bodyweight)} · ${rx.sets} × ${rx.repsShown(e.bodyweight, fail?.reps)}",
+                    "${if (allDone) "✅ " else ""}${ex.nameFor(e.bodyweight)} · ${rx.doseShown(e.bodyweight, fail?.reps)}",
                     style = MaterialTheme.typography.titleMedium,
                 )
                 Text(
@@ -592,8 +598,9 @@ private fun ExerciseEditor(
                 }
             }
             Spacer(Modifier.height(6.dp))
-            // A failure set has nothing left in the tank by definition, so there's no effort question.
-            if (!rx.toFailure) {
+            // A failure set has nothing left in the tank by definition, so there's no effort question; nor for
+            // the gentle posture holds.
+            if (!rx.toFailure && !ex.controlWork) {
                 Text(
                     "Reps left in the tank on your last set (target about $targetRir):",
                     style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,

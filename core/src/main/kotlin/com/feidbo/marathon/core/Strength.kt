@@ -36,6 +36,8 @@ data class Exercise(
     val addWeightAt: Int? = null,
     /** What one side is called: "leg" for most, "arm" for the dumbbell row. */
     val sideWord: String = "leg",
+    /** Gentle control work (the posture pair): no "reps left in the tank" question and no load advice. */
+    val controlWork: Boolean = false,
 ) {
     fun repsText(reps: Int): String = if (perSide) "$reps/$sideWord" else "$reps"
     val usesWeight: Boolean get() = load != LoadType.BODYWEIGHT
@@ -53,6 +55,10 @@ data class Prescription(
     val exercise: Exercise, val sets: Int, val reps: Int, val repsLabel: String? = null, val toFailure: Boolean = false,
 ) {
     val repsShown: String get() = repsShown(bodyweight = false)
+
+    /** Sets and reps for a header, e.g. "3 × 8–10/leg"; a single set with its own wording shows just that ("10 × 10-s holds"). */
+    fun doseShown(bodyweight: Boolean = false, target: Int? = null): String =
+        if (sets == 1 && repsLabel != null && target == null) repsShown(bodyweight) else "$sets × ${repsShown(bodyweight, target)}"
     fun repsShown(bodyweight: Boolean, target: Int? = null): String =
         (target?.toString() ?: repsLabel ?: reps.toString()) +
             (if (exercise.perSideFor(bodyweight)) "/${exercise.sideWord}" else "") +
@@ -401,6 +407,7 @@ object Exercises {
             "strengthening looked more useful than stretching (González-Gálvez 2019). A spine-strengthening program " +
             "reduced kyphosis in a 6-month trial (Katzman 2017). This exercise, and 2 × 12 twice a week, are the app's " +
             "choice: the trials used longer sessions, mostly 2–3 times a week.",
+        controlWork = true,
     )
     val chinNod = Exercise(
         id = "chin_nod", name = "Chin nod (deep neck flexors)", block = "2e",
@@ -419,6 +426,7 @@ object Exercises {
             "certainty). This is the deep-neck-flexor exercise from a trial where it improved that angle in 6 weeks: sets " +
             "of 10 twice a week with a therapist, plus practice twice a day at home (Suvarnnato 2019). The 10-second hold " +
             "is an app default.",
+        controlWork = true,
     )
 
     // ---- Daily stretches (docs/decisions.md §3) --------------------------------------------------

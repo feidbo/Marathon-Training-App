@@ -2,6 +2,7 @@ package com.feidbo.marathon.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -45,6 +46,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
@@ -114,11 +116,11 @@ internal fun ShopPage(state: UiState, prep: PrepWeek, actions: FoodActions, week
             }
             val done = item.key in ticked
             Row(
-                Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).clickable { actions.onToggleShop(week, item.key) }
+                Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).toggleable(done, role = Role.Checkbox) { actions.onToggleShop(week, item.key) }
                     .padding(vertical = 6.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Icon(if (done) Icons.Filled.CheckCircle else Icons.Outlined.Circle, contentDescription = if (done) "Got it" else "Not yet",
+                Icon(if (done) Icons.Filled.CheckCircle else Icons.Outlined.Circle, contentDescription = null,
                     tint = if (done) StatusColors.done else MaterialTheme.colorScheme.outline, modifier = Modifier.size(24.dp))
                 Spacer(Modifier.width(10.dp))
                 Column(Modifier.weight(1f)) {
@@ -285,7 +287,7 @@ private fun CookDialog(b: PrepBatch, state: UiState, week: Int, actions: FoodAct
                             val scaled = line.amount?.let { unitAmount(it * b.batches, line.unit) }
                             Row(
                                 Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp))
-                                    .clickable { if (got) have.remove(key) else have.add(key) }.padding(vertical = 5.dp),
+                                    .toggleable(got, role = Role.Checkbox) { if (got) have.remove(key) else have.add(key) }.padding(vertical = 5.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 Icon(if (got) Icons.Filled.CheckCircle else Icons.Outlined.Circle, contentDescription = null,
@@ -314,7 +316,7 @@ private fun CookDialog(b: PrepBatch, state: UiState, week: Int, actions: FoodAct
                             val got = "top" in have
                             Row(
                                 Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp))
-                                    .clickable { if (got) have.remove("top") else have.add("top") }.padding(vertical = 5.dp),
+                                    .toggleable(got, role = Role.Checkbox) { if (got) have.remove("top") else have.add("top") }.padding(vertical = 5.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 Icon(if (got) Icons.Filled.CheckCircle else Icons.Outlined.Circle, contentDescription = null,
@@ -344,7 +346,7 @@ private fun CookDialog(b: PrepBatch, state: UiState, week: Int, actions: FoodAct
                             Row(
                                 Modifier.fillMaxWidth().padding(top = 6.dp).clip(RoundedCornerShape(12.dp))
                                     .background(if (done) StatusColors.done.copy(alpha = 0.08f) else Color.Transparent)
-                                    .clickable { if (done) steps.remove(key) else steps.add(key) }.padding(8.dp),
+                                    .toggleable(done, role = Role.Checkbox) { if (done) steps.remove(key) else steps.add(key) }.padding(8.dp),
                                 verticalAlignment = Alignment.Top,
                             ) {
                                 Text("${i + 1}", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Black,

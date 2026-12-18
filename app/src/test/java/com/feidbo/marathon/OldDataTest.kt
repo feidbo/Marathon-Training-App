@@ -93,6 +93,65 @@ class OldDataTest {
         assertEquals(d, again)
     }
 
+    private fun tempDir(): java.io.File = java.nio.file.Files.createTempDirectory("store").toFile()
+
+    @Test fun anOldFileOnDiskLoadsAndSurvivesASave() {
+        val dir = tempDir()
+        java.io.File(dir, "training.json").writeText(oldFile)
+        val store = Store(dir)
+        val d = store.load()
+        assertEquals(Store.decode(JSONObject(oldFile)), d)
+        store.save(d)
+        assertEquals(d, Store(dir).load())
+        // The file that was there before the save is kept as the previous copy.
+        assertEquals(d, Store.decode(JSONObject(java.io.File(dir, "training.prev.json").readText())))
+    }
+
+    @Test fun aDamagedSaveFileFallsBackToThePreviousCopy() {
+        val dir = tempDir()
+        val store = Store(dir)
+        val d = Store.decode(JSONObject(oldFile))
+        store.save(d)
+        store.save(d.copy(onboarded = true))
+        // Simulate the phone dying mid-write: the main file is cut short.
+        val main = java.io.File(dir, "training.json")
+        main.writeText(main.readText().take(40))
+        val back = Store(dir).load()
+        assertEquals(d.logs, back.logs)
+        assertTrue(back.onboarded)
+        // The damaged file is kept aside, not thrown away.
+        assertTrue(dir.listFiles()!!.any { it.name.startsWith("training.corrupt-") })
+    }
+
+    @Test fun aSaveAfterRecoveryNeverReplacesTheGoodBackupWithTheDamagedFile() {
+        val dir = tempDir()
+        val d = Store.decode(JSONObject(oldFile))
+        Store(dir).save(d)
+        Store(dir).save(d)
+        java.io.File(dir, "training.json").writeText("{\"logs\": [")
+        val store = Store(dir)
+        val back = store.load()
+        assertEquals(d, back)
+        store.save(back)
+        assertEquals(d, Store.decode(JSONObject(java.io.File(dir, "training.prev.json").readText())))
+        assertEquals(d, Store(dir).load())
+    }
+
+    @Test fun anUnfinishedSaveIsUsedWhenTheMainFileIsGone() {
+        val dir = tempDir()
+        java.io.File(dir, "training.json.tmp").writeText(oldFile)
+        assertEquals(Store.decode(JSONObject(oldFile)), Store(dir).load())
+    }
+
+    @Test fun twoDifferentDamagedFilesAreBothKept() {
+        val dir = tempDir()
+        java.io.File(dir, "training.json").writeText("{bad one")
+        Store(dir).load()
+        java.io.File(dir, "training.json").writeText("{bad two")
+        Store(dir).load()
+        assertEquals(2, dir.listFiles()!!.count { it.name.startsWith("training.corrupt-") })
+    }
+
     @Test fun newFieldsRoundTrip() {
         val d = Store.decode(JSONObject(oldFile))
         val withNew: AppData = d.copy(

@@ -25,7 +25,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
 /** Bump when there's a new "What's new" note to show once after updating. */
-const val WHATS_NEW_VERSION = 21
+const val WHATS_NEW_VERSION = 22
 
 /** One change from the original plan document, with what it rests on (docs/decisions.md, docs/evidence/). */
 private class Amendment(val title: String, val was: String, val now: String, val evidence: String, val strength: String)
@@ -241,6 +241,12 @@ fun WhatsNewDialog(onDismiss: () -> Unit, onOpenAmendments: () -> Unit) {
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 listOf(
+                    "🛟 Safer saving: each save is flushed to storage before it replaces the old file, the previous good " +
+                        "copy is kept, and if the file is ever damaged the app loads that copy instead of starting over. " +
+                        "Settings changes now save when you leave the tab, and changing the days you can't train no " +
+                        "longer reshuffles days already behind you. Injury-mode strength days read \"Strength · running " +
+                        "paused\", the chin nod and Y raise skip the reps-left question, and the week strip shows " +
+                        "cross-training days as done.",
                     "ℹ️ While you log strength, tap \"How to do it\" under any exercise (or its little picture) for the " +
                         "moving illustration, steps, form cues and why it's in your plan — no need to leave the log. " +
                         "The chin nod and Y raise pictures are redrawn so you can see the movement.",

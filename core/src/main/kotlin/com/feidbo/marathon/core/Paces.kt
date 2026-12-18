@@ -71,6 +71,10 @@ fun workoutTitle(day: PlannedDay): String = when {
     day.run == RunKind.MARATHON_PACE && day.text.contains("dress rehearsal", ignoreCase = true) -> "Dress rehearsal"
     day.run == RunKind.MARATHON_PACE && day.miles >= 12 -> "Long run, marathon-pace finish"
     day.run == RunKind.LONG && day.miles >= 20 -> "Peak long run"
+    day.run == RunKind.NONE && day.text.startsWith(InjuryMode.CROSS_PREFIX) && day.strength == StrengthKind.ABS ->
+        "Abs · running paused"
+    day.run == RunKind.NONE && day.text.startsWith(InjuryMode.CROSS_PREFIX) && day.strength.isPlanned ->
+        "Strength · running paused"
     day.run == RunKind.NONE && day.text.startsWith(InjuryMode.CROSS_PREFIX) -> "Running paused"
     day.run == RunKind.NONE && day.strength == StrengthKind.ABS -> "Abs day"
     day.run == RunKind.NONE && day.strength.isPlanned -> "Strength day"

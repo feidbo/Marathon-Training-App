@@ -34,9 +34,11 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -128,7 +130,7 @@ fun ExerciseScreen(state: UiState, exerciseId: String, dayIndex: Int, onBack: ()
             }
             if (rx != null) {
                 SectionCard(container = MaterialTheme.colorScheme.primaryContainer) {
-                    Text("Today: ${rx.sets} sets × ${rx.repsShown} reps", style = MaterialTheme.typography.titleLarge)
+                    Text("Today: ${rx.doseShown()}", style = MaterialTheme.typography.titleLarge)
                     strengthSession(day!!.strength)?.let {
                         Text(it.effort, style = MaterialTheme.typography.bodyMedium)
                         Text("Rest: ${it.rest}", style = MaterialTheme.typography.bodyMedium)
@@ -238,6 +240,25 @@ fun SettingsScreen(
     var pickDay by remember { mutableStateOf(java.time.DayOfWeek.TUESDAY) }
     var confirmReset by remember { mutableStateOf(false) }
 
+    // What the fields say now; values out of range keep what was saved before.
+    fun edited() = s.copy(
+        marathonPaceSec = minSecToSeconds(mpMin, mpSec)?.takeIf { it in 5 * 60..16 * 60 } ?: s.marathonPaceSec,
+        halfTimeSec = minSecToSeconds(hM, hS, hH)?.takeIf { it in 80 * 60..200 * 60 } ?: s.halfTimeSec,
+        preplanLongestMiles = longest.toDoubleOrNull()?.takeIf { it in 0.5..30.0 } ?: s.preplanLongestMiles,
+        // Blank clears the cap; out-of-range numbers keep the old value.
+        easyHrCap = if (hrCap.isBlank()) null else hrCap.toIntOrNull()?.takeIf { it in 90..210 } ?: s.easyHrCap,
+        yogaUrl = yoga.takeIf { it.startsWith("http") } ?: s.yogaUrl,
+        blockedDays = blocked,
+    )
+    // Leaving the tab without tapping Save keeps your changes too.
+    val editedLatest by rememberUpdatedState(::edited)
+    val onSaveLatest by rememberUpdatedState(onSave)
+    val savedLatest by rememberUpdatedState(s)
+    var saved by remember { mutableStateOf(false) }
+    DisposableEffect(Unit) {
+        onDispose { if (!saved) editedLatest().let { if (it != savedLatest) onSaveLatest(it) } }
+    }
+
     Scaffold(
         topBar = {
             TopAppBar(
@@ -339,21 +360,14 @@ fun SettingsScreen(
             }
             Button(
                 onClick = {
-                    onSave(
-                        s.copy(
-                            marathonPaceSec = minSecToSeconds(mpMin, mpSec)?.takeIf { it in 5 * 60..16 * 60 } ?: s.marathonPaceSec,
-                            halfTimeSec = minSecToSeconds(hM, hS, hH)?.takeIf { it in 80 * 60..200 * 60 } ?: s.halfTimeSec,
-                            preplanLongestMiles = longest.toDoubleOrNull()?.takeIf { it in 0.5..30.0 } ?: s.preplanLongestMiles,
-                            // Blank clears the cap; out-of-range numbers keep the old value.
-                            easyHrCap = if (hrCap.isBlank()) null else hrCap.toIntOrNull()?.takeIf { it in 90..210 } ?: s.easyHrCap,
-                            yogaUrl = yoga.takeIf { it.startsWith("http") } ?: s.yogaUrl,
-                            blockedDays = blocked,
-                        ),
-                    )
+                    saved = true
+                    onSave(edited())
                     onSaved()
                 },
                 modifier = Modifier.fillMaxWidth(),
             ) { Text("Save") }
+            Text("Changes also save when you leave this tab.", style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant)
 
             HorizontalDivider()
             SectionCard {
@@ -392,7 +406,7 @@ fun SettingsScreen(
             onDismissRequest = { confirmReset = false },
             title = { Text("Erase everything?") },
             text = { Text("All logs, XP and badges will be deleted. This can't be undone.") },
-            confirmButton = { TextButton(onClick = { confirmReset = false; onReset() }) { Text("Erase", color = MaterialTheme.colorScheme.error) } },
+            confirmButton = { TextButton(onClick = { confirmReset = false; saved = true; onReset() }) { Text("Erase", color = MaterialTheme.colorScheme.error) } },
             dismissButton = { TextButton(onClick = { confirmReset = false }) { Text("Cancel") } },
         )
     }

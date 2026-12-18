@@ -358,6 +358,9 @@ class ProgressionTest {
             val nod = s.items.first { it.exercise.id == "chin_nod" }
             assertEquals(2, y.sets); assertEquals(12, y.reps)
             assertEquals(1, nod.sets); assertEquals("10 × 10-s holds", nod.repsShown)
+            // Headers read "10 × 10-s holds" (not "1 × 10 × 10-s holds") and "2 × 12".
+            assertEquals("10 × 10-s holds", nod.doseShown()); assertEquals("2 × 12", y.doseShown())
+            assertTrue(y.exercise.controlWork && nod.exercise.controlWork)
             assertTrue(!y.toFailure && !nod.toFailure)
             // The pull-up machine stays last.
             if (k != StrengthKind.ABS) assertEquals("assisted_pull_up", ids.last())
@@ -1198,5 +1201,41 @@ class AvailabilityTest {
         val sched = Schedule(emptyMap(), settings, LocalDate.of(2026, 12, 10), Plan.days)
         assertFalse(sched.on(LocalDate.of(2027, 1, 14))!!.day.isTrainingDay)
         assertEquals(StrengthKind.PHASE2, sched.on(LocalDate.of(2027, 1, 15))!!.day.strength)
+    }
+
+    @Test fun postureHoldsGetNoLoadOrEffortAdvice() {
+        val nod = strengthSession(StrengthKind.PHASE2)!!.items.first { it.exercise.id == "chin_nod" }
+        val full = ExerciseLog("chin_nod", listOf(SetLog(0.0, 10)), bodyweight = true)
+        val tips = strengthFeedback(nod, full, null, StrengthKind.PHASE2)
+        assertEquals(listOf(TipLevel.GREAT), tips.map { it.level })
+        val short = ExerciseLog("chin_nod", listOf(SetLog(0.0, 6)), bodyweight = true)
+        val t2 = strengthFeedback(nod, short, null, StrengthKind.PHASE2)
+        assertEquals(TipLevel.INFO, t2.single().level)
+        assertTrue(t2.single().text.contains("10 × 10-s holds"))
+        assertFalse(t2.single().text.contains("heavy"))
+        // Every exercise outside the posture pair still gets the effort question.
+        assertTrue(Exercises.routine.filter { it.controlWork }.map { it.id }.toSet() == setOf("chin_nod", "prone_y_raise"))
+    }
+
+    @Test fun changingBlockedDaysLeavesThePastAlone() {
+        val today = Plan.indexOf(LocalDate.of(2027, 1, 20))
+        val old = Settings()
+        fun past(set: Set<Int>) = set.filter { it + 1 < today }.toSet()
+        fun future(set: Set<Int>) = set.filter { it >= today }.toSet()
+        val before = Plan.effectiveSwaps(old, emptySet(), emptyMap())
+        assertTrue("the default rules swapped some past days", past(before).isNotEmpty())
+        // Dropping every rule: past swaps stay, future ones go.
+        val (s1, w1) = Plan.keepPastSwaps(old, old.copy(blockedDays = emptySet()), emptySet(), emptyMap(), today)
+        val after1 = Plan.effectiveSwaps(s1, w1, emptyMap())
+        assertEquals(past(before), past(after1))
+        assertTrue(future(after1).isEmpty())
+        // Adding a rule (every 1st and 2nd Monday): nothing in the past moves, the future follows the new rules.
+        val more = old.copy(blockedDays = old.blockedDays + BlockedDay(1, java.time.DayOfWeek.MONDAY) + BlockedDay(2, java.time.DayOfWeek.MONDAY))
+        val (s2, w2) = Plan.keepPastSwaps(old, more, emptySet(), emptyMap(), today)
+        val after2 = Plan.effectiveSwaps(s2, w2, emptyMap())
+        assertEquals(past(before), past(after2))
+        assertEquals(future(Plan.effectiveSwaps(more, emptySet(), emptyMap())), future(after2))
+        // No change to the rules: nothing is touched.
+        assertEquals(old to setOf(3), Plan.keepPastSwaps(old, old, setOf(3), emptyMap(), today))
     }
 }

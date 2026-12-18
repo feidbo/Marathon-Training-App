@@ -477,7 +477,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun updateSettings(settings: Settings) {
-        update { it.copy(settings = settings) }
+        update { d ->
+            val (s, swaps) = Plan.keepPastSwaps(d.settings, settings, d.daySwaps, d.strengthMoves, Plan.indexOf(_state.value.today))
+            d.copy(settings = s, daySwaps = swaps)
+        }
     }
 
     fun finishOnboarding(preplanLongest: Double) {

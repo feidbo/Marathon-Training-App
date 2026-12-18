@@ -51,6 +51,9 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -233,7 +236,7 @@ private fun Header(state: UiState, onOpenProgress: () -> Unit) {
                 )
                 Pill(
                     if (toRace > 0) "🦆 ${toRace}d to Eugene" else if (toRace == 0L) "🏁 RACE DAY" else "🏅 Done",
-                    MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.colorScheme.onSurfaceVariant,
+                    MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.colorScheme.onSurfaceVariant, wrap = true,
                 )
             }
         }
@@ -432,7 +435,7 @@ private fun DayContent(
                             )
                         }
                     }
-                    Text("${rx.sets} × ${rx.repsShown}", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+                    Text(rx.doseShown(), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
                 }
             }
         }
@@ -766,27 +769,58 @@ private fun LoggedCard(state: UiState, sd: ScheduledDay, onEdit: (Int) -> Unit, 
 private fun WeekStrip(state: UiState, date: LocalDate, onDateChange: (LocalDate) -> Unit) {
     val week = state.schedule.on(date)?.original?.week ?: return
     val days = state.schedule.days.filter { it.original.week == week }
+    val recovery = state.data.recoveryDays
     SectionCard {
         val planned = days.sumOf { it.day.miles }
         val ran = days.sumOf { state.logs[it.index]?.run?.distance ?: 0.0 }
-        Text("This week: ${formatMiles(ran)} of ${formatMiles(planned)} mi", style = MaterialTheme.typography.titleSmall)
+        val crossDone = days.count { it.index in recovery }
+        Text(
+            // Injury mode plans no miles, so count the cross-training and walk-run days instead of "0 of 0 mi".
+            if (planned == 0.0 && days.any { sd -> sd.adjustments.any { it.kind == AdjustmentKind.INJURY } })
+                "This week: $crossDone cross-training or walk-run day${if (crossDone == 1) "" else "s"} done" +
+                    (if (ran > 0) " · ${formatMiles(ran)} mi" else "")
+            else "This week: ${formatMiles(ran)} of ${formatMiles(planned)} mi",
+            style = MaterialTheme.typography.titleSmall,
+        )
         Spacer(Modifier.height(8.dp))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             days.forEach { d ->
                 val log = state.logs[d.index]
+                val recovered = d.index in recovery
                 val color = when {
                     log?.status == DayStatus.DONE -> StatusColors.done
                     log?.status == DayStatus.PARTIAL -> StatusColors.partial
                     log?.status == DayStatus.MISSED -> StatusColors.missed
+                    recovered -> StatusColors.done.copy(alpha = 0.7f)
                     !d.day.isTrainingDay && d.index in state.data.stretchDays -> StatusColors.done.copy(alpha = 0.5f)
                     else -> MaterialTheme.colorScheme.surfaceVariant
                 }
+                val plannedText = when {
+                    d.day.run.isRun -> "${formatMiles(d.day.miles)} miles"
+                    d.day.strength.isPlanned -> "strength"
+                    d.adjustments.any { it.kind == AdjustmentKind.INJURY } && d.original.run.isRun -> "cross-training"
+                    else -> "rest"
+                }
+                val statusText = when {
+                    log?.status == DayStatus.DONE -> "done"
+                    log?.status == DayStatus.PARTIAL -> "partly done"
+                    log?.status == DayStatus.MISSED -> "missed"
+                    recovered -> "cross-training done"
+                    d.date > state.today -> "coming up"
+                    d.day.isTrainingDay -> "not logged"
+                    else -> ""
+                }
+                val dayName = d.date.dayOfWeek.getDisplayName(java.time.format.TextStyle.FULL, java.util.Locale.US)
                 Column(
                     Modifier
                         .clip(RoundedCornerShape(12.dp))
                         .clickable { onDateChange(d.date) }
                         .background(if (d.date == date) MaterialTheme.colorScheme.primaryContainer else Color.Transparent)
-                        .padding(horizontal = 6.dp, vertical = 6.dp),
+                        .padding(horizontal = 6.dp, vertical = 6.dp)
+                        .semantics(mergeDescendants = true) {
+                            contentDescription = listOf(dayName, plannedText, statusText).filter { it.isNotEmpty() }.joinToString(", ")
+                            if (d.date == date) selected = true
+                        },
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     Text(d.date.dayOfWeek.name.take(1), style = MaterialTheme.typography.labelMedium)
@@ -796,9 +830,9 @@ private fun WeekStrip(state: UiState, date: LocalDate, onDateChange: (LocalDate)
                         contentAlignment = Alignment.Center,
                     ) {
                         Text(
-                            if (d.day.run.isRun) formatMiles(d.day.miles) else if (d.day.strength.isPlanned) "🏋" else "·",
+                            if (d.day.run.isRun) formatMiles(d.day.miles) else if (d.day.strength.isPlanned) "🏋" else if (recovered) "✓" else "·",
                             style = MaterialTheme.typography.labelSmall,
-                            color = if (log?.status == DayStatus.DONE) Color.White else MaterialTheme.colorScheme.onSurface,
+                            color = if (log?.status == DayStatus.DONE || recovered) Color.White else MaterialTheme.colorScheme.onSurface,
                         )
                     }
                 }
