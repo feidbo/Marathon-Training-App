@@ -124,6 +124,8 @@ fun TodayScreen(
     onMoveStrength: (Int, Boolean) -> Unit = { _, _ -> },
     onSwapDay: (Int, Boolean) -> Unit = { _, _ -> },
     injuryActions: InjuryActions = InjuryActions.NONE,
+    onWeighIn: (Int, Double) -> Unit = { _, _ -> },
+    onClearWeighIn: (Int) -> Unit = {},
 ) {
     val sd = state.schedule.on(date)
     val today = state.today
@@ -187,6 +189,11 @@ fun TodayScreen(
                 }
                 DayContent(state, sd, onLog, onMissed, onOpenExercise, onToggleStretch, onUndo, onStretchDone, calfActions, onMoveStrength, onSwapDay)
                 if (state.data.activeInjury == null && sd.date == today) InjuryOffRow(injuryActions)
+                // Lean-out (Dec 19 2026): from that day on, for today and days already past.
+                if (sd.date <= today && sd.date >= com.feidbo.marathon.core.LeanOut.START) {
+                    LeanOutCard(sd.day, state.data.weighIns, state.settings.leanGoalLb, state.data.injuredOn(sd.index),
+                        onWeighIn, onClearWeighIn)
+                }
             }
         }
 
@@ -370,7 +377,7 @@ private fun DayContent(
     }
 
     val injured = state.data.injuredOn(day.index)
-    val options = InjuryMode.sessionOptions(calf, injured)
+    val options = InjuryMode.sessionOptions(calf, injured, day.date)
     strengthSession(day.strength, options)?.let { session ->
         SectionCard {
             Row(verticalAlignment = Alignment.CenterVertically) {

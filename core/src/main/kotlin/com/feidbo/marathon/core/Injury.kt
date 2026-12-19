@@ -251,9 +251,10 @@ object InjuryMode {
      * Strength while injured: no standing calf raises and no hops, the moves that load the front of the foot most.
      * Everything else stays, only if it's pain-free.
      */
-    fun sessionOptions(calf: CalfStatus, injured: Boolean) = SessionOptions(
+    fun sessionOptions(calf: CalfStatus, injured: Boolean, date: java.time.LocalDate? = null) = SessionOptions(
         skipCalfRaises = injured || CalfGuide.skipRoutineCalfRaises(calf),
         plyometrics = !injured && CalfGuide.plyometricsAllowed(calf),
+        absSets = date?.let(::abSetsOn) ?: ABS_SETS,
     )
 
     /** Plain-text summary of one check-in, for lists and the progress report. */

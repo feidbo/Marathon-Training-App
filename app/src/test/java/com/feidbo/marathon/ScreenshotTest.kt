@@ -189,6 +189,26 @@ class ScreenshotTest {
         }
     }
 
+    @Test fun leanOutCard() {
+        // Two weeks of morning weigh-ins at about 1% a week, a goal set, injury mode on; and the empty state.
+        paparazzi.unsafeUpdateConfig(DeviceConfig.PIXEL_5.copy(screenHeight = 2600, softButtons = false))
+        val today = com.feidbo.marathon.core.Plan.dayOn(java.time.LocalDate.of(2027, 1, 2))!!
+        val w = (0..13).map { com.feidbo.marathon.core.WeighIn(today.index - 13 + it, 177.0 - it * 0.25) }
+        paparazzi.snapshot {
+            MarathonTheme {
+                Box(Modifier.background(androidx.compose.material3.MaterialTheme.colorScheme.background)) {
+                    androidx.compose.foundation.layout.Column(
+                        Modifier.padding(androidx.compose.ui.unit.Dp(16f)),
+                        verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(androidx.compose.ui.unit.Dp(12f)),
+                    ) {
+                        com.feidbo.marathon.ui.LeanOutCard(today, w, 159.0, injured = true, onWeighIn = { _, _ -> }, onClearWeighIn = {})
+                        com.feidbo.marathon.ui.LeanOutCard(today, emptyList(), null, injured = false, onWeighIn = { _, _ -> }, onClearWeighIn = {})
+                    }
+                }
+            }
+        }
+    }
+
     @Test fun foodRecipes() = food(com.feidbo.marathon.ui.FoodTab.RECIPES, 3400)
 
     @Test fun foodShop() = food(com.feidbo.marathon.ui.FoodTab.SHOP, 7200)

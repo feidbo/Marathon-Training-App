@@ -105,3 +105,12 @@ runners. ABS = abstract read; FT = full text read.
 ### Verdict on your system
 - Nothing found says it is harmful. No study tested this exact program (three sets, last to failure, next week's
   reps from the failure set) for abs or calves.
+
+## More ab volume for the six-pack goal (added Dec 19 2026)
+- From Dec 21 2026: weighted crunch 4 sets and Roman chair leg raise 4 sets per ab session, twice a week = 16 direct
+  ab sets a week (was 12), last set of each to failure. Basis: more weekly sets give more hypertrophy, with
+  diminishing returns (A14, Pelland 2026); frequency barely matters for the same sets (A13), so the sets go into the
+  existing two sessions rather than a third day. Proximity to failure: A10. *The number 4 is the app's pick; no
+  trial has tested an ab program for growth (see "Not found").*
+- Days before Dec 21 keep the 3 sets they were planned with, so history is unchanged.
+- Visibility still depends mostly on body fat (A1): see the lean-out section of nutrition.md.

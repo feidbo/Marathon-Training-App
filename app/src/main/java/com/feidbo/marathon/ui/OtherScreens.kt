@@ -236,6 +236,7 @@ fun SettingsScreen(
     var longest by remember { mutableStateOf(formatMiles(s.preplanLongestMiles)) }
     var hrCap by remember { mutableStateOf(s.easyHrCap?.toString() ?: "") }
     var yoga by remember { mutableStateOf(s.yogaUrl) }
+    var leanGoal by remember { mutableStateOf(s.leanGoalLb?.let(::formatMiles) ?: "") }
     var blocked by remember { mutableStateOf(s.blockedDays) }
     var pickDay by remember { mutableStateOf(java.time.DayOfWeek.TUESDAY) }
     var confirmReset by remember { mutableStateOf(false) }
@@ -249,6 +250,8 @@ fun SettingsScreen(
         easyHrCap = if (hrCap.isBlank()) null else hrCap.toIntOrNull()?.takeIf { it in 90..210 } ?: s.easyHrCap,
         yogaUrl = yoga.takeIf { it.startsWith("http") } ?: s.yogaUrl,
         blockedDays = blocked,
+        // Blank clears the goal; out-of-range numbers keep the old one.
+        leanGoalLb = if (leanGoal.isBlank()) null else leanGoal.toDoubleOrNull()?.takeIf { it in 90.0..400.0 } ?: s.leanGoalLb,
     )
     // Leaving the tab without tapping Save keeps your changes too.
     val editedLatest by rememberUpdatedState(::edited)
@@ -344,6 +347,17 @@ fun SettingsScreen(
                         )
                     }
                 }
+            }
+            SectionCard {
+                Text("Lean-out goal weight", style = MaterialTheme.typography.titleMedium)
+                Text(
+                    "The Today screen aims for 1% of your weight a week until your 7-day average reaches this, then " +
+                        "tells you to hold steady. Leave blank for no goal. Scale body-fat readings are rough, so " +
+                        "also judge by the mirror and your waist.",
+                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Spacer(Modifier.height(8.dp))
+                NumberField(leanGoal, { if (it.length <= 5) leanGoal = it }, "Goal weight", Modifier.fillMaxWidth(), suffix = "lb")
             }
             SectionCard {
                 Text("Yoga video", style = MaterialTheme.typography.titleMedium)

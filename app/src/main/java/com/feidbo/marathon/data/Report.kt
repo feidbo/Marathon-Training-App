@@ -167,6 +167,11 @@ fun progressReport(data: AppData, schedule: Schedule, progress: Progress, today:
         appendLine("- Weigh-ins: " + data.weighIns.sortedBy { it.dayIndex }.joinToString(", ") {
             "${dayFmt.format(Plan.days[it.dayIndex].date)} ${formatMiles(it.lb)} lb"
         })
+        com.feidbo.marathon.core.LeanOut.trend(data.weighIns, Plan.indexOf(today))?.let { t ->
+            appendLine("- Lean-out (target 1%/week): 7-day average ${com.feidbo.marathon.core.fmt("%.1f", t.avgLb)} lb" +
+                (t.ratePct?.let { r -> ", " + com.feidbo.marathon.core.fmt("%.1f", r) + "% a week" } ?: "") +
+                (data.settings.leanGoalLb?.let { g -> ", goal ${formatMiles(g)} lb" } ?: ""))
+        }
     }
     appendLine()
 

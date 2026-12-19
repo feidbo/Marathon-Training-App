@@ -129,3 +129,49 @@ dietitian/nutritionist for a personalized nutrition plan").
   deficit slows calf-strain recovery.
 - No sourced activity factor for daily living outside training: the plan's multiplier (resting rate × 1.4)
   is an assumption, to be corrected from the weekly weigh-in.
+
+## Lean-out for a visible six-pack (added Dec 19 2026)
+
+Your goal (Dec 19 2026): a "shredded" six-pack by February or as early as possible, equal with a healthy
+marathon. Your Garmin scale on Dec 18: 175.3 lb, 18.6% body fat. All PMIDs below were checked on PubMed
+(eutils) the same day. ABS = abstract read.
+
+### L1. Hector AJ, Phillips SM. Int J Sport Nutr Exerc Metab 2018;28:170–177 (PMID 29182451) — ABS (review)
+- Same as N3: "1.6-2.4 g protein/kg/day"; "the severity of the caloric deficit and type and intensity of training
+  performed by the athlete will influence at what end of this range athletes choose to be." The app uses 2.2 g/kg
+  (its pick from the upper part, because the deficit is at the top rate).
+
+### L2. Wycherley TP, et al. Am J Clin Nutr 2012;96:1281–1298 (PMID 23097268) — ABS (meta-analysis, 24 RCTs, 1063 adults)
+- Energy-restricted high-protein vs standard-protein diets, same calories: fat mass −0.87 kg (CI −1.26 to −0.48)
+  and fat-free mass loss reduced by 0.43 kg (CI 0.09 to 0.78). "modest benefits". Not athletes.
+
+### L3. Hudson JL, et al. Adv Nutr 2020;11:548–558 (PMID 31794597) — ABS (meta-analysis, 18 RCTs)
+- Protein above the RDA "attenuated lean mass loss after ER [energy restriction]" by 0.36 kg (CI 0.06 to 0.67).
+
+### L4. Nedeltcheva AV, et al. Ann Intern Med 2010;153:435–441 (PMID 20921542) — ABS (crossover, 10 adults, 14 days)
+- Same moderate calorie restriction with 8.5 vs 5.5 h in bed: short sleep "decreased the proportion of weight lost
+  as fat by 55%" and "increased the loss of fat-free body mass by 60%". Small and short; overweight, not athletes.
+
+### L5. Bone while losing weight (relevant to the Dec 14 foot injury)
+- Kraus E, et al. Br J Sports Med 2019;53:237–242 (PMID 30580252) — ABS: 156 male collegiate runners; a cumulative
+  risk score including low energy availability predicted bone stress injuries (each point +37% risk).
+- Haines MS, et al. J Clin Endocrinol Metab 2023;108:e1063 (PMID 37079740) — ABS: male runners with lower energy
+  availability had weaker tibial bone than non-athletes; "may increase bone stress injury risk". Cross-sectional.
+- Murphy C, et al. Nutrients 2021;13:802 (PMID 33671093) — ABS: 7 men, 5 days at 15 kcal/kg fat-free mass shifted
+  bone turnover toward resorption; a high-protein diet did not prevent it. Pilot; a far bigger deficit than 1%/week.
+
+### L6. Home scale body fat is rough for one person
+- Bosy-Westphal A, et al. Obes Facts 2008;1:319–324 (PMID 20054195) — ABS: foot-to-foot impedance scales vs DXA/MRI,
+  individual limits of agreement as wide as −14.5 to +8.6 %fat; fine for group averages.
+- Nana A, et al. Obes Res Clin Pract 2022;16:37–43 (PMID 35094958) — ABS: 929 adults; a foot-to-foot scale's %fat
+  vs DXA had RMSE 5.6 points in men.
+
+### What the app does with this
+- Rate: 1% of body weight a week (your choice after seeing T1/N2 and L5; 0.7% was the app's suggestion while the
+  foot heals). Trend = average of the last 7 days' weigh-ins vs the 7 days before (at least 3 in each). On track
+  within ±0.25 points; outside it, eat about 200 kcal a day less or more. *The band, the 200 kcal step and the
+  3-weigh-in minimum are app defaults, not from a study.*
+- No deficit in the taper or on the half-marathon and race days (unchanged rule from Nov 16).
+- Stops at the goal weight you set in Settings; the app doesn't pick a body-fat target, because no study gives the
+  body fat at which abs show (see "Not found" above) and scale body fat is rough (L6).
+- Not used: fat burners, fasted cardio (T3: no difference), meal timing tricks (T1), spot-reduction claims (abs A1).

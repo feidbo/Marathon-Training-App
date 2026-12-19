@@ -134,6 +134,8 @@ data class Settings(
     val blockedDays: Set<BlockedDay> = Availability.DEFAULT,
     /** Plan days that match a blocked rule but that you're free on after all ("Swap back"). */
     val freeDays: Set<Int> = emptySet(),
+    /** Lean-out goal weight in lb (Dec 19 2026); null until you set one. The deficit stops there (LeanOut). */
+    val leanGoalLb: Double? = null,
 )
 
 const val DEFAULT_YOGA_URL = "https://m.youtube.com/watch?v=VT5PpAzb1DA"

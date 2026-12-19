@@ -152,6 +152,22 @@ class OldDataTest {
         assertEquals(2, dir.listFiles()!!.count { it.name.startsWith("training.corrupt-") })
     }
 
+    @Test fun leanOutGoalIsOptionalAndRoundTrips() {
+        // Files saved before the lean-out goal have none, and their weigh-ins load unchanged.
+        val old = Store.decode(JSONObject(oldFile))
+        assertNull(old.settings.leanGoalLb)
+        val withGoal = old.copy(
+            settings = old.settings.copy(leanGoalLb = 159.0),
+            weighIns = listOf(com.feidbo.marathon.core.WeighIn(64, 175.3), com.feidbo.marathon.core.WeighIn(65, 175.0)),
+        )
+        val again = Store.decode(JSONObject(Store.encode(withGoal).toString()))
+        assertEquals(withGoal, again)
+        // Clearing the goal writes nothing, so it reads back as no goal.
+        val cleared = Store.encode(withGoal.copy(settings = withGoal.settings.copy(leanGoalLb = null)))
+        assertFalse(cleared.getJSONObject("settings").has("leanGoalLb"))
+        assertNull(Store.decode(cleared).settings.leanGoalLb)
+    }
+
     @Test fun newFieldsRoundTrip() {
         val d = Store.decode(JSONObject(oldFile))
         val withNew: AppData = d.copy(

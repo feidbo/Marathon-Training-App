@@ -201,6 +201,8 @@ private fun App(vm: AppViewModel) {
                         onMoveStrength = vm::moveStrength,
                         onSwapDay = vm::swapDay,
                         injuryActions = injuryActions,
+                        onWeighIn = vm::addWeighIn,
+                        onClearWeighIn = vm::clearWeighIn,
                     )
                     Tab.PROGRESS -> ProgressScreen(
                         state = state,

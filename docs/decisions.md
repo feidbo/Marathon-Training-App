@@ -519,3 +519,21 @@ learning week and Phase 1 are past and unchanged):**
 Phase 2 (Dec 14 – Feb 7), adding the volume a third day would have, for about 3 more minutes, without another day of fatigue in
 marathon training. Phase 3 (from Feb 8) stays one heavy session a week: it's meant to hold strength while the long
 runs peak, not to build it.
+
+
+### Amendment, Dec 19 2026 — six-pack goal: lean-out and more ab volume (your request)
+**Asked:** a shredded six-pack by February or as early as possible, as a goal equal to a healthy marathon; 1% a week,
+daily weigh-ins and a protein target (no calorie targets); focus on the ab workouts; only proven strategies.
+Evidence: `docs/evidence/nutrition.md` (lean-out, L1–L6) and `docs/evidence/abs.md` (Dec 19 section).
+
+- **Lean-out card on Today:** type the morning weight from your scale; the app averages the last 7 days against the
+  7 before and aims for 1% of body weight a week (top of the 0.5–1% range, Helms 2014; Garthe 2011). Outside
+  0.75–1.25% a week it says to eat about 200 kcal a day less or more (*app defaults*). Protein 2.2 g/kg a day, about
+  175 g at 175 lb (L1–L3). Sleep note (L4). No deficit in the taper or on race days. Stops at the goal weight you set
+  in Settings. *Moderate (direction) / Judgment (numbers).*
+- **Trade-off you accepted:** 1% a week while injury mode is on; eating too little is linked to bone stress injury
+  in male runners (L5). The card says to ease toward 0.7% if the foot isn't improving.
+- **Projection shown when you asked** (best case, all loss as fat, scale body fat taken at face value): 175.3 lb at
+  18.6% → about 158.5 lb and ~10% by Feb 27 at 1% a week. Scale body fat can be off by several points (L6).
+- **Abs:** 4 sets each of the weighted crunch and Roman chair leg raise from Dec 21 (16 a week, was 12), last set to
+  failure, in the same two sessions (Pelland 2026; Schoenfeld 2019). Running and the rest of strength unchanged.

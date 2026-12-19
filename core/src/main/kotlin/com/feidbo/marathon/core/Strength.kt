@@ -355,8 +355,8 @@ object Exercises {
         steps = listOf(
             "Lie on your back, knees bent, feet flat. Hold a dumbbell flat on your chest with both hands.",
             "Crunch: curl your ribs toward your hips until your shoulder blades are off the floor, then lower under control.",
-            "Sets 1 and 2: the target reps. Set 3: keep going until you can't do another full rep.",
-            "The reps you get on set 3 become next week's target for sets 1 and 2. When set 3 reaches 20, the app " +
+            "Every set but the last: the target reps. Last set: keep going until you can't do another full rep.",
+            "The reps on that last set become next week's target for the other sets. When it reaches 20, the app " +
                 "adds 5 lb and starts you back at 12.",
         ),
         cues = listOf("Curl your spine — don't pull on your neck.", "Keep the dumbbell on your chest.",
@@ -366,7 +366,9 @@ object Exercises {
         why = "Your pick (Nov 28 2026). In an ultrasound and EMG study the crunch thickened the rectus abdominis about 36% " +
             "more than a leg raise (Gomirato 2023), so the two cover the muscle differently. Growth rises as sets end " +
             "closer to failure (Robinson 2024); a last set to failure fits that. Twice a week is fine: for the same " +
-            "weekly sets, frequency makes little difference to growth (Schoenfeld 2019; Pelland 2026). No trial has " +
+            "weekly sets, frequency makes little difference to growth (Schoenfeld 2019; Pelland 2026). More weekly sets " +
+            "give more growth, with diminishing returns (Pelland 2026), so from Dec 21 2026 it's 4 sets a session, 16 " +
+            "direct ab sets a week with the leg raise (the number is the app's pick, not from a trial). No trial has " +
             "tested an ab program for growth, and seeing the abs depends mostly on the fat over them (Vispute 2011).",
     )
     val legRaise = Exercise(
@@ -377,8 +379,8 @@ object Exercises {
             "Back against the pad, forearms on the arm pads, legs hanging straight.",
             "Raise your knees toward your chest, then curl your hips up off the pad a little at the top.",
             "Lower slowly to a dead hang — no swinging.",
-            "Sets 1 and 2: the target reps. Set 3: keep going until you can't do another clean rep. The reps on set 3 " +
-                "become next week's target for sets 1 and 2.",
+            "Every set but the last: the target reps. Last set: keep going until you can't do another clean rep. The " +
+                "reps on that last set become next week's target for the other sets.",
             "Harder later: straighter legs. No Roman chair? Do reverse crunches on the floor or an incline bench and log them here.",
         ),
         cues = listOf("Curl the pelvis up — the abs finish the move, not just the hips.", "Control the way down; no momentum.",
@@ -512,7 +514,15 @@ data class SessionOptions(
     val skipCalfRaises: Boolean = false,
     /** Include the plyometric block (only once the calf is cleared). */
     val plyometrics: Boolean = true,
+    /** Sets of each ab exercise (crunch, leg raise) from Phase 2 on: 4 from Dec 21 2026, 3 before (see [abSetsOn]). */
+    val absSets: Int = ABS_SETS,
 )
+
+/** Ab sets per exercise per session for the six-pack goal (Dec 19 2026): 16 direct ab sets a week instead of 12. */
+const val ABS_SETS = 4
+/** First day of the higher ab volume; days before it keep the 3 sets they were planned with. */
+val ABS_VOLUME_FROM: java.time.LocalDate = java.time.LocalDate.of(2026, 12, 21)
+fun abSetsOn(date: java.time.LocalDate): Int = if (date < ABS_VOLUME_FROM) 3 else ABS_SETS
 
 /**
  * The dumbbell/bodyweight routine for a strength day (docs/decisions.md §1–2).
@@ -561,7 +571,7 @@ fun strengthSession(kind: StrengthKind, options: SessionOptions = SessionOptions
             kind, build(listOf(
                 p(e.splitSquat, 3, 6, "5–6"), calf(3, true),
                 p(e.singleLegRdl, 3, 6, "5–6"), p(e.pullUp, 3, 8),
-            ) + if (plyo) listOf(p(e.pogoHops, 3, 10)) else emptyList()) + abs(3, true) + posture(2),
+            ) + if (plyo) listOf(p(e.pogoHops, 3, 10)) else emptyList()) + abs(options.absSets, true) + posture(2),
             effort = "Heavy, about 2 reps left in the tank",
             rest = "90 s – 2 min between sets", minutes = "30–35 min", restSec = 120, targetRir = 2,
             notes = standardNotes() + "Heavy loads (≈ 5–6 hard reps) are what improved runners' economy and race times " +
@@ -571,31 +581,31 @@ fun strengthSession(kind: StrengthKind, options: SessionOptions = SessionOptions
             kind, build(listOf(
                 p(e.splitSquat, 2, 5), calf(3, true),
                 p(e.singleLegRdl, 2, 5), p(e.pullUp, 1, 8),
-            ) + if (plyo) listOf(p(e.pogoHops, 2, 10)) else emptyList()) + abs(3, true) + posture(2),
+            ) + if (plyo) listOf(p(e.pogoHops, 2, 10)) else emptyList()) + abs(options.absSets, true) + posture(2),
             effort = "Heavy, about 2 reps left in the tank — keep the loads heavy",
             rest = "90 s – 2 min between sets", minutes = "About 25 min", restSec = 120, targetRir = 2,
             notes = standardNotes() + "One heavy session a week holds your strength (Spiering 2021).",
         )
         StrengthKind.ABS -> StrengthSession(
-            kind, abs(3, true) + posture(2),
-            effort = "Hard — sets 1–2 at the target, set 3 to failure",
+            kind, abs(options.absSets, true) + posture(2),
+            effort = "Hard — every set but the last at the target, the last to failure",
             rest = "60–90 s between sets", minutes = "About 15 min", restSec = 90, targetRir = 2,
             notes = listOf(
                 "Your second ab session this week, so the abs get trained twice a week all the way to the taper.",
                 "The two posture moves (prone Y raise, chin nod) come along, so they're twice a week too.",
                 "Do it after the run, or later in the day.",
-                "Same targets as this week's strength day: set 3 from last week sets the reps.",
+                "Same targets as this week's strength day: last week's failure set sets the reps.",
             ),
         )
         StrengthKind.LIGHT -> StrengthSession(
             kind, build(listOf(
                 p(e.splitSquat, 1, 5), calf(1, false),
                 p(e.singleLegRdl, 1, 5), p(e.pullUp, 1, 8),
-            )) + abs(3, true) + posture(2),
+            )) + abs(options.absSets, true) + posture(2),
             effort = "Light — about 60% of your working weight (abs as usual)",
             rest = "As needed", minutes = "About 15 min", restSec = 60, targetRir = 5,
             notes = listOf("A light session: 1 set each for the legs and pull. Leave feeling fresh.",
-                "Abs stay at 3 sets, the last to failure — they're not the running muscles, and you asked for abs twice a week throughout."),
+                "Abs stay at full sets, the last to failure — they're not the running muscles, and you asked for abs twice a week throughout."),
         )
     }
     // Ordered by equipment block: dumbbells, bodyweight, then the machine (the pull-up is always last).
@@ -609,6 +619,7 @@ private fun standardNotes(posture: Boolean = true) = listOf(
         "machine), weighted crunch. Block 2, bodyweight: pogo hops (from mid-December), Roman chair leg raise" +
         (if (posture) ", then the posture pair, prone Y raise and chin nod (about 4 minutes)" else "") + ". Block 3, " +
         "machine: the assisted pull-up, always last. One set of each in a block, then repeat the block.",
-    "Calf raise, crunch and leg raise: sets 1–2 at the target, set 3 to failure. Set 3's reps are next week's target.",
+    "Calf raise, crunch and leg raise: every set but the last at the target, the last set to failure. The failure " +
+        "set's reps are next week's target.",
     "Add weight when every set feels easier than the target effort.",
 )

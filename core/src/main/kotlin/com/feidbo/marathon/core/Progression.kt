@@ -215,13 +215,13 @@ fun failSetTarget(rx: Prescription, day: PlannedDay, logs: Map<Int, DayLog>): Fa
         it.dayIndex in start until day.index && Plan.days[it.dayIndex].week < day.week &&
             it.strength != StrengthKind.LIGHT && it.strength != StrengthKind.LEARN
     } ?: return FailSetTarget(rx.reps, null,
-        "First week: ${rx.reps} reps on sets 1–2, then set 3 to failure. Set 3's reps become next week's target.")
+        "First week: ${rx.reps} reps on every set but the last, then the last set to failure. Its reps become next week's target.")
     val fail = last.log.sets.last { it.reps > 0 }.reps
     val weight = if (last.log.bodyweight || !rx.exercise.usesWeight) null else last.log.topWeight.takeIf { it > 0 }
     val cap = rx.exercise.addWeightAt
     if (cap != null && weight != null && fail >= cap) {
         return FailSetTarget(rx.reps, weight + 5,
-            "Set 3 reached $fail last week ($cap+): add 5 lb (${formatMiles(weight + 5)} lb) and start back at ${rx.reps} reps.")
+            "Last week's failure set reached $fail ($cap+): add 5 lb (${formatMiles(weight + 5)} lb) and start back at ${rx.reps} reps.")
     }
-    return FailSetTarget(fail, weight, "Last week's set 3: $fail reps — that's the target for sets 1–2 this week.")
+    return FailSetTarget(fail, weight, "Last week's failure set: $fail reps — that's the target for the other sets this week.")
 }

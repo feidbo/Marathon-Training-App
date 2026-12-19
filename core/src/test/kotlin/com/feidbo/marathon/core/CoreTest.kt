@@ -301,8 +301,10 @@ class ProgressionTest {
         for (k in listOf(StrengthKind.PHASE1, StrengthKind.PHASE2, StrengthKind.PHASE3)) {
             val s = strengthSession(k)!!
             assertEquals(1, s.items.count { it.exercise.calf })
-            assertTrue(s.items.filter { it.exercise.id in setOf("calf_raise_straight", "crunch_weighted", "roman_chair_leg_raise") }
-                .all { it.sets == 3 && it.toFailure })
+            val abSets = if (k == StrengthKind.PHASE1) 3 else ABS_SETS
+            assertTrue(s.items.filter { it.exercise.calf }.all { it.sets == 3 && it.toFailure })
+            assertTrue(k.name, s.items.filter { it.exercise.id in setOf("crunch_weighted", "roman_chair_leg_raise") }
+                .all { it.sets == abSets && it.toFailure })
         }
         // Light days: 1 easy set for legs and pull; abs as usual (twice a week throughout).
         assertTrue(strengthSession(StrengthKind.LIGHT)!!.items.filter { it.toFailure }.map { it.exercise.id }
@@ -316,7 +318,7 @@ class ProgressionTest {
         assertEquals(listOf("crunch_weighted", "roman_chair_leg_raise", "prone_y_raise", "chin_nod"),
             strengthSession(StrengthKind.ABS)!!.items.map { it.exercise.id })
         assertTrue(strengthSession(StrengthKind.ABS)!!.items.filter { it.exercise.id != "prone_y_raise" && it.exercise.id != "chin_nod" }
-            .all { it.sets == 3 && it.toFailure })
+            .all { it.sets == ABS_SETS && it.toFailure })
         for (k in StrengthKind.entries) strengthSession(k)?.let { s ->
             assertTrue(s.items.none { it.exercise.retired })
             if (k != StrengthKind.ABS) assertEquals("assisted_pull_up", s.items.last().exercise.id)
@@ -1237,5 +1239,58 @@ class AvailabilityTest {
         assertEquals(future(Plan.effectiveSwaps(more, emptySet(), emptyMap())), future(after2))
         // No change to the rules: nothing is touched.
         assertEquals(old to setOf(3), Plan.keepPastSwaps(old, old, setOf(3), emptyMap(), today))
+    }
+
+    @Test fun moreAbVolumeFromDec21AndHistoryKeepsThree() {
+        assertEquals(4, ABS_SETS)
+        fun abSets(date: LocalDate, kind: StrengthKind): List<Int> =
+            strengthSession(kind, InjuryMode.sessionOptions(CalfStatus(), injured = false, date = date))!!.items
+                .filter { it.exercise.id in setOf("crunch_weighted", "roman_chair_leg_raise") }.map { it.sets }
+        // Phase 2 days already behind you keep the 3 sets they were planned and logged with.
+        assertEquals(listOf(3, 3), abSets(LocalDate.of(2026, 12, 17), StrengthKind.PHASE2))
+        assertEquals(listOf(4, 4), abSets(LocalDate.of(2026, 12, 21), StrengthKind.PHASE2))
+        for (k in listOf(StrengthKind.PHASE3, StrengthKind.ABS, StrengthKind.LIGHT))
+            assertEquals(k.name, listOf(4, 4), abSets(LocalDate.of(2027, 2, 15), k))
+        // 16 direct ab sets a week, every week with strength from Dec 21 to the taper.
+        val from = Plan.indexOf(LocalDate.of(2026, 12, 21))
+        for (w in Plan.days[from].week..30) {
+            val week = Plan.weekDays(w).filter { it.strength.isPlanned && it.date >= LocalDate.of(2026, 12, 21) }
+            if (week.size < 2) continue
+            val sets = week.sumOf { d -> strengthSession(d.strength, InjuryMode.sessionOptions(CalfStatus(), false, d.date))!!
+                .items.filter { it.exercise.id in setOf("crunch_weighted", "roman_chair_leg_raise") }.sumOf { it.sets } }
+            assertEquals("week $w", 16, sets)
+        }
+        // The failure-set target talks about "the last set", whatever the number of sets.
+        val first = failSetTarget(strengthSession(StrengthKind.PHASE2)!!.items.first { it.exercise.id == "crunch_weighted" },
+            Plan.dayOn(LocalDate.of(2026, 12, 21))!!, emptyMap())!!
+        assertFalse(first.reason.contains("set 3"))
+    }
+
+    @Test fun leanOutTrendAndAdvice() {
+        val today = Plan.indexOf(LocalDate.of(2027, 1, 10))
+        val day = Plan.days[today]
+        // No weigh-ins yet: ask for them.
+        assertEquals(LeanOut.Status.NEED_DATA, LeanOut.advice(LeanOut.trend(emptyList(), today), day, null).status)
+        fun weeks(prev: Double, cur: Double) = (0..6).map { WeighIn(today - 13 + it, prev) } + (0..6).map { WeighIn(today - 6 + it, cur) }
+        // 175 → 173.25 is exactly 1% a week: on track.
+        val on = LeanOut.trend(weeks(175.0, 173.25), today)!!
+        assertEquals(1.0, on.ratePct!!, 1e-9)
+        assertEquals(LeanOut.Status.ON_TRACK, LeanOut.advice(on, day, null).status)
+        assertEquals(LeanOut.Status.SLOW, LeanOut.advice(LeanOut.trend(weeks(175.0, 174.5), today), day, null).status)
+        assertEquals(LeanOut.Status.SLOW, LeanOut.advice(LeanOut.trend(weeks(175.0, 176.0), today), day, null).status)
+        assertEquals(LeanOut.Status.FAST, LeanOut.advice(LeanOut.trend(weeks(175.0, 172.0), today), day, null).status)
+        // Too few weigh-ins last week: no rate yet.
+        val sparse = listOf(WeighIn(today - 10, 175.0)) + (0..6).map { WeighIn(today - 6 + it, 173.0) }
+        assertNull(LeanOut.trend(sparse, today)!!.ratePct)
+        // At the goal: hold steady.
+        assertEquals(LeanOut.Status.GOAL_REACHED, LeanOut.advice(on, day, goalLb = 174.0).status)
+        // No deficit in the taper or on the half-marathon day.
+        assertEquals(LeanOut.Status.MAINTAIN, LeanOut.advice(on, Plan.dayOn(LocalDate.of(2027, 4, 15))!!, null).status)
+        assertEquals(LeanOut.Status.MAINTAIN, LeanOut.advice(on, Plan.dayOn(LocalDate.of(2027, 3, 7))!!, null).status)
+        // Protein: 2.2 g/kg, upper part of 1.6–2.4 (Hector & Phillips 2018). 175.3 lb = 79.5 kg → 175 g.
+        assertEquals(175, LeanOut.proteinTarget(175.3))
+        // 175.3 → 159 lb at 1% a week: 10 weeks.
+        assertEquals(10, LeanOut.weeksToGoal(175.3, 159.0))
+        assertNull(LeanOut.weeksToGoal(158.0, 159.0))
     }
 }

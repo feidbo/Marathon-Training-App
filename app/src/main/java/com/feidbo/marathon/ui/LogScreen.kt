@@ -181,7 +181,7 @@ fun LogScreen(
     val calf = state.data.calf
     // Injury mode also holds back the standing calf raises and the hops.
     val injured = state.data.injuredOn(day.index)
-    val options = com.feidbo.marathon.core.InjuryMode.sessionOptions(calf, injured)
+    val options = com.feidbo.marathon.core.InjuryMode.sessionOptions(calf, injured, day.date)
     val session = strengthSession(day.strength, options)
     // Exercises already logged for this day that today's routine doesn't list (e.g. machine lifts logged
     // before the dumbbell routine) stay editable, so saving never drops them.

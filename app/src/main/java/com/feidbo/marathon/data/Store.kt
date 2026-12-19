@@ -213,6 +213,7 @@ class Store(private val dir: File) {
             put("yogaUrl", d.settings.yogaUrl)
             put("blockedDays", JSONArray(d.settings.blockedDays.map { it.key }.sorted()))
             put("freeDays", JSONArray(d.settings.freeDays.sorted()))
+            d.settings.leanGoalLb?.let { put("leanGoalLb", it) }
             })
             if (d.whatsNewSeen > 0) put("whatsNewSeen", d.whatsNewSeen)
             put("calf", JSONObject().apply {
@@ -307,6 +308,7 @@ class Store(private val dir: File) {
             } ?: com.feidbo.marathon.core.Availability.DEFAULT,
             freeDays = s.optJSONArray("freeDays")?.let { a -> (0 until a.length()).mapNotNull { a.optInt(it, -1).takeIf { d -> d >= 0 } }.toSet() }
                 ?: emptySet(),
+            leanGoalLb = s.optDouble("leanGoalLb", Double.NaN).takeIf { !it.isNaN() && it > 0 },
             )
             val stretch = o.optJSONArray("stretch")?.let { a -> (0 until a.length()).map { a.getInt(it) }.toSet() } ?: emptySet()
             val logs = mutableMapOf<Int, DayLog>()

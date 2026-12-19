@@ -25,7 +25,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
 /** Bump when there's a new "What's new" note to show once after updating. */
-const val WHATS_NEW_VERSION = 22
+const val WHATS_NEW_VERSION = 23
 
 /** One change from the original plan document, with what it rests on (docs/decisions.md, docs/evidence/). */
 private class Amendment(val title: String, val was: String, val now: String, val evidence: String, val strength: String)
@@ -178,6 +178,19 @@ private val amendments = listOf(
             "(Grgic 2018) or muscle (Schoenfeld 2019); running alongside doesn't blunt either (Schumann 2022).",
         "Weak to moderate",
     ),
+    Amendment(
+        "Six-pack goal: lean-out and more ab volume (Dec 19 2026)",
+        "No weight goal; abs 3 sets of each exercise per session (12 direct ab sets a week).",
+        "Daily morning weigh-in typed into the Today card; this week's average against last week's, aiming for 1% of " +
+            "body weight a week (your choice), eat about 200 kcal a day more or less outside 0.75–1.25%; protein " +
+            "2.2 g/kg a day; no deficit in the taper or on race days; stop at your goal weight. Abs 4 sets of each from " +
+            "Dec 21 (16 a week), last set to failure.",
+        "Visible abs depend mostly on fat over them (Vispute 2011). 0.5–1% a week keeps muscle (Helms 2014; Garthe " +
+            "2011); higher protein in a deficit keeps more lean mass (Wycherley 2012; Hudson 2020), 1.6–2.4 g/kg for " +
+            "athletes (Hector & Phillips 2018); short sleep shifted loss from fat to lean mass (Nedeltcheva 2010). " +
+            "More weekly sets, more growth (Pelland 2026). The ±0.25 band, 200 kcal step and set count are app defaults.",
+        "Moderate (direction) / Judgment (numbers)",
+    ),
 )
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -241,6 +254,11 @@ fun WhatsNewDialog(onDismiss: () -> Unit, onOpenAmendments: () -> Unit) {
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 listOf(
+                    "🔥 New goal, a shredded six-pack: the Today screen has a lean-out card. Type your morning weight from " +
+                        "your scale; it compares this week's average with last week's, aims for 1% of your weight a " +
+                        "week, says when to eat about 200 kcal a day more or less, and gives today's protein (2.2 g per " +
+                        "kg, about 175 g now). Set a goal weight in Settings so it knows when to stop. Abs go to 4 sets " +
+                        "of each exercise from Dec 21 (16 a week), last set to failure.",
                     "🛟 Safer saving: each save is flushed to storage before it replaces the old file, the previous good " +
                         "copy is kept, and if the file is ever damaged the app loads that copy instead of starting over. " +
                         "Settings changes now save when you leave the tab, and changing the days you can't train no " +

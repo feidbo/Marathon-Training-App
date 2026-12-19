@@ -461,6 +461,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    fun clearWeighIn(dayIndex: Int) {
+        update { d -> d.copy(weighIns = d.weighIns.filter { it.dayIndex != dayIndex }) }
+    }
+
     // ---- Sharing (Settings → Share my progress) -------------------------------------------------
 
     /** A readable report of everything logged so far, for a plan check-in. */
