@@ -114,3 +114,48 @@ runners. ABS = abstract read; FT = full text read.
   trial has tested an ab program for growth (see "Not found").*
 - Days before Dec 21 keep the 3 sets they were planned with, so history is unchanged.
 - Visibility still depends mostly on body fat (A1): see the lean-out section of nutrition.md.
+
+## Is the weighted crunch the best "upper abs" exercise? (checked Dec 19 2026, your question)
+PMIDs checked on PubMed (eutils); A17 full text read on PMC, the rest abstracts.
+
+### A17. Gomirato AP, Grenier SG. Int J Exerc Sci 2023;16:1077–1086 (PMID 38288259, PMC10824285) — FT (A11 above)
+- Ultrasound of all four rectus abdominis segments, 15 lean young adults: "segment 1 had the greatest change in
+  thickness during the crunch exercise, whereas segment 4 had the greatest thickness change during the leg raise";
+  "the segments closest to the load being moved saw the greatest change in thickness". The paper's title and
+  hypothesis treat segment 1 as the upper segment. Acute thickening, not growth over weeks.
+
+### A18. Escamilla RF, et al. J Orthop Sports Phys Ther 2006;36:45–57 (PMID 16494072) — ABS (EMG, 14 people)
+- Of 7 ab machines plus the crunch and sit-up: "Upper and lower rectus abdominis EMG activities were greatest for the
+  Ab Slide, Torso Track, crunch, and Ab Roller."
+
+### A19. Escamilla RF, et al. J Orthop Sports Phys Ther 2010;40:265–276 (PMID 20436242) — ABS (EMG, 18 people)
+- Swiss-ball roll-out and pike: upper rectus abdominis 63% and 46% MVIC, "significantly greater compared to most other
+  exercises" (7–53% MVIC), which included the crunch. Crunch value not given in the abstract.
+
+### A20. Sternlicht E, et al. J Strength Cond Res 2007;21:506–509 (PMID 17530978) — ABS (EMG, 41 adults)
+- Upper and lower rectus abdominis activity: crunch on a stability ball placed under the lower back > floor crunch >
+  ball under the shoulder blades; moving the ball from upper to lower back about doubled activity.
+
+### A21. Robinson M, et al. Ergonomics 2005;48:1604 (PMID 16338726) — ABS (EMG, 15 men)
+- Normalised IEMG (upper and lower rectus abdominis, external oblique): gym-ball crunch 86%, legs-raised crunch 80%,
+  crunch with a 5 kg weight behind the head 65%, standard crunch 56%, roller crunch 45%.
+
+### A22. Monfort-Pañego M, et al. J Manipulative Physiol Ther 2009;32:232 (PMID 19362234) — ABS (synthesis, 87 EMG studies)
+- Studies too inconsistent to pool. Pick exercises with "spine flexion and rotation without hip flexion"; "inclined
+  planes or additional loads" increase contraction intensity. Safety: don't pull on the head with the hands.
+
+### A23. Muscle length and growth (general, not abs)
+- Varovic D, et al. Int J Sports Med 2025;46:1027 (PMID 40570881) — ABS (Bayesian meta-analysis, 12 studies): training
+  at longer vs shorter mean muscle lengths "produces similar hypertrophic effects".
+- Kassiano W, et al. J Strength Cond Res 2023;37:1135 (PMID 36662126) — ABS (systematic review, 11 studies): some
+  muscles (quadriceps, biceps, triceps) "tend to experience optimal growth" at longer lengths. Neither includes abs.
+
+### Verdict
+- The crunch is one of the best-supported upper-ab exercises: it loads the top segment most (A17), it is among the
+  highest for upper rectus abdominis activity among common exercises (A18), and it is spine flexion without hip
+  flexion with added load, as the EMG synthesis recommends (A22). The weight lets it progress (+5 lb steps).
+- Higher activity has been measured for the roll-out/pike (A19, A3) and for a crunch over a stability ball under the
+  lower back (A20, A21). These are acute EMG findings; no training study shows any of them builds more upper-ab
+  muscle than the weighted crunch, and the longer-muscle-length idea behind a ball crunch is unsettled (A23).
+- So "best" can't be proven either way. Keeping the weighted crunch is evidence-consistent; a weighted crunch over a
+  stability ball is the one change with direct (EMG) support for more upper-ab activity while keeping the load.
