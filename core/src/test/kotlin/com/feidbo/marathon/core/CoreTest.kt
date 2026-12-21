@@ -316,7 +316,7 @@ class ProgressionTest {
         // Dumbbells, then bodyweight, then the machine; the pull-up is always last (user request, Nov 2026).
         assertEquals(listOf("split_squat", "calf_raise_straight", "single_leg_rdl", "dumbbell_row",
             "crunch_weighted", "roman_chair_leg_raise", "assisted_pull_up"), p1.items.map { it.exercise.id })
-        assertEquals(listOf("crunch_weighted", "roman_chair_leg_raise", "chin_nod"),
+        assertEquals(listOf("crunch_weighted", "roman_chair_leg_raise"),
             strengthSession(StrengthKind.ABS)!!.items.map { it.exercise.id })
         assertTrue(strengthSession(StrengthKind.ABS)!!.items.filter { it.exercise.id != "prone_y_raise" && it.exercise.id != "chin_nod" }
             .all { it.sets == ABS_SETS && it.toFailure })
@@ -326,11 +326,11 @@ class ProgressionTest {
             val groups = s.items.map { if (it.exercise.inverted) 2 else if (it.exercise.usesWeight) 0 else 1 }
             assertEquals(groups.sorted(), groups)
         }
-        assertEquals(listOf("roman_chair_leg_raise", "chin_nod", "assisted_pull_up"),
+        assertEquals(listOf("crunch_weighted", "roman_chair_leg_raise", "assisted_pull_up"),
             strengthSession(StrengthKind.PHASE2)!!.items.map { it.exercise.id }.takeLast(3))
         // Before Dec 21 2026 the session had the pogo hops and the prone Y raise; those days keep them.
         assertEquals(listOf("pogo_hops", "roman_chair_leg_raise", "prone_y_raise", "chin_nod", "assisted_pull_up"),
-            strengthSession(StrengthKind.PHASE2, SessionOptions(plyometrics = true, proneYRaise = true))!!.items.map { it.exercise.id }.takeLast(5))
+            strengthSession(StrengthKind.PHASE2, SessionOptions(plyometrics = true, posture = true))!!.items.map { it.exercise.id }.takeLast(5))
         val row = p1.items.first { it.exercise.id == "dumbbell_row" }
         assertEquals(p1.items.first { it.exercise.id == "assisted_pull_up" }.sets, row.sets)
         assertEquals("8–10/arm", row.repsShown)
@@ -345,22 +345,37 @@ class ProgressionTest {
         assertTrue(strengthSession(StrengthKind.LIGHT)!!.items.none { it.exercise.id == "pogo_hops" })
     }
 
-    @Test fun noPogoHopsAndOnlyTheChinNodFromDec21() {
+    @Test fun noPogoHopsOrPostureMovesFromDec21() {
         // Your request, Dec 21 2026. Days before keep what they were planned with, so logged sessions still match.
         val calf = CalfStatus()
-        fun ids(date: LocalDate) = strengthSession(StrengthKind.PHASE2, InjuryMode.sessionOptions(calf, false, date))!!.items.map { it.exercise.id }
-        assertTrue(ids(LocalDate.of(2026, 12, 17)).containsAll(listOf("pogo_hops", "prone_y_raise", "chin_nod")))
-        for (d in listOf(LocalDate.of(2026, 12, 21), LocalDate.of(2027, 2, 8))) {
-            val now = ids(d)
-            assertTrue(now.none { it == "pogo_hops" || it == "prone_y_raise" })
-            assertTrue("chin_nod" in now)
-        }
-        // The calf guidance has no hops either; the Y raise still resolves for logged history.
+        fun ids(kind: StrengthKind, date: LocalDate) = strengthSession(kind, InjuryMode.sessionOptions(calf, false, date))!!.items.map { it.exercise.id }
+        assertTrue(ids(StrengthKind.PHASE2, LocalDate.of(2026, 12, 17)).containsAll(listOf("pogo_hops", "prone_y_raise", "chin_nod")))
+        val gone = setOf("pogo_hops", "prone_y_raise", "chin_nod")
+        for (k in listOf(StrengthKind.PHASE2, StrengthKind.PHASE3, StrengthKind.ABS, StrengthKind.LIGHT))
+            for (d in listOf(LocalDate.of(2026, 12, 21), LocalDate.of(2027, 2, 8)))
+                assertTrue("$k $d", ids(k, d).none { it in gone })
+        // The calf guidance has no hops either; both posture moves still resolve for logged history.
         assertTrue(CalfStage.entries.flatMap { it.exercises }.none { it.exercise.id == "pogo_hops" })
-        assertEquals(Exercises.proneYRaise, Exercises.byId("prone_y_raise"))
-        assertTrue(Exercises.formerRoutine.contains(Exercises.proneYRaise))
+        for (ex in listOf(Exercises.proneYRaise, Exercises.chinNod)) {
+            assertEquals(ex, Exercises.byId(ex.id))
+            assertTrue(Exercises.formerRoutine.contains(ex))
+        }
         val abs = strengthSession(StrengthKind.ABS, InjuryMode.sessionOptions(calf, false, LocalDate.of(2026, 12, 22)))!!
-        assertTrue(abs.notes.none { "prone Y" in it })
+        assertTrue(abs.notes.none { "posture" in it || "chin" in it })
+        val p2 = strengthSession(StrengthKind.PHASE2, InjuryMode.sessionOptions(calf, false, LocalDate.of(2026, 12, 21)))!!
+        assertTrue(p2.notes.none { "posture" in it || "pogo" in it })
+    }
+
+    @Test fun shorterRestsWhenMovingToTheNextExercise() {
+        // Your request, Dec 21 2026: 60 s when the next set is a different exercise, 90 s before the same one again.
+        for (k in listOf(StrengthKind.PHASE2, StrengthKind.PHASE3, StrengthKind.ABS)) {
+            val s = strengthSession(k)!!
+            assertEquals(k.name, 90, s.restSec); assertEquals(k.name, 60, s.switchRestSec)
+            assertEquals(REST_TEXT, s.rest)
+        }
+        // Sessions without a split keep one rest for both.
+        val light = strengthSession(StrengthKind.LIGHT)!!
+        assertEquals(light.restSec, light.switchRestSec)
     }
 
     @Test fun postureMovesTwiceAWeekAndThreePullUpSets() {
@@ -371,16 +386,17 @@ class ProgressionTest {
         for (w in 1..30) {
             val week = Plan.weekDays(w)
             if (week.none { it.strength.isPlanned } || week.any { it.strength in past }) continue
-            assertEquals("week $w", 2, week.count { d -> strengthSession(d.strength)?.items?.any { it.exercise.id == "chin_nod" } == true })
+            assertEquals("week $w", 2, week.count { d -> strengthSession(d.strength, SessionOptions(posture = true))?.items?.any { it.exercise.id == "chin_nod" } == true })
             checked++
         }
         assertTrue(checked >= 15)
         for (k in StrengthKind.entries) strengthSession(k)?.let { s ->
             val ids = s.items.map { it.exercise.id }
             if (k in past) { assertTrue(k.name, "chin_nod" !in ids && "prone_y_raise" !in ids); return@let }
-            assertTrue(k.name, "prone_y_raise" !in ids)   // chin nod only from Dec 21 2026
-            val y = strengthSession(k, SessionOptions(proneYRaise = true))!!.items.first { it.exercise.id == "prone_y_raise" }
-            val nod = s.items.first { it.exercise.id == "chin_nod" }
+            assertTrue(k.name, "prone_y_raise" !in ids && "chin_nod" !in ids)   // dropped from Dec 21 2026
+            val before = strengthSession(k, SessionOptions(posture = true))!!
+            val y = before.items.first { it.exercise.id == "prone_y_raise" }
+            val nod = before.items.first { it.exercise.id == "chin_nod" }
             assertEquals(2, y.sets); assertEquals(12, y.reps)
             assertEquals(1, nod.sets); assertEquals("10 × 10-s holds", nod.repsShown)
             // Headers read "10 × 10-s holds" (not "1 × 10 × 10-s holds") and "2 × 12".
@@ -391,7 +407,7 @@ class ProgressionTest {
             if (k != StrengthKind.ABS) assertEquals("assisted_pull_up", ids.last())
         }
         // Both are on the floor with nothing on the feet, so injury mode keeps them.
-        assertTrue(strengthSession(StrengthKind.PHASE2, InjuryMode.sessionOptions(CalfStatus(), injured = true))!!
+        assertTrue(strengthSession(StrengthKind.PHASE2, InjuryMode.sessionOptions(CalfStatus(), injured = true, date = LocalDate.of(2026, 12, 17)))!!
             .items.any { it.exercise.id == "chin_nod" })
         // Pull-ups (or rows): 3 sets in Phase 2, so 6 sets a week (Ralston 2017's medium band). Phase 1 kept its 2.
         val p2 = strengthSession(StrengthKind.PHASE2)!!
@@ -1229,7 +1245,7 @@ class AvailabilityTest {
     }
 
     @Test fun postureHoldsGetNoLoadOrEffortAdvice() {
-        val nod = strengthSession(StrengthKind.PHASE2)!!.items.first { it.exercise.id == "chin_nod" }
+        val nod = strengthSession(StrengthKind.PHASE2, SessionOptions(posture = true))!!.items.first { it.exercise.id == "chin_nod" }
         val full = ExerciseLog("chin_nod", listOf(SetLog(0.0, 10)), bodyweight = true)
         val tips = strengthFeedback(nod, full, null, StrengthKind.PHASE2)
         assertEquals(listOf(TipLevel.GREAT), tips.map { it.level })
@@ -1239,8 +1255,8 @@ class AvailabilityTest {
         assertTrue(t2.single().text.contains("10 × 10-s holds"))
         assertFalse(t2.single().text.contains("heavy"))
         // Every exercise outside the posture pair still gets the effort question.
-        assertTrue(Exercises.routine.filter { it.controlWork }.map { it.id }.toSet() == setOf("chin_nod"))
-        assertTrue(Exercises.proneYRaise.controlWork)
+        assertTrue(Exercises.routine.none { it.controlWork })
+        assertTrue(Exercises.proneYRaise.controlWork && Exercises.chinNod.controlWork)
     }
 
     @Test fun changingBlockedDaysLeavesThePastAlone() {

@@ -281,7 +281,10 @@ fun LogScreen(
     fun hiddenPull(e: ExerciseEntry) = e.ex.id in pullIds && (e.ex.id == Exercises.dumbbellRow.id) != useRow
     val hasPullChoice = entries.count { it.ex.id in pullIds } == 2
 
-    var restSec by rememberSaveable { mutableIntStateOf(session?.restSec ?: 90) }
+    // −15s / +15s shift both rests: before the same exercise again, and when moving to the next one.
+    var restAdj by rememberSaveable { mutableIntStateOf(0) }
+    val sameRest = ((session?.restSec ?: 90) + restAdj).coerceIn(30, 300)
+    val switchRest = ((session?.switchRestSec ?: 90) + restAdj).coerceIn(15, 300)
     val rest by Timers.rest.collectAsStateWithLifecycle()
     // Circuit order: one set of each exercise in a block, then the next round.
     val blocks = remember(entries) { entries.groupBy(::blockOf).values.toList() }
@@ -291,8 +294,8 @@ fun LogScreen(
             (0 until rounds).flatMap { r -> block.filter { it.sets.size > r }.map { it to r } }
         }
     }
-    fun nextUp(): String? = order.firstOrNull { (e, i) -> !e.skipped && !(hasPullChoice && hiddenPull(e)) && !e.sets[i].done }
-        ?.let { (e, i) -> "${e.ex.nameFor(e.bodyweight)}, set ${i + 1} of ${e.sets.size}" }
+    fun nextSet() = order.firstOrNull { (e, i) -> !e.skipped && !(hasPullChoice && hiddenPull(e)) && !e.sets[i].done }
+    fun nextUp(): String? = nextSet()?.let { (e, i) -> "${e.ex.nameFor(e.bodyweight)}, set ${i + 1} of ${e.sets.size}" }
 
     // Ask once for notification permission (Android 13+) so rest alerts can show when the app is closed.
     val notifPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
@@ -380,15 +383,19 @@ fun LogScreen(
                         Text(session.effort, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         Spacer(Modifier.height(6.dp))
                         Row(verticalAlignment = Alignment.CenterVertically) {
+                            fun mmss(sec: Int) = fmt("%d:%02d", sec / 60, sec % 60)
                             Text(
-                                "Tap ✓ after each set to start your rest. Rest: ${fmt("%d:%02d", restSec / 60, restSec % 60)}",
+                                "Tap ✓ after each set to start your rest. " + if (sameRest == switchRest) "Rest: ${mmss(sameRest)}"
+                                    else "Rest: ${mmss(switchRest)} when you move to the next exercise, ${mmss(sameRest)} before the same one again",
                                 style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f),
                             )
-                            TextButton(onClick = { restSec = (restSec - 15).coerceAtLeast(30) }) { Text("−15s") }
-                            TextButton(onClick = { restSec = (restSec + 15).coerceAtMost(300) }) { Text("+15s") }
+                            TextButton(onClick = { if (switchRest > 15 && sameRest > 30) restAdj -= 15 }) { Text("−15s") }
+                            TextButton(onClick = { if (sameRest < 300) restAdj += 15 }) { Text("+15s") }
                         }
-                        if (session.restSec >= 120) {
-                            Text("2+ minute rests build more strength on heavy sets (Grgic 2018).",
+                        if (session.switchRestSec < session.restSec) {
+                            Text("Each exercise gets several minutes between its own sets while you do the others. Longer rests " +
+                                "than 90 s showed no clear extra muscle (Singer 2024), and supersets kept the strength and muscle " +
+                                "gains in shorter sessions (Zhang 2025).",
                                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         Text(
@@ -406,7 +413,7 @@ fun LogScreen(
                                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
                         }
                         if (!injured && !options.plyometrics && day.strength in setOf(StrengthKind.PHASE2, StrengthKind.PHASE3) &&
-                            day.date < com.feidbo.marathon.core.POGO_AND_Y_DROPPED_FROM) {
+                            day.date < com.feidbo.marathon.core.POGO_AND_POSTURE_DROPPED_FROM) {
                             Text("Pogo hops join once your calf passes its hop test (Calf card).",
                                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
                         }
@@ -429,10 +436,11 @@ fun LogScreen(
                                 saveDraft()
                                 if (!nowDone) return@ExerciseEditor
                                 val next = nextUp()
-                                // Rest after every set, except after the very last one.
+                                // Rest after every set, except after the very last one; shorter when the next set is
+                                // a different exercise.
                                 if (next != null) {
                                     ensureNotificationPermission()
-                                    Timers.startRest(context, restSec, next)
+                                    Timers.startRest(context, if (nextSet()?.first?.ex?.id == e.ex.id) sameRest else switchRest, next)
                                 } else {
                                     Timers.stopRest(context)
                                 }

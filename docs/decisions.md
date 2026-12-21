@@ -544,8 +544,15 @@ Evidence: `docs/evidence/nutrition.md` (lean-out, L1–L6) and `docs/evidence/ab
   meal. Floor 125 g (1.6 g/kg, Morton 2018); aim 175 g (2.2 g/kg, Hector & Phillips 2018). Food values: USDA
   FoodData Central. Evidence: nutrition.md L7.
 
-### Amendment, Dec 21 2026 — no pogo hops, chin nod only (your request)
-- From Dec 21 the strength sessions have no pogo hops, and the posture work is the chin nod alone (10 × 10-s holds,
-  both abs days); the prone Y raise is dropped. The calf guidance no longer lists hops as an exercise (the calf
-  card's hop *test* stays). Days before Dec 21 keep both, so logged sessions still match their plan, and logged
-  sets of either exercise stay visible in Progress. Code: `POGO_AND_Y_DROPPED_FROM` in Strength.kt.
+### Amendment, Dec 21 2026 — no pogo hops, no posture moves (your request)
+- From Dec 21 the strength sessions have no pogo hops and no posture pair (prone Y raise, chin nod). The calf
+  guidance no longer lists hops as an exercise (the calf card's hop *test* stays). Days before Dec 21 keep them, so
+  logged sessions still match their plan, and logged sets stay visible in Progress. Code:
+  `POGO_AND_POSTURE_DROPPED_FROM` in Strength.kt.
+
+### Amendment, Dec 21 2026 — shorter rests (your request: 2 minutes felt too long)
+- Phase 2, Phase 3 and abs days: 60 s when the next set is a different exercise, 90 s before another set of the same
+  exercise (was 90 s – 2 min after every set). The circuit order already gives each exercise several minutes between
+  its own sets. Evidence: Singer 2024 (PMID 39205815; no appreciable hypertrophy difference with rests > 90 s),
+  Zhang 2025 (PMID 39903375; supersets: similar strength and hypertrophy, shorter sessions), Grgic 2018
+  (PMID 28933024; 60–120 s enough for strength in untrained lifters, > 2 min for trained). 60/90 s are app defaults.

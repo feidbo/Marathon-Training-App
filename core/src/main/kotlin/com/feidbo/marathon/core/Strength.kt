@@ -72,8 +72,10 @@ data class StrengthSession(
     val rest: String,
     val minutes: String,
     val notes: List<String>,
-    val restSec: Int,           // rest between sets
+    val restSec: Int,           // rest before another set of the same exercise
     val targetRir: Int,         // reps to leave in the tank
+    /** Rest when the next set is a different exercise (the circuit order already rests each muscle in between). */
+    val switchRestSec: Int = restSec,
 )
 
 object Exercises {
@@ -495,16 +497,16 @@ object Exercises {
     val legCurlMachine = retired("leg_curl", "Seated leg curl (machine)", "Hamstrings")
 
     /** Grouped by equipment: dumbbells (block 1), then bodyweight (block 2), then the machine (block 3, always last). */
-    val routine = listOf(splitSquat, calfRaiseStraight, singleLegRdl, dumbbellRow, weightedCrunch, legRaise, chinNod, pullUp)
+    val routine = listOf(splitSquat, calfRaiseStraight, singleLegRdl, dumbbellRow, weightedCrunch, legRaise, pullUp)
     /** The pulling slot: do one of these — the pull-up with a machine, the row without. */
     val pullChoices = listOf(pullUp, dumbbellRow)
     /** Dropped from the routine but kept so logged sets still show. */
     val retiredOther = listOf(hipThrust)
     /** Not in the strength routine any more, but kept for history (and some for the calf guidance). */
-    val formerRoutine = listOf(calfRaiseBent, calfRaiseSlow, calfRaiseSeated, curlUp, russianTwist, rollOut, sideAbduction, proneYRaise)
+    val formerRoutine = listOf(calfRaiseBent, calfRaiseSlow, calfRaiseSeated, curlUp, russianTwist, rollOut, sideAbduction, proneYRaise, chinNod)
     val stretches = listOf(quadStretch, calfStretchStraight, calfStretchBent)
     val retiredMachines = listOf(legPress, legPressCalf, hipThrustMachine, abductionMachine, legCurlMachine)
-    val all = routine + proneYRaise + calfRaiseBent + calfRaiseSlow + calfRaiseSeated + curlUp + russianTwist + rollOut + sideAbduction + pogoHops + stretches + calfIsometric + retiredOther + retiredMachines
+    val all = routine + proneYRaise + chinNod + calfRaiseBent + calfRaiseSlow + calfRaiseSeated + curlUp + russianTwist + rollOut + sideAbduction + pogoHops + stretches + calfIsometric + retiredOther + retiredMachines
     fun byId(id: String): Exercise? = all.firstOrNull { it.id == id }
 }
 
@@ -512,10 +514,10 @@ object Exercises {
 data class SessionOptions(
     /** Leave out the routine's calf raises (the calf card has its own exercises). */
     val skipCalfRaises: Boolean = false,
-    /** Include the pogo hops (only once the calf is cleared, and only before [POGO_AND_Y_DROPPED_FROM]). */
+    /** Include the pogo hops (only once the calf is cleared, and only before [POGO_AND_POSTURE_DROPPED_FROM]). */
     val plyometrics: Boolean = false,
-    /** Include the prone Y raise beside the chin nod (only before [POGO_AND_Y_DROPPED_FROM]). */
-    val proneYRaise: Boolean = false,
+    /** Include the posture pair, prone Y raise and chin nod (only before [POGO_AND_POSTURE_DROPPED_FROM]). */
+    val posture: Boolean = false,
     /** Sets of each ab exercise (crunch, leg raise) from Phase 2 on: 4 from Dec 21 2026, 3 before (see [abSetsOn]). */
     val absSets: Int = ABS_SETS,
 )
@@ -526,8 +528,16 @@ const val ABS_SETS = 4
 val ABS_VOLUME_FROM: java.time.LocalDate = java.time.LocalDate.of(2026, 12, 21)
 fun abSetsOn(date: java.time.LocalDate): Int = if (date < ABS_VOLUME_FROM) 3 else ABS_SETS
 
-/** Your request, Dec 21 2026: skip the pogo hops, and of the posture pair only the chin nod. Earlier days keep both. */
-val POGO_AND_Y_DROPPED_FROM: java.time.LocalDate = java.time.LocalDate.of(2026, 12, 21)
+/**
+ * Rests from Dec 21 2026 (your request: 2 minutes felt too long). The circuit order gives each exercise several
+ * minutes between its own sets, so moving to the next exercise needs only a short rest. No appreciable difference in
+ * muscle growth with rests over 90 s (Singer 2024); supersets kept strength and muscle gains in shorter sessions
+ * (Zhang 2025); 60–120 s was enough for strength in untrained lifters (Grgic 2018). The 60 s and 90 s are app defaults.
+ */
+const val REST_TEXT = "60 s when you move to the next exercise, 90 s before the same one again"
+
+/** Your request, Dec 21 2026: no pogo hops and no posture pair (prone Y raise, chin nod). Earlier days keep them. */
+val POGO_AND_POSTURE_DROPPED_FROM: java.time.LocalDate = java.time.LocalDate.of(2026, 12, 21)
 
 /**
  * The dumbbell/bodyweight routine for a strength day (docs/decisions.md §1–2).
@@ -548,8 +558,8 @@ fun strengthSession(kind: StrengthKind, options: SessionOptions = SessionOptions
     fun abs(sets: Int, fail: Boolean) = listOf(p(e.weightedCrunch, sets, 12, toFailure = fail), p(e.legRaise, sets, 10, toFailure = fail))
     // Posture (your request, Dec 18 2026): two short floor moves wherever the abs are, so twice a week from Phase 2 on.
     // Learning week and Phase 1 were over by then and stay as they were.
-    fun posture(sets: Int) = (if (options.proneYRaise) listOf(p(e.proneYRaise, sets, 12)) else emptyList()) +
-        p(e.chinNod, 1, 10, "10 × 10-s holds")
+    // Dropped from Dec 21 2026 (your request); earlier days keep them.
+    fun posture(sets: Int) = if (options.posture) listOf(p(e.proneYRaise, sets, 12), p(e.chinNod, 1, 10, "10 × 10-s holds")) else emptyList()
     // Calves: one exercise, 3 sets, the last to failure (your system, Nov 28 2026).
     fun calf(sets: Int, fail: Boolean) = p(e.calfRaiseStraight, sets, 20, toFailure = fail)
     val plyo = options.plyometrics
@@ -571,7 +581,7 @@ fun strengthSession(kind: StrengthKind, options: SessionOptions = SessionOptions
             )) + abs(3, true),
             effort = "Hard, about 3 reps left in the tank",
             rest = "60–90 s between sets", minutes = "25–30 min", restSec = 90, targetRir = 3,
-            notes = standardNotes(posture = false, plyo = false, proneY = false) + "Main lifts 3 sets (was 2 × 12): more weekly sets give a bit more strength (Ralston 2017).",
+            notes = standardNotes(posture = false, plyo = false) + "Main lifts 3 sets (was 2 × 12): more weekly sets give a bit more strength (Ralston 2017).",
         )
         StrengthKind.PHASE2 -> StrengthSession(
             kind, build(listOf(
@@ -579,8 +589,8 @@ fun strengthSession(kind: StrengthKind, options: SessionOptions = SessionOptions
                 p(e.singleLegRdl, 3, 6, "5–6"), p(e.pullUp, 3, 8),
             ) + if (plyo) listOf(p(e.pogoHops, 3, 10)) else emptyList()) + abs(options.absSets, true) + posture(2),
             effort = "Heavy, about 2 reps left in the tank",
-            rest = "90 s – 2 min between sets", minutes = "30–35 min", restSec = 120, targetRir = 2,
-            notes = standardNotes(plyo = plyo, proneY = options.proneYRaise) + "Heavy loads (≈ 5–6 hard reps) are what improved runners' economy and race times " +
+            rest = REST_TEXT, minutes = "30–35 min", restSec = 90, switchRestSec = 60, targetRir = 2,
+            notes = standardNotes(posture = options.posture, plyo = plyo) + "Heavy loads (≈ 5–6 hard reps) are what improved runners' economy and race times " +
                 "in the meta-analyses (Llanos-Lagos 2024).",
         )
         StrengthKind.PHASE3 -> StrengthSession(
@@ -589,17 +599,16 @@ fun strengthSession(kind: StrengthKind, options: SessionOptions = SessionOptions
                 p(e.singleLegRdl, 2, 5), p(e.pullUp, 1, 8),
             ) + if (plyo) listOf(p(e.pogoHops, 2, 10)) else emptyList()) + abs(options.absSets, true) + posture(2),
             effort = "Heavy, about 2 reps left in the tank — keep the loads heavy",
-            rest = "90 s – 2 min between sets", minutes = "About 25 min", restSec = 120, targetRir = 2,
-            notes = standardNotes(plyo = plyo, proneY = options.proneYRaise) + "One heavy session a week holds your strength (Spiering 2021).",
+            rest = REST_TEXT, minutes = "About 25 min", restSec = 90, switchRestSec = 60, targetRir = 2,
+            notes = standardNotes(posture = options.posture, plyo = plyo) + "One heavy session a week holds your strength (Spiering 2021).",
         )
         StrengthKind.ABS -> StrengthSession(
             kind, abs(options.absSets, true) + posture(2),
             effort = "Hard — every set but the last at the target, the last to failure",
-            rest = "60–90 s between sets", minutes = "About 15 min", restSec = 90, targetRir = 2,
-            notes = listOf(
+            rest = REST_TEXT, minutes = "About 15 min", restSec = 90, switchRestSec = 60, targetRir = 2,
+            notes = listOfNotNull(
                 "Your second ab session this week, so the abs get trained twice a week all the way to the taper.",
-                if (options.proneYRaise) "The two posture moves (prone Y raise, chin nod) come along, so they're twice a week too."
-                else "The chin nod comes along, so it's twice a week too.",
+                if (options.posture) "The two posture moves (prone Y raise, chin nod) come along, so they're twice a week too." else null,
                 "Do it after the run, or later in the day.",
                 "Same targets as this week's strength day: last week's failure set sets the reps.",
             ),
@@ -619,13 +628,12 @@ fun strengthSession(kind: StrengthKind, options: SessionOptions = SessionOptions
     return session?.let { it.copy(items = it.items.sortedBy { rx -> rx.exercise.block }) }
 }
 
-private fun standardNotes(posture: Boolean = true, plyo: Boolean, proneY: Boolean) = listOf(
+private fun standardNotes(posture: Boolean, plyo: Boolean) = listOf(
     "Lift first, then run — or run later in the day (Eddens 2018).",
     "Warm up with one light set of split squats and single-leg RDLs.",
     "Block 1, dumbbells: split squat, calf raise, single-leg RDL (and the dumbbell row on days without a pull-up " +
         "machine), weighted crunch. Block 2, bodyweight: " + (if (plyo) "pogo hops, " else "") + "Roman chair leg raise" +
-        (if (posture) (if (proneY) ", then the posture pair, prone Y raise and chin nod (about 4 minutes)" else ", then the chin nod")
-        else "") + ". Block 3, " +
+        (if (posture) ", then the posture pair, prone Y raise and chin nod (about 4 minutes)" else "") + ". Block 3, " +
         "machine: the assisted pull-up, always last. One set of each in a block, then repeat the block.",
     "Calf raise, crunch and leg raise: every set but the last at the target, the last set to failure. The failure " +
         "set's reps are next week's target.",
