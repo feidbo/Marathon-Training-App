@@ -253,8 +253,9 @@ object InjuryMode {
      */
     fun sessionOptions(calf: CalfStatus, injured: Boolean, date: java.time.LocalDate? = null) = SessionOptions(
         skipCalfRaises = injured || CalfGuide.skipRoutineCalfRaises(calf),
-        plyometrics = !injured && CalfGuide.plyometricsAllowed(calf),
+        plyometrics = !injured && CalfGuide.plyometricsAllowed(calf) && date != null && date < POGO_AND_Y_DROPPED_FROM,
         absSets = date?.let(::abSetsOn) ?: ABS_SETS,
+        proneYRaise = date != null && date < POGO_AND_Y_DROPPED_FROM,
     )
 
     /** Plain-text summary of one check-in, for lists and the progress report. */

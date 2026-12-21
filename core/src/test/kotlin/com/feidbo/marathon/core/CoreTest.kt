@@ -316,7 +316,7 @@ class ProgressionTest {
         // Dumbbells, then bodyweight, then the machine; the pull-up is always last (user request, Nov 2026).
         assertEquals(listOf("split_squat", "calf_raise_straight", "single_leg_rdl", "dumbbell_row",
             "crunch_weighted", "roman_chair_leg_raise", "assisted_pull_up"), p1.items.map { it.exercise.id })
-        assertEquals(listOf("crunch_weighted", "roman_chair_leg_raise", "prone_y_raise", "chin_nod"),
+        assertEquals(listOf("crunch_weighted", "roman_chair_leg_raise", "chin_nod"),
             strengthSession(StrengthKind.ABS)!!.items.map { it.exercise.id })
         assertTrue(strengthSession(StrengthKind.ABS)!!.items.filter { it.exercise.id != "prone_y_raise" && it.exercise.id != "chin_nod" }
             .all { it.sets == ABS_SETS && it.toFailure })
@@ -326,8 +326,11 @@ class ProgressionTest {
             val groups = s.items.map { if (it.exercise.inverted) 2 else if (it.exercise.usesWeight) 0 else 1 }
             assertEquals(groups.sorted(), groups)
         }
+        assertEquals(listOf("roman_chair_leg_raise", "chin_nod", "assisted_pull_up"),
+            strengthSession(StrengthKind.PHASE2)!!.items.map { it.exercise.id }.takeLast(3))
+        // Before Dec 21 2026 the session had the pogo hops and the prone Y raise; those days keep them.
         assertEquals(listOf("pogo_hops", "roman_chair_leg_raise", "prone_y_raise", "chin_nod", "assisted_pull_up"),
-            strengthSession(StrengthKind.PHASE2)!!.items.map { it.exercise.id }.takeLast(5))
+            strengthSession(StrengthKind.PHASE2, SessionOptions(plyometrics = true, proneYRaise = true))!!.items.map { it.exercise.id }.takeLast(5))
         val row = p1.items.first { it.exercise.id == "dumbbell_row" }
         assertEquals(p1.items.first { it.exercise.id == "assisted_pull_up" }.sets, row.sets)
         assertEquals("8–10/arm", row.repsShown)
@@ -336,10 +339,28 @@ class ProgressionTest {
         assertTrue(Exercises.byId("hip_thrust_db")!!.retired)   // logged sets still resolve
         val p2 = strengthSession(StrengthKind.PHASE2)!!
         assertEquals(6, p2.items.first { it.exercise.id == "single_leg_rdl" }.reps)
-        assertTrue(p2.items.any { it.exercise.id == "pogo_hops" })
-        assertTrue(strengthSession(StrengthKind.PHASE2, SessionOptions(plyometrics = false))!!.items.none { it.exercise.id == "pogo_hops" })
+        assertTrue(p2.items.none { it.exercise.id == "pogo_hops" })
+        assertTrue(strengthSession(StrengthKind.PHASE2, SessionOptions(plyometrics = true))!!.items.any { it.exercise.id == "pogo_hops" })
         assertTrue(strengthSession(StrengthKind.PHASE1, SessionOptions(skipCalfRaises = true))!!.items.none { it.exercise.calf })
         assertTrue(strengthSession(StrengthKind.LIGHT)!!.items.none { it.exercise.id == "pogo_hops" })
+    }
+
+    @Test fun noPogoHopsAndOnlyTheChinNodFromDec21() {
+        // Your request, Dec 21 2026. Days before keep what they were planned with, so logged sessions still match.
+        val calf = CalfStatus()
+        fun ids(date: LocalDate) = strengthSession(StrengthKind.PHASE2, InjuryMode.sessionOptions(calf, false, date))!!.items.map { it.exercise.id }
+        assertTrue(ids(LocalDate.of(2026, 12, 17)).containsAll(listOf("pogo_hops", "prone_y_raise", "chin_nod")))
+        for (d in listOf(LocalDate.of(2026, 12, 21), LocalDate.of(2027, 2, 8))) {
+            val now = ids(d)
+            assertTrue(now.none { it == "pogo_hops" || it == "prone_y_raise" })
+            assertTrue("chin_nod" in now)
+        }
+        // The calf guidance has no hops either; the Y raise still resolves for logged history.
+        assertTrue(CalfStage.entries.flatMap { it.exercises }.none { it.exercise.id == "pogo_hops" })
+        assertEquals(Exercises.proneYRaise, Exercises.byId("prone_y_raise"))
+        assertTrue(Exercises.formerRoutine.contains(Exercises.proneYRaise))
+        val abs = strengthSession(StrengthKind.ABS, InjuryMode.sessionOptions(calf, false, LocalDate.of(2026, 12, 22)))!!
+        assertTrue(abs.notes.none { "prone Y" in it })
     }
 
     @Test fun postureMovesTwiceAWeekAndThreePullUpSets() {
@@ -357,7 +378,8 @@ class ProgressionTest {
         for (k in StrengthKind.entries) strengthSession(k)?.let { s ->
             val ids = s.items.map { it.exercise.id }
             if (k in past) { assertTrue(k.name, "chin_nod" !in ids && "prone_y_raise" !in ids); return@let }
-            val y = s.items.first { it.exercise.id == "prone_y_raise" }
+            assertTrue(k.name, "prone_y_raise" !in ids)   // chin nod only from Dec 21 2026
+            val y = strengthSession(k, SessionOptions(proneYRaise = true))!!.items.first { it.exercise.id == "prone_y_raise" }
             val nod = s.items.first { it.exercise.id == "chin_nod" }
             assertEquals(2, y.sets); assertEquals(12, y.reps)
             assertEquals(1, nod.sets); assertEquals("10 × 10-s holds", nod.repsShown)
@@ -543,7 +565,7 @@ class ProgressionTest {
 
     @Test fun bodyweightGetsNoLoadAdvice() {
         assertNull(loadAdvice(squat, StrengthKind.PHASE1, thu.date, listOf(entry(mon, "split_squat", 0.0, listOf(12, 12), rir = 3, bodyweight = true))))
-        val hops = strengthSession(StrengthKind.PHASE2)!!.items.first { it.exercise.id == "pogo_hops" }
+        val hops = strengthSession(StrengthKind.PHASE2, SessionOptions(plyometrics = true))!!.items.first { it.exercise.id == "pogo_hops" }
         assertNull(loadAdvice(hops, StrengthKind.PHASE2, thu.date, listOf(entry(mon, "pogo_hops", 0.0, listOf(10, 10), rir = 3))))
         // A bodyweight set never triggers the "enter the weight" warning.
         val tips = strengthFeedback(squat, ExerciseLog("split_squat", listOf(SetLog(0.0, 10)), rir = 3, bodyweight = true), null, StrengthKind.PHASE1)
@@ -1217,7 +1239,8 @@ class AvailabilityTest {
         assertTrue(t2.single().text.contains("10 × 10-s holds"))
         assertFalse(t2.single().text.contains("heavy"))
         // Every exercise outside the posture pair still gets the effort question.
-        assertTrue(Exercises.routine.filter { it.controlWork }.map { it.id }.toSet() == setOf("chin_nod", "prone_y_raise"))
+        assertTrue(Exercises.routine.filter { it.controlWork }.map { it.id }.toSet() == setOf("chin_nod"))
+        assertTrue(Exercises.proneYRaise.controlWork)
     }
 
     @Test fun changingBlockedDaysLeavesThePastAlone() {

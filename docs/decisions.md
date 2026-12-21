@@ -543,3 +543,9 @@ Evidence: `docs/evidence/nutrition.md` (lean-out, L1–L6) and `docs/evidence/ab
   about 1,700 kcal, lists what flavor add-ons cost (granola, blueberries, honey, cheddar) and backups for a missed
   meal. Floor 125 g (1.6 g/kg, Morton 2018); aim 175 g (2.2 g/kg, Hector & Phillips 2018). Food values: USDA
   FoodData Central. Evidence: nutrition.md L7.
+
+### Amendment, Dec 21 2026 — no pogo hops, chin nod only (your request)
+- From Dec 21 the strength sessions have no pogo hops, and the posture work is the chin nod alone (10 × 10-s holds,
+  both abs days); the prone Y raise is dropped. The calf guidance no longer lists hops as an exercise (the calf
+  card's hop *test* stays). Days before Dec 21 keep both, so logged sessions still match their plan, and logged
+  sets of either exercise stay visible in Progress. Code: `POGO_AND_Y_DROPPED_FROM` in Strength.kt.

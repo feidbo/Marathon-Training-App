@@ -398,14 +398,15 @@ fun LogScreen(
                             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                         if (injured) {
-                            Text("Injury mode: no standing calf raises or hops today. Do the rest only if the foot stays " +
+                            Text("Injury mode: no standing calf raises today. Do the rest only if the foot stays " +
                                 "pain-free, and skip any lift that hurts it.",
                                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
                         } else if (options.skipCalfRaises) {
                             Text("Calf raises are left out today — your Calf card on the Today screen has your calf exercises.",
                                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
                         }
-                        if (!injured && !options.plyometrics && day.strength in setOf(StrengthKind.PHASE2, StrengthKind.PHASE3)) {
+                        if (!injured && !options.plyometrics && day.strength in setOf(StrengthKind.PHASE2, StrengthKind.PHASE3) &&
+                            day.date < com.feidbo.marathon.core.POGO_AND_Y_DROPPED_FROM) {
                             Text("Pogo hops join once your calf passes its hop test (Calf card).",
                                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
                         }

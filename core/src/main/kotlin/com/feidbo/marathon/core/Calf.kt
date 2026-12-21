@@ -54,7 +54,6 @@ enum class CalfStage(
             STRENGTHEN -> listOf(
                 CalfExercise(Exercises.calfRaiseStraight, "With a dumbbell on strength days; 3 × 15 bodyweight on other days", "App default."),
                 CalfExercise(Exercises.calfRaiseBent, "With a dumbbell on strength days; 3 × 15 bodyweight on other days", "App default."),
-                CalfExercise(Exercises.pogoHops, "3 × 10 pogo hops, then single-leg hops", "App default."),
             )
             RETURN -> listOf(
                 CalfExercise(Exercises.calfRaiseStraight, "Keep loading with the strength routine"),

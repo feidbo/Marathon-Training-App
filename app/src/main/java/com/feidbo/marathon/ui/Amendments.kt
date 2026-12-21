@@ -25,7 +25,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
 /** Bump when there's a new "What's new" note to show once after updating. */
-const val WHATS_NEW_VERSION = 24
+const val WHATS_NEW_VERSION = 25
 
 /** One change from the original plan document, with what it rests on (docs/decisions.md, docs/evidence/). */
 private class Amendment(val title: String, val was: String, val now: String, val evidence: String, val strength: String)
@@ -191,6 +191,16 @@ private val amendments = listOf(
             "More weekly sets, more growth (Pelland 2026). The ±0.25 band, 200 kcal step and set count are app defaults.",
         "Moderate (direction) / Judgment (numbers)",
     ),
+    Amendment(
+        "No pogo hops; chin nod only (Dec 21 2026)",
+        "Pogo hops in Phase 2–3 once the calf was cleared; posture pair of prone Y raise 2 × 12 and chin nod on both abs days.",
+        "No pogo hops (strength sessions and the calf guidance). Of the posture pair, only the chin nod (10 × 10-second " +
+            "holds) on both abs days. Days before Dec 21 keep what they had.",
+        "Your choice. Hops were the plyometric part of the routine; plyometrics alone didn't significantly improve " +
+            "running economy overall in the runner meta-analysis (Llanos-Lagos 2024; a sub-group effect at slower speeds). " +
+            "The chin nod is the deep-neck-flexor exercise from Suvarnnato 2019.",
+        "Your choice",
+    ),
 )
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -254,6 +264,8 @@ fun WhatsNewDialog(onDismiss: () -> Unit, onOpenAmendments: () -> Unit) {
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 listOf(
+                    "🦘 Pogo hops are out, and of the posture moves only the chin nod stays (your request). Your logged " +
+                        "sessions keep what they had.",
                     "🥚 Protein made realistic: the lean-out card shows that your Food-tab meals already reach about 170 g " +
                         "(breakfast 49 g, each prepped meal about 60 g) at about 1,700 kcal, plus what flavor add-ons cost " +
                         "(¼ cup granola +101 kcal, 1 oz cheddar +113 kcal) and backups if you miss a meal. Values from USDA " +

@@ -387,7 +387,7 @@ private fun DayContent(
             Text(session.effort, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Text(
                 when {
-                    injured -> "Injury mode: no standing calf raises or hops. Do the rest only if the foot stays pain-free, " +
+                    injured -> "Injury mode: no standing calf raises. Do the rest only if the foot stays pain-free, " +
                         "and skip any lift that hurts it. Tap an exercise to see how."
                     day.strength == StrengthKind.ABS -> "Abs after the run, or later in the day. Tap an exercise to see how."
                     else -> (if (calf.flagged && day.run.isRun) "Run first, then lift (calf guidance). " else "Lift first, then run. ") +
@@ -545,7 +545,7 @@ private fun WorkoutHero(state: UiState, sd: ScheduledDay) {
                     Text("Plan said ${formatMiles(sd.original.miles)} mi", color = Gold, style = MaterialTheme.typography.labelLarge)
                 }
             } else if (sd.adjustments.any { it.kind == AdjustmentKind.INJURY }) {
-                Text(if (day.strength.isPlanned) "Strength is still on, without calf raises or hops." else "No running while the foot heals.",
+                Text(if (day.strength.isPlanned) "Strength is still on, without calf raises." else "No running while the foot heals.",
                     color = Color.White.copy(alpha = 0.9f))
             } else if (day.strength.isPlanned) {
                 Text("No run today — just strength.", color = Color.White.copy(alpha = 0.9f))
