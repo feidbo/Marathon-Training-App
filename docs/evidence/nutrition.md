@@ -175,3 +175,26 @@ marathon. Your Garmin scale on Dec 18: 175.3 lb, 18.6% body fat. All PMIDs below
 - Stops at the goal weight you set in Settings; the app doesn't pick a body-fat target, because no study gives the
   body fat at which abs show (see "Not found" above) and scale body fat is rough (L6).
 - Not used: fat burners, fasted cardio (T3: no difference), meal timing tricks (T1), spot-reduction claims (abs A1).
+
+## Reaching the protein aim with ordinary food (added Dec 21 2026, your request)
+"175 g is a lot — give realistic, proven recommendations", then "how many calories is that? I'd add cheese or
+granola." PMIDs checked on PubMed (eutils).
+
+### L7. Morton RW, et al. Br J Sports Med 2018;52:376–384 (PMID 28698222) — ABS (meta-analysis, 49 RCTs, 1863 people)
+- With resistance training, "protein intakes at amounts greater than ~1.6 g/kg/day do not further contribute
+  RET-induced gains in FFM". Not a deficit; so the app shows 1.6 g/kg (125 g at 175 lb) as the floor and keeps
+  2.2 g/kg (L1) as the aim.
+
+### The day the card shows (computed by the app from USDA FoodData Central values in FoodData.kt)
+- The Food tab's own meals already reach the aim, so nothing extra is added:
+  - breakfast (2 quiche muffins + 200 g Greek yogurt with a 30 g scoop of whey): 49 g protein, 436 kcal;
+  - lunch and dinner: prepped meals sized to about 60 g protein and 650 kcal each (MealPrep);
+  - total about 169 g protein, about 1,700 kcal (1,620–1,710 kcal with the two default menus).
+- Flavor add-ons and what each adds (FDC portion weights): ¼ cup granola, 24 g (half the ½-cup 48 g serving of
+  FDC 173892) = 101 kcal, 3 g protein; ½ cup blueberries, 74 g (FDC 171711) = 42 kcal; 1 tbsp honey, 21 g
+  (FDC 169640) = 64 kcal; 1 oz cheddar, 28 g (FDC 173414) = 113 kcal, 6 g protein. Granola differs a lot by brand;
+  the label wins.
+- If a meal is missed: a cup of 2% cottage cheese, 226 g (FDC 172182) = 24 g, 183 kcal; 3 large hard-boiled eggs,
+  150 g (FDC 173424) = 19 g, 233 kcal; a cup of 1% milk, 244 g (FDC 170872) = 8 g, 102 kcal.
+- No pork or fish. These are guidance, not recipe-deck items (the deck stays lunch/dinner only).
+- No calorie target is shown (your choice, Dec 19): the weigh-in trend decides, in 200 kcal steps.

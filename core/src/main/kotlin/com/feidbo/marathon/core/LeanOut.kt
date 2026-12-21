@@ -57,6 +57,46 @@ object LeanOut {
     /** Daily protein target in grams for a body weight in pounds, rounded to 5 g. */
     fun proteinTarget(lb: Double): Int = ((PROTEIN_G_PER_KG * lb / 2.2046) / 5).roundToInt() * 5
 
+    /**
+     * The floor: in a 49-trial meta-analysis, protein above about 1.6 g/kg a day added no more muscle with lifting
+     * (Morton 2018; those trials weren't in a deficit, which is why the aim is higher).
+     */
+    const val PROTEIN_FLOOR_G_PER_KG = 1.6
+    fun proteinFloor(lb: Double): Int = ((PROTEIN_FLOOR_G_PER_KG * lb / 2.2046) / 5).roundToInt() * 5
+
+    /** A food and what it adds; amounts from USDA FoodData Central (FoodData.kt) and its portion weights. */
+    data class FoodLine(val text: String, val proteinG: Int, val kcal: Int)
+
+    private fun line(text: String, vararg grams: Pair<String, Double>): FoodLine {
+        val m = grams.fold(Macros.ZERO) { acc, (id, g) -> acc + usdaFoods.getValue(id).let { f -> Macros(f.kcal, f.protein, f.carbs, f.fat) } * (g / 100) }
+        return FoodLine(text, m.protein.roundToInt(), m.kcal.roundToInt())
+    }
+
+    /**
+     * The Food tab's day already reaches the aim: the light breakfast (quiche muffins + protein yogurt) and two prepped
+     * meals sized to about [MealPrep.MEAL_PROTEIN] g protein and [MealPrep.MEAL_KCAL] kcal each.
+     */
+    fun mealsProtein(): Int = (Nutrition.breakfast.macros.protein + 2 * MealPrep.MEAL_PROTEIN).roundToInt()
+    fun mealsKcal(): Int = (Nutrition.breakfast.macros.kcal + 2 * MealPrep.MEAL_KCAL).roundToInt()
+
+    // FoodData Central portion weights: granola ½ cup = 48 g (173892), blueberries 1 cup = 148 g (171711), honey 1 tbsp
+    // = 21 g (169640), cheddar 1 slice = 1 oz = 28 g (173414), cottage cheese 1 cup = 226 g (172182), large egg 50 g
+    // (173424), 1% milk 1 cup = 244 g (170872).
+    /** Flavor, and what each costs. */
+    val addOns: List<FoodLine> = listOf(
+        line("¼ cup granola", "granola" to 24.0),
+        line("½ cup blueberries", "blueberries" to 74.0),
+        line("1 tbsp honey", "honey" to 21.0),
+        line("1 oz cheddar (a slice)", "cheddar" to 28.0),
+    )
+
+    /** If a meal gets missed. */
+    val backups: List<FoodLine> = listOf(
+        line("a cup of 2% cottage cheese", "cottage" to 226.0),
+        line("3 hard-boiled eggs", "egg" to 150.0),
+        line("a cup of 1% milk", "milk" to 244.0),
+    )
+
     /** Weeks to go from [fromLb] to [goalLb] at [RATE_PCT] a week; null if already there. */
     fun weeksToGoal(fromLb: Double, goalLb: Double): Int? =
         if (goalLb <= 0 || fromLb <= goalLb) null else ceil(ln(goalLb / fromLb) / ln(1 - RATE_PCT / 100)).toInt()

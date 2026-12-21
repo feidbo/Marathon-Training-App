@@ -25,7 +25,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
 /** Bump when there's a new "What's new" note to show once after updating. */
-const val WHATS_NEW_VERSION = 23
+const val WHATS_NEW_VERSION = 24
 
 /** One change from the original plan document, with what it rests on (docs/decisions.md, docs/evidence/). */
 private class Amendment(val title: String, val was: String, val now: String, val evidence: String, val strength: String)
@@ -254,6 +254,10 @@ fun WhatsNewDialog(onDismiss: () -> Unit, onOpenAmendments: () -> Unit) {
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 listOf(
+                    "🥚 Protein made realistic: the lean-out card shows that your Food-tab meals already reach about 170 g " +
+                        "(breakfast 49 g, each prepped meal about 60 g) at about 1,700 kcal, plus what flavor add-ons cost " +
+                        "(¼ cup granola +101 kcal, 1 oz cheddar +113 kcal) and backups if you miss a meal. Values from USDA " +
+                        "FoodData Central.",
                     "🔥 New goal, a shredded six-pack: the Today screen has a lean-out card. Type your morning weight from " +
                         "your scale; it compares this week's average with last week's, aims for 1% of your weight a " +
                         "week, says when to eat about 200 kcal a day more or less, and gives today's protein (2.2 g per " +

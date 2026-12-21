@@ -191,7 +191,7 @@ class ScreenshotTest {
 
     @Test fun leanOutCard() {
         // Two weeks of morning weigh-ins at about 1% a week, a goal set, injury mode on; and the empty state.
-        paparazzi.unsafeUpdateConfig(DeviceConfig.PIXEL_5.copy(screenHeight = 2600, softButtons = false))
+        paparazzi.unsafeUpdateConfig(DeviceConfig.PIXEL_5.copy(screenHeight = 3200, softButtons = false))
         val today = com.feidbo.marathon.core.Plan.dayOn(java.time.LocalDate.of(2027, 1, 2))!!
         val w = (0..13).map { com.feidbo.marathon.core.WeighIn(today.index - 13 + it, 177.0 - it * 0.25) }
         paparazzi.snapshot {

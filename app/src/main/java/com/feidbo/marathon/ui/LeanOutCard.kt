@@ -1,5 +1,6 @@
 package com.feidbo.marathon.ui
 
+import kotlin.math.roundToInt
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -77,10 +78,7 @@ fun LeanOutCard(
                 else -> MaterialTheme.colorScheme.onSurface
             })
         val weight = trend?.avgLb ?: weighIns.maxByOrNull { it.dayIndex }?.lb
-        weight?.let {
-            Text("Protein today: about ${LeanOut.proteinTarget(it)} g (${fmt("%.1f", LeanOut.PROTEIN_G_PER_KG)} g per kg), " +
-                "spread over 3–4 meals.", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
-        }
+        weight?.let { ProteinPlan(it) }
         val avg = trend?.avgLb
         Text(
             when {
@@ -105,4 +103,39 @@ fun LeanOutCard(
             )
         }
     }
+}
+
+/** How to actually reach the protein aim with ordinary food: four feedings, two of them the prepped meals. */
+@Composable
+private fun ProteinPlan(lb: Double) {
+    val aim = LeanOut.proteinTarget(lb)
+    val floor = LeanOut.proteinFloor(lb)
+    val muted = MaterialTheme.colorScheme.onSurfaceVariant
+    val mealP = com.feidbo.marathon.core.MealPrep.MEAL_PROTEIN.toInt()
+    val mealK = com.feidbo.marathon.core.MealPrep.MEAL_KCAL.toInt()
+    val b = com.feidbo.marathon.core.Nutrition.breakfast.macros
+    fun kcal(n: Int) = "%,d".format(n)
+    Spacer(Modifier.height(4.dp))
+    Text("Protein: aim for about $aim g, at least $floor g", style = MaterialTheme.typography.titleSmall)
+    Text("Your Food-tab meals already get there:", style = MaterialTheme.typography.bodySmall, color = muted)
+    Text("Breakfast  ${b.protein.roundToInt()} g · ${b.kcal.roundToInt()} kcal: 2 quiche muffins + Greek yogurt with a scoop of protein",
+        style = MaterialTheme.typography.bodyMedium)
+    Text("Lunch  ≈ $mealP g · ≈ $mealK kcal: your prepped meal", style = MaterialTheme.typography.bodyMedium)
+    Text("Dinner  ≈ $mealP g · ≈ $mealK kcal: your prepped meal", style = MaterialTheme.typography.bodyMedium)
+    Text("Total ≈ ${LeanOut.mealsProtein()} g protein, ≈ ${kcal((LeanOut.mealsKcal() / 100.0).roundToInt() * 100)} kcal.", style = MaterialTheme.typography.bodyMedium)
+    Spacer(Modifier.height(4.dp))
+    Text("Make it taste good. Each one adds:", style = MaterialTheme.typography.titleSmall)
+    Text(LeanOut.addOns.joinToString("\n") { "• ${it.text}: +${it.kcal} kcal" + if (it.proteinG >= 2) ", +${it.proteinG} g protein" else "" } +
+        "\n• Salt, pepper, hot sauce, cinnamon: next to nothing",
+        style = MaterialTheme.typography.bodyMedium)
+    Text("Missed a meal? " + LeanOut.backups.joinToString(", ") { "${it.text} (${it.proteinG} g, ${it.kcal} kcal)" }
+        .replaceFirstChar { it.uppercase() } +
+        ", or a protein shake (check the label).", style = MaterialTheme.typography.bodySmall, color = muted)
+    Text(
+        "Add-ons count toward the day: the weigh-in trend tells you if the total is right, and they're the first thing " +
+            "to trim if the loss stalls. If a day goes sideways, $floor g (1.6 g per kg) still covers most of the " +
+            "benefit: in a 49-trial review, protein above that added no more muscle with lifting (Morton 2018, not in a " +
+            "diet). The extra up to $aim g is for the deficit (Hector & Phillips 2018).",
+        style = MaterialTheme.typography.bodySmall, color = muted,
+    )
 }

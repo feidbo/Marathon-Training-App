@@ -1,5 +1,6 @@
 package com.feidbo.marathon.core
 
+import kotlin.math.roundToInt
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -1292,5 +1293,23 @@ class AvailabilityTest {
         // 175.3 → 159 lb at 1% a week: 10 weeks.
         assertEquals(10, LeanOut.weeksToGoal(175.3, 159.0))
         assertNull(LeanOut.weeksToGoal(158.0, 159.0))
+    }
+
+    @Test fun proteinPlanIsReachableWithOrdinaryFood() {
+        // The Food tab's breakfast + two prepped meals already land near the 2.2 g/kg aim at today's weight.
+        assertEquals(49, Nutrition.breakfast.macros.protein.roundToInt())
+        assertEquals(169, LeanOut.mealsProtein())
+        assertTrue(kotlin.math.abs(LeanOut.mealsProtein() - LeanOut.proteinTarget(175.3)) <= 10)
+        assertEquals(1736, LeanOut.mealsKcal())
+        // Add-ons and backups from USDA values (FoodData.kt) and FoodData Central portion weights.
+        assertEquals(listOf(101, 42, 64, 113), LeanOut.addOns.map { it.kcal })   // granola, blueberries, honey, cheddar
+        assertEquals(listOf(3, 1, 0, 6), LeanOut.addOns.map { it.proteinG })
+        assertEquals(listOf(24, 19, 8), LeanOut.backups.map { it.proteinG })      // cottage cheese, eggs, milk
+        assertEquals(listOf(183, 233, 102), LeanOut.backups.map { it.kcal })
+        // Floor: 1.6 g/kg (Morton 2018) = 125 g at 175.3 lb.
+        assertEquals(125, LeanOut.proteinFloor(175.3))
+        // Nothing with pork or fish.
+        val all = (LeanOut.addOns + LeanOut.backups).joinToString { it.text.lowercase() }
+        assertFalse(listOf("pork", "bacon", "ham", "tuna", "salmon", "fish").any { it in all })
     }
 }

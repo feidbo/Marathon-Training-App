@@ -537,3 +537,9 @@ Evidence: `docs/evidence/nutrition.md` (lean-out, L1–L6) and `docs/evidence/ab
   18.6% → about 158.5 lb and ~10% by Feb 27 at 1% a week. Scale body fat can be off by several points (L6).
 - **Abs:** 4 sets each of the weighted crunch and Roman chair leg raise from Dec 21 (16 a week, was 12), last set to
   failure, in the same two sessions (Pelland 2026; Schoenfeld 2019). Running and the rest of strength unchanged.
+
+### Amendment, Dec 21 2026 — protein you can actually eat (your request)
+- The lean-out card shows that the Food tab's breakfast and two prepped meals already give about 169 g protein at
+  about 1,700 kcal, lists what flavor add-ons cost (granola, blueberries, honey, cheddar) and backups for a missed
+  meal. Floor 125 g (1.6 g/kg, Morton 2018); aim 175 g (2.2 g/kg, Hector & Phillips 2018). Food values: USDA
+  FoodData Central. Evidence: nutrition.md L7.

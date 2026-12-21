@@ -270,5 +270,21 @@
   "f": 3.84,
   "c": 0.0,
   "kcal": 159.0
+ },
+ "cheddar": {
+  "fdc": 173414,
+  "desc": "Cheese, cheddar (Includes foods for USDA's Food Distribution Program)",
+  "p": 22.9,
+  "f": 33.3,
+  "c": 3.37,
+  "kcal": 403.0
+ },
+ "granola": {
+  "fdc": 173892,
+  "desc": "Cereals ready-to-eat, QUAKER, 100% Natural Granola, Oats, Wheat and Honey",
+  "p": 10.6,
+  "f": 11.6,
+  "c": 73.6,
+  "kcal": 421.0
  }
 }
