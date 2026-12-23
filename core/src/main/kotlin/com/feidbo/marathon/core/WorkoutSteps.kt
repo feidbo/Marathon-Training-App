@@ -44,6 +44,13 @@ object WorkoutSteps {
         fun mi(x: Double) = "${formatMiles(x)} mi"
         fun cooldownTo() = WorkoutStep(StepKind.COOLDOWN, "Cool-down", "Easy until you reach ${mi(total)} total.")
         fun warm(w: Double) = WorkoutStep(StepKind.WARMUP, "Warm-up ${mi(w)}", "Easy. $easyEffort")
+        // Repeats are written out one by one ("Tempo 1 of 2 · 10 min", "Easy jog 3 min", "Tempo 2 of 2 · 10 min") so
+        // "2 × 10 min" can't be read as ten 2-minute pieces (your feedback, Dec 23 2026).
+        fun repeats(n: Int, work: (Int) -> String, workDetail: String, jog: String): List<WorkoutStep> =
+            (1..n).flatMap { i ->
+                listOf(WorkoutStep(StepKind.WORK, work(i), workDetail)) +
+                    if (i < n) listOf(WorkoutStep(StepKind.RECOVERY, jog, "Easy jog, don't stop.")) else emptyList()
+            }
         fun extra(rest: String): List<WorkoutStep> =
             rest.trim().trimStart(',', '.', ';').trim().takeIf { it.isNotEmpty() }
                 ?.let { listOf(WorkoutStep(StepKind.NOTE, "Note", it.replaceFirstChar { c -> c.uppercase() })) }.orEmpty()
@@ -53,7 +60,7 @@ object WorkoutSteps {
             val secText = if (sec.isNotEmpty()) "$sec s" else "15–20 s"
             return listOf(
                 WorkoutStep(StepKind.EASY, "Run ${mi(total)} ${if (kind == "shakeout") "very easy" else "easy"}", easyEffort),
-                WorkoutStep(StepKind.WORK, "Then $n × $secText ${if (uphill.isNotEmpty()) "uphill strides" else "strides"}",
+                WorkoutStep(StepKind.WORK, "Then $n ${if (uphill.isNotEmpty()) "uphill strides" else "strides"}, $secText each",
                     "Quick and relaxed (8–9/10), not a sprint." +
                         (if (uphill.isNotEmpty()) " On a gentle hill; walk back down." else "") +
                         " Full recovery between — walk until you feel ready."),
@@ -63,8 +70,8 @@ object WorkoutSteps {
             val (_, w, n, hard, easy) = m.destructured
             return listOf(
                 warm(w.toDouble()),
-                WorkoutStep(StepKind.WORK, "$n × $hard min moderately hard", "By feel — hard but controlled (about 8/10)."),
-                WorkoutStep(StepKind.RECOVERY, "… each followed by $easy min easy", "Easy jog between the hard minutes."),
+                WorkoutStep(StepKind.WORK, "$n rounds: $hard min moderately hard, then $easy min easy",
+                    "Hard part by feel — hard but controlled (about 8/10). Easy part: jog, don't stop."),
                 cooldownTo(),
             )
         }
@@ -72,8 +79,8 @@ object WorkoutSteps {
             val (_, w, n, sec) = m.destructured
             return listOf(
                 warm(w.toDouble()),
-                WorkoutStep(StepKind.WORK, "$n × $sec s uphill, hard", "Effort 8/10 — hard but controlled. Find a steady hill."),
-                WorkoutStep(StepKind.RECOVERY, "… jog back down after each", "Easy jog down to the start = your recovery."),
+                WorkoutStep(StepKind.WORK, "$n hill repeats, $sec s uphill each, hard", "Effort 8/10 — hard but controlled. Find a steady hill."),
+                WorkoutStep(StepKind.RECOVERY, "Jog back down after each one", "Easy jog down to the start = your recovery."),
                 cooldownTo(),
             )
         }
@@ -81,10 +88,7 @@ object WorkoutSteps {
             val (_, w, n, dur, jog) = m.destructured
             return listOf(
                 warm(w.toDouble()),
-                WorkoutStep(StepKind.WORK, "$n × $dur min tempo", tempoDetail),
-                WorkoutStep(StepKind.RECOVERY, "… with $jog min easy jog between", "Easy jog, don't stop."),
-                cooldownTo(),
-            )
+            ) + repeats(n.toInt(), { i -> "Tempo ${i} of $n · $dur min" }, tempoDetail, "Easy jog $jog min") + cooldownTo()
         }
         Regex("""^$NUM mi: $NUM mi warm-up, (\d+) min continuous tempo; cool down$""").find(text)?.let { m ->
             val (_, w, dur) = m.destructured
@@ -94,10 +98,7 @@ object WorkoutSteps {
             val (_, w, n, d, jog, unit) = m.destructured
             return listOf(
                 warm(w.toDouble()),
-                WorkoutStep(StepKind.WORK, "$n × ${mi(d.toDouble())} tempo", tempoDetail),
-                WorkoutStep(StepKind.RECOVERY, "… with $jog $unit easy jog between", "Easy jog, don't stop."),
-                cooldownTo(),
-            )
+            ) + repeats(n.toInt(), { i -> "Tempo ${i} of $n · ${mi(d.toDouble())}" }, tempoDetail, "Easy jog $jog $unit") + cooldownTo()
         }
         Regex("""^$NUM mi: $NUM mi (warm-up|easy), $NUM mi at marathon pace(?: \(see Paces\))?, (?:$NUM mi )?(cool down|easy)$""").find(text)?.let { m ->
             val (_, w, _, mpMi, cool) = m.destructured

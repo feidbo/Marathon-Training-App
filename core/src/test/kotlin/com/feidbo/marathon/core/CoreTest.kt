@@ -646,9 +646,15 @@ class WorkoutStepsTest {
     @Test fun specificWorkouts() {
         val tempo = WorkoutSteps.steps(Plan.dayOn(LocalDate.of(2026, 12, 23))!!, settings)
         assertEquals("Warm-up 1.5 mi", tempo[0].title)
-        assertEquals("2 × 10 min tempo", tempo[1].title)
-        assertEquals("… with 3 min easy jog between", tempo[2].title)
-        assertTrue(tempo[3].detail.contains("5 mi total"))
+        // Each repeat is its own step, so "2 × 10 min" reads as two 10-minute pieces.
+        assertEquals(listOf("Warm-up 1.5 mi", "Tempo 1 of 2 · 10 min", "Easy jog 3 min", "Tempo 2 of 2 · 10 min", "Cool-down"),
+            tempo.map { it.title })
+        assertTrue(tempo[1].detail.contains("comfortably hard"))
+        assertTrue(tempo[4].detail.contains("5 mi total"))
+        val miles = WorkoutSteps.steps(Plan.days.first { "5 × 1 mi at tempo" in it.text }, settings)
+        assertEquals(5, miles.count { it.kind == StepKind.WORK }); assertEquals(4, miles.count { it.kind == StepKind.RECOVERY })
+        assertEquals("Tempo 5 of 5 · 1 mi", miles.last { it.kind == StepKind.WORK }.title)
+        assertEquals("Easy jog 90 s", miles.first { it.kind == StepKind.RECOVERY }.title)
         val mp = WorkoutSteps.steps(Plan.dayOn(LocalDate.of(2027, 1, 27))!!, settings)
         assertEquals("4 mi at marathon pace", mp[1].title)
         assertTrue(mp[1].detail.contains("10:18"))
@@ -657,9 +663,9 @@ class WorkoutStepsTest {
         assertEquals("13 mi easy", long[0].title)
         assertEquals("Last 4 mi at marathon pace", long[1].title)
         val strides = WorkoutSteps.steps(Plan.dayOn(LocalDate.of(2026, 11, 25))!!, settings)
-        assertEquals("Then 6 × 15 s uphill strides", strides[1].title)
+        assertEquals("Then 6 uphill strides, 15 s each", strides[1].title)
         val noSeconds = WorkoutSteps.steps(Plan.dayOn(LocalDate.of(2027, 4, 15))!!, settings)
-        assertEquals("Then 4 × 15–20 s strides", noSeconds[1].title)
+        assertEquals("Then 4 strides, 15–20 s each", noSeconds[1].title)
         val fuel = WorkoutSteps.steps(Plan.dayOn(LocalDate.of(2027, 1, 10))!!, settings)
         assertTrue(fuel.any { it.kind == StepKind.NOTE && it.detail.startsWith("Start practicing fuel") })
     }
