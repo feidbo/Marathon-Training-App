@@ -25,7 +25,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
 /** Bump when there's a new "What's new" note to show once after updating. */
-const val WHATS_NEW_VERSION = 27
+const val WHATS_NEW_VERSION = 28
 
 /** One change from the original plan document, with what it rests on (docs/decisions.md, docs/evidence/). */
 private class Amendment(val title: String, val was: String, val now: String, val evidence: String, val strength: String)
@@ -272,6 +272,10 @@ fun WhatsNewDialog(onDismiss: () -> Unit, onOpenAmendments: () -> Unit) {
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 listOf(
+                    "🏋️ Strength log: tick a set and the page moves to the next one, marked with an outline. It follows the " +
+                        "circuit, or stays on one exercise if you tick two of its sets in a row.",
+                    "🌙 Calmer screens, made for dark mode: the foot check and weigh-in come first on Today, details fold " +
+                        "away until you tap them, and the return-to-run ladder waits for that morning's check-in.",
                     "🔢 Clearer workout steps: repeats are listed one by one — Tempo 1 of 2 · 10 min, Easy jog 3 min, " +
                         "Tempo 2 of 2 · 10 min — and hills, strides and fartlek say how many and how long each.",
                     "🦘 Pogo hops and the posture moves (Y raise, chin nod) are out (your request). Your logged sessions " +

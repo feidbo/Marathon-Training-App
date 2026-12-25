@@ -52,6 +52,7 @@ import com.feidbo.marathon.core.shortDate
 import com.feidbo.marathon.core.workoutTitle
 import com.feidbo.marathon.ui.theme.Gold
 import com.feidbo.marathon.ui.theme.StatusColors
+import com.feidbo.marathon.ui.theme.StatusText
 import java.time.LocalDate
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -151,7 +152,7 @@ private fun Summary(state: UiState) {
         Stat("📅", "${p.fullWeeks}", "full weeks", Modifier.weight(1f))
     }
     Spacer(Modifier.height(10.dp))
-    val planMiles = state.schedule.days.sumOf { it.day.miles }
+    val planMiles = state.schedule.days.sumOf { it.original.miles }
     SectionCard {
         Text("Road to Eugene", style = MaterialTheme.typography.titleSmall)
         Spacer(Modifier.height(6.dp))
@@ -220,7 +221,7 @@ private fun DayRow(state: UiState, sd: ScheduledDay, onClick: () -> Unit) {
                     color = StatusColors.partial)
             }
         }
-        if (log != null && log.xp > 0) Text("+${log.xp}", color = color, fontWeight = FontWeight.Bold)
+        if (log != null && log.xp > 0) Text("+${log.xp}", color = if (log.status == DayStatus.DONE) StatusText.good else MaterialTheme.colorScheme.onSurfaceVariant, fontWeight = FontWeight.Bold)
     }
 }
 
@@ -310,7 +311,7 @@ private fun StrengthSummary(state: UiState, onOpenExercise: (String) -> Unit) {
                             if (change != 0.0) Text(
                                 "${if (better) "📈" else "📉"} ${if (change > 0) "+" else ""}${formatMiles(change)} lb since you started",
                                 style = MaterialTheme.typography.bodySmall,
-                                color = if (better) StatusColors.done else MaterialTheme.colorScheme.onSurfaceVariant,
+                                color = if (better) StatusText.good else MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }
                     }

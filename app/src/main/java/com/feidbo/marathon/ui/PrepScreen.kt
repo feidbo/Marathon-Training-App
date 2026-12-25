@@ -254,12 +254,12 @@ private fun CookDialog(b: PrepBatch, state: UiState, week: Int, actions: FoodAct
         DisposableEffect(Unit) { view.keepScreenOn = true; onDispose { view.keepScreenOn = false } }
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             Column(Modifier.fillMaxSize()) {
-                Row(Modifier.fillMaxWidth().background(lookOf(r.style).band).padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
-                    IconButton(onClick = onClose) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = Color(0xFF222222)) }
+                Row(Modifier.fillMaxWidth().background(lookOf(r.style).shown()).padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
+                    IconButton(onClick = onClose) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = MaterialTheme.colorScheme.onSurface) }
                     Column(Modifier.weight(1f)) {
-                        Text(r.title, style = MaterialTheme.typography.titleMedium, color = Color(0xFF222222), maxLines = 2)
+                        Text(r.title, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface, maxLines = 2)
                         Text("${batchText(b.batches)} · ${b.meals} ${if (b.portion == null) "breakfasts" else "meals"}",
-                            style = MaterialTheme.typography.labelMedium, color = Color(0xFF3A3A3A))
+                            style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
                 Column(

@@ -61,6 +61,8 @@ class InjuryTest {
         assertTrue(InjuryMode.canStartLadder(five, dec14 + 6))
         // Today's check-in not in yet: count up to yesterday.
         assertEquals(5, InjuryMode.painFreeStreak(five, dec14 + 7))
+        // ...but the ladder waits for today's check-in.
+        assertFalse(InjuryMode.canStartLadder(five, dec14 + 7))
         // A missing day breaks the run: the count is of days you checked.
         val gap = foot.copy(checks = checks(dec14, 2) + checks(dec14 + 3, 3))
         assertEquals(3, InjuryMode.painFreeStreak(gap, dec14 + 5))

@@ -137,7 +137,8 @@ fun InjuryCard(
         Text(
             when (phase) {
                 InjuryPhase.REST -> "Resting since ${shortDate(com.feidbo.marathon.core.Plan.start.plusDays(inj.startDay.toLong()))} · " +
-                    "$streak of ${InjuryMode.PAIN_FREE_DAYS} pain-free days"
+                    if (streak >= InjuryMode.PAIN_FREE_DAYS) "$streak pain-free days ✓ (needed ${InjuryMode.PAIN_FREE_DAYS})"
+                    else "$streak of ${InjuryMode.PAIN_FREE_DAYS} pain-free days"
                 InjuryPhase.LADDER -> InjuryMode.ladder[ladder.level].let { l ->
                     "Return to running · " + (if (l.isWalk) "walking test" else "level ${l.number} of ${InjuryMode.ladder.size - 1}") +
                         " · session ${ladder.doneAtLevel + 1} of ${l.repeats}"
@@ -223,6 +224,10 @@ fun InjuryCard(
                         "bone stress injury: get it examined, and start running only once a doctor or physical therapist OKs it.",
                     style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error,
                 )
+                isToday && streak >= InjuryMode.PAIN_FREE_DAYS && inj.checkOn(i) == null -> Text(
+                    "Save this morning's check-in first. If it's pain-free, you can start the return-to-run ladder.",
+                    style = MaterialTheme.typography.bodyMedium,
+                )
                 else -> Text(
                     "Running comes back after ${InjuryMode.PAIN_FREE_DAYS} pain-free days in a row (0/10 walking around, no " +
                         "tender spot), with a walk-run ladder on alternate days.",
@@ -237,6 +242,11 @@ fun InjuryCard(
 
         Spacer(Modifier.height(6.dp))
         Text(SEE_SOMEONE, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        // Opens by itself when a tender spot means the doctor's OK is what running waits for.
+        val waitsForDoctor = inj.everTender && !inj.cleared
+        var more by rememberSaveable { mutableStateOf(waitsForDoctor) }
+        MoreButton(more, "Doctor's OK, end injury mode") { more = !more }
+        if (!more) return@SectionCard
         Text(CLINICIAN_FIRST, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {

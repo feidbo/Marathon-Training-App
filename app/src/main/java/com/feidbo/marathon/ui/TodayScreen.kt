@@ -96,10 +96,10 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.feidbo.marathon.ui.theme.BigNumber
 import com.feidbo.marathon.ui.theme.Gold
-import com.feidbo.marathon.ui.theme.GoldDeep
 import com.feidbo.marathon.ui.theme.Green
 import com.feidbo.marathon.ui.theme.GreenDark
 import com.feidbo.marathon.ui.theme.StatusColors
+import com.feidbo.marathon.ui.theme.StatusText
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
@@ -180,20 +180,26 @@ fun TodayScreen(
                 Text("Check Progress for everything you accomplished.")
             }
             else -> {
+                // Lean-out (Dec 19 2026): from that day on, for today and days already past. The weigh-in is a morning
+                // job, so it always sits right under the day's first card.
+                val weighIn: @Composable () -> Unit = {
+                    if (sd.date <= today && sd.date >= com.feidbo.marathon.core.LeanOut.START) {
+                        LeanOutCard(sd.day, state.data.weighIns, state.settings.leanGoalLb, state.data.injuredOn(sd.index),
+                            onWeighIn, onClearWeighIn)
+                    }
+                }
                 // Injury mode sits on top: it decides what today is.
-                state.data.injuries.lastOrNull { it.covers(sd.index) }?.let { inj ->
+                val injury = state.data.injuries.lastOrNull { it.covers(sd.index) }
+                injury?.let { inj ->
                     InjuryCard(
                         inj, sd.original, isToday = sd.date == today, isFuture = sd.date > today,
                         blocked = Availability.isBlocked(sd.original, state.settings), actions = injuryActions,
                     )
                 }
-                DayContent(state, sd, onLog, onMissed, onOpenExercise, onToggleStretch, onUndo, onStretchDone, calfActions, onMoveStrength, onSwapDay)
+                if (injury != null) weighIn()
+                DayContent(state, sd, onLog, onMissed, onOpenExercise, onToggleStretch, onUndo, onStretchDone, calfActions, onMoveStrength, onSwapDay,
+                    afterHero = { if (injury == null) weighIn() })
                 if (state.data.activeInjury == null && sd.date == today) InjuryOffRow(injuryActions)
-                // Lean-out (Dec 19 2026): from that day on, for today and days already past.
-                if (sd.date <= today && sd.date >= com.feidbo.marathon.core.LeanOut.START) {
-                    LeanOutCard(sd.day, state.data.weighIns, state.settings.leanGoalLb, state.data.injuredOn(sd.index),
-                        onWeighIn, onClearWeighIn)
-                }
             }
         }
 
@@ -295,6 +301,7 @@ private fun DayContent(
     calfActions: CalfActions,
     onMoveStrength: (Int, Boolean) -> Unit = { _, _ -> },
     onSwapDay: (Int, Boolean) -> Unit = { _, _ -> },
+    afterHero: @Composable () -> Unit = {},
 ) {
     val day = sd.day
     val log = state.logs[day.index]
@@ -304,6 +311,7 @@ private fun DayContent(
     if (log != null) LoggedCard(state, sd, onLog, onUndo)
 
     WorkoutHero(state, sd)
+    afterHero()
 
     // Whole-day swap with a rest day (e.g. train tomorrow instead of today).
     val swaps = state.data.effectiveSwaps
@@ -343,8 +351,6 @@ private fun DayContent(
         )
     }
 
-    if (day.isTrainingDay || day.date <= state.today) QuestsCard(state, sd)
-
     if (log == null && day.isTrainingDay) {
         if (isFuture) {
             Text("Coming up — you can log this on the day.", style = MaterialTheme.typography.bodyMedium,
@@ -376,9 +382,14 @@ private fun DayContent(
         }
     }
 
+    // Below the log button, so logging stays within easy reach.
+    if (day.isTrainingDay || day.date <= state.today) QuestsCard(state, sd)
+
     val injured = state.data.injuredOn(day.index)
     val options = InjuryMode.sessionOptions(calf, injured, day.date)
     strengthSession(day.strength, options)?.let { session ->
+        // Folded to its exercise names: the log shows every exercise in full, so this is only a preview.
+        var showAll by rememberSaveable(day.index) { mutableStateOf(false) }
         SectionCard {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("🏋️  ${day.strength.title}", style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
@@ -388,10 +399,10 @@ private fun DayContent(
             Text(
                 when {
                     injured -> "Injury mode: no standing calf raises. Do the rest only if the foot stays pain-free, " +
-                        "and skip any lift that hurts it. Tap an exercise to see how."
-                    day.strength == StrengthKind.ABS -> "Abs after the run, or later in the day. Tap an exercise to see how."
+                        "and skip any lift that hurts it."
+                    day.strength == StrengthKind.ABS -> "Abs after the run, or later in the day."
                     else -> (if (calf.flagged && day.run.isRun) "Run first, then lift (calf guidance). " else "Lift first, then run. ") +
-                        "Dumbbells or bodyweight — choose when you log. Tap an exercise to see how."
+                        "Dumbbells or bodyweight — choose when you log."
                 },
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -407,8 +418,10 @@ private fun DayContent(
             } else if (!lifted && day.date >= state.today.minusDays(1) && Plan.canMoveStrength(day.index, moves, state.data.effectiveSwaps, state.data.settings)) {
                 TextButton(onClick = { onMoveStrength(day.index, false) }) { Text("Can't lift today? Do it tomorrow") }
             }
-            Spacer(Modifier.height(8.dp))
-            session.items.forEachIndexed { i, rx ->
+            if (!showAll) Text(session.items.joinToString(" · ") { it.exercise.name }, style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier.padding(top = 6.dp))
+            MoreButton(showAll, "Weights, sets and how to do each") { showAll = !showAll }
+            if (showAll) session.items.forEachIndexed { i, rx ->
                 if (i > 0) HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
                 val last = lastWorkingSet(rx.exercise.id, day.index, state.logs)
                 val advice = loadAdviceFor(rx, day, state.logs)
@@ -424,6 +437,8 @@ private fun DayContent(
                     Spacer(Modifier.width(10.dp))
                     Column(Modifier.weight(1f)) {
                         Text("${rx.exercise.block}. ${rx.exercise.name}", style = MaterialTheme.typography.titleSmall)
+                        // Under the name, not beside it, so neither gets squeezed.
+                        Text(rx.doseShown(), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
                         Text(
                             when {
                                 last != null -> "Last: ${setsText(last.log)}"
@@ -437,12 +452,11 @@ private fun DayContent(
                             Text(
                                 "${if (up) "📈 " else ""}Today: ${formatMiles(advice.weight)} lb (${advice.deltaText})",
                                 style = MaterialTheme.typography.bodySmall,
-                                color = if (up) StatusColors.done else MaterialTheme.colorScheme.primary,
+                                color = if (up) StatusText.good else MaterialTheme.colorScheme.primary,
                                 fontWeight = FontWeight.SemiBold,
                             )
                         }
                     }
-                    Text(rx.doseShown(), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
                 }
             }
         }
@@ -480,7 +494,7 @@ private fun QuestsCard(state: UiState, sd: ScheduledDay) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text("Today's quests", style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
             Text("$done / ${quests.size}", style = MaterialTheme.typography.titleMedium,
-                color = if (done == quests.size) StatusColors.done else MaterialTheme.colorScheme.onSurfaceVariant)
+                color = if (done == quests.size) StatusText.good else MaterialTheme.colorScheme.onSurfaceVariant)
         }
         Spacer(Modifier.height(6.dp))
         val progress by animateFloatAsState(done / quests.size.toFloat(), tween(600), label = "quests")
@@ -492,15 +506,16 @@ private fun QuestsCard(state: UiState, sd: ScheduledDay) {
         Spacer(Modifier.height(4.dp))
         quests.forEach { q ->
             Row(Modifier.fillMaxWidth().padding(vertical = 5.dp), verticalAlignment = Alignment.CenterVertically) {
-                Icon(
-                    if (q.done) Icons.Filled.CheckCircle else Icons.Outlined.Circle, contentDescription = null,
-                    tint = if (q.done) StatusColors.done else MaterialTheme.colorScheme.outline, modifier = Modifier.size(22.dp),
-                )
-                Spacer(Modifier.width(10.dp))
                 Text("${q.emoji}  ${q.label}", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f),
                     color = if (q.done) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface)
+                Spacer(Modifier.width(8.dp))
+                // A check only once it's done: an empty circle here looked like a button, but quests tick themselves.
+                if (q.done) {
+                    Icon(Icons.Filled.CheckCircle, contentDescription = "Done", tint = StatusColors.done, modifier = Modifier.size(20.dp))
+                    Spacer(Modifier.width(6.dp))
+                }
                 Text("+${q.xp}", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold,
-                    color = if (q.done) StatusColors.done else GoldDeep)
+                    color = if (q.done) StatusText.good else StatusText.xp)
             }
         }
     }
@@ -517,7 +532,7 @@ private fun WorkoutHero(state: UiState, sd: ScheduledDay) {
             .fillMaxWidth()
             .clip(RoundedCornerShape(24.dp))
             .background(
-                if (rest) Brush.linearGradient(listOf(Color(0xFF5B7F95), Color(0xFF3E5B6E)))
+                if (rest) Brush.linearGradient(listOf(Color(0xFF486A7F), Color(0xFF35505F)))
                 else Brush.linearGradient(listOf(Green, GreenDark)),
             )
             .padding(20.dp),
@@ -530,7 +545,7 @@ private fun WorkoutHero(state: UiState, sd: ScheduledDay) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     "WEEK ${day.week} · PHASE ${day.phase.number}: ${day.phase.title.uppercase()}",
-                    color = Color.White.copy(alpha = 0.75f), style = MaterialTheme.typography.labelMedium,
+                    color = Color.White.copy(alpha = 0.9f), style = MaterialTheme.typography.labelMedium,
                     modifier = Modifier.weight(1f),
                 )
                 if (day.run.isKey) Pill("KEY", Gold, Color.Black)
@@ -554,7 +569,11 @@ private fun WorkoutHero(state: UiState, sd: ScheduledDay) {
             }
 
             if (target != null) {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                // One above the other at large text sizes, so the pace never breaks in the middle of a number.
+                if (androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.15f) {
+                    HeroStat("Pace", target.rangeText, Modifier.fillMaxWidth())
+                    HeroStat("Effort", target.effort, Modifier.fillMaxWidth())
+                } else Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     HeroStat("Pace", target.rangeText, Modifier.weight(1f))
                     HeroStat("Effort", target.effort, Modifier.weight(1f))
                 }
@@ -582,13 +601,13 @@ private fun WorkoutHero(state: UiState, sd: ScheduledDay) {
                     }
                 }
             }
-            Spacer(Modifier.height(4.dp))
-            Text(
-                if (sd.adjustments.any { it.kind == AdjustmentKind.INJURY }) "Injury mode: today's cross-training or walk-run is in the card above."
-                else day.text.replace(STRENGTH_NOTE, ""),
-                color = Color.White, style = MaterialTheme.typography.bodyLarge,
-            )
-            if (day.weekNote.isNotEmpty()) {
+            // On injury days the card above already says what to do.
+            val injuryDay = sd.adjustments.any { it.kind == AdjustmentKind.INJURY }
+            if (!injuryDay) {
+                Spacer(Modifier.height(4.dp))
+                Text(day.text.replace(STRENGTH_NOTE, ""), color = Color.White, style = MaterialTheme.typography.bodyLarge)
+            }
+            if (day.weekNote.isNotEmpty() && !injuryDay) {
                 Text("📝 ${day.weekNote}", color = Color.White.copy(alpha = 0.85f), style = MaterialTheme.typography.bodySmall)
             }
             sd.adjustments.forEach {
@@ -614,7 +633,7 @@ private fun HeroStat(label: String, value: String, modifier: Modifier = Modifier
             .background(Color.White.copy(alpha = 0.14f))
             .padding(horizontal = 12.dp, vertical = 8.dp),
     ) {
-        Text(label.uppercase(), color = Color.White.copy(alpha = 0.7f), style = MaterialTheme.typography.labelSmall)
+        Text(label.uppercase(), color = Color.White.copy(alpha = 0.9f), style = MaterialTheme.typography.labelSmall)
         Text(value, color = Color.White, style = MaterialTheme.typography.titleMedium)
     }
 }

@@ -556,3 +556,16 @@ Evidence: `docs/evidence/nutrition.md` (lean-out, L1–L6) and `docs/evidence/ab
   its own sets. Evidence: Singer 2024 (PMID 39205815; no appreciable hypertrophy difference with rests > 90 s),
   Zhang 2025 (PMID 39903375; supersets: similar strength and hypertrophy, shorter sessions), Grgic 2018
   (PMID 28933024; 60–120 s enough for strength in untrained lifters, > 2 min for trained). 60/90 s are app defaults.
+
+### Amendment, Dec 24 2026 — easier to use, dark mode first (your request)
+- **Strength log:** after a tick the page scrolls to the next set, which gets an outline. The order is the circuit;
+  ticking a second set in a row of the same exercise switches to one exercise at a time, and moving on early switches
+  back (`SetFlow.kt`). The rest length follows the same choice. Weights, reps and ticks are entered as before. The
+  explanations sit behind "How this works"; the injury note stays in view.
+- **Today:** in injury mode the foot check and weigh-in come first, then the day and the log button; quests, the
+  exercise list and food tips come after, folded. On other days the weigh-in follows the workout.
+- **Return-to-run ladder:** the start button needs that day's own check-in; before, five pain-free days up to
+  yesterday were enough. *Judgment (the safer reading of the existing rule).*
+- **Road to Eugene** counts the original plan's miles, so paused runs no longer shrink the total.
+- **Colors:** every surface color is now the app's own (Material's lavender and pink showed through before). Small
+  green and gold text is at least 4.5:1 on cards in both themes (WCAG 2.2, 1.4.3).

@@ -6,7 +6,6 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.height
-import com.feidbo.marathon.ui.theme.GoldDeep
 import kotlin.math.roundToInt
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -90,7 +89,7 @@ fun CelebrationOverlay(c: Celebration, onDismiss: () -> Unit) {
                 if (c.xp > 0) {
                     Text(
                         "+${xpShown.value.roundToInt()} XP",
-                        fontSize = 40.sp, fontWeight = FontWeight.Black, color = GoldDeep,
+                        fontSize = 40.sp, fontWeight = FontWeight.Black, color = com.feidbo.marathon.ui.theme.StatusText.xp,
                     )
                 }
                 if (c.streak >= 2 && c.kind != Celebration.Kind.MISSED) {
@@ -102,7 +101,7 @@ fun CelebrationOverlay(c: Celebration, onDismiss: () -> Unit) {
                 c.levelUp?.let {
                     Text(
                         "LEVEL UP! You're now Level ${it.level}: ${it.name}",
-                        style = MaterialTheme.typography.titleMedium, color = StatusColors.done,
+                        style = MaterialTheme.typography.titleMedium, color = com.feidbo.marathon.ui.theme.StatusText.good,
                         textAlign = TextAlign.Center, fontWeight = FontWeight.Black,
                     )
                 }

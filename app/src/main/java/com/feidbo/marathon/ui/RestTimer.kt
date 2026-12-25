@@ -87,7 +87,7 @@ fun RestBar(modifier: Modifier = Modifier) {
                 val duration = (c?.durationMs ?: 1L).coerceAtLeast(1L)
                 Box(Modifier.size(52.dp), contentAlignment = Alignment.Center) {
                     Canvas(Modifier.size(52.dp)) {
-                        drawArc(Color.White.copy(alpha = 0.18f), 0f, 360f, false, style = Stroke(6.dp.toPx()))
+                        drawArc(Color.White.copy(alpha = 0.22f), 0f, 360f, false, style = Stroke(6.dp.toPx()))
                         drawArc(Gold, -90f, 360f * (remaining / duration.toFloat()).coerceIn(0f, 1f), false,
                             style = Stroke(6.dp.toPx(), cap = StrokeCap.Round))
                     }

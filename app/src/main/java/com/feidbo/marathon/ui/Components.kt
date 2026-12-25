@@ -24,6 +24,8 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -94,6 +96,16 @@ fun Pill(text: String, container: Color, content: Color, modifier: Modifier = Mo
         // [wrap]: may take a second line at large text sizes rather than being cut off.
         Text(text, color = content, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold,
             maxLines = if (wrap) 2 else 1, softWrap = wrap)
+    }
+}
+
+/** A quiet text button that opens or closes the extra detail below it. */
+@Composable
+fun MoreButton(open: Boolean, label: String, onClick: () -> Unit) {
+    androidx.compose.material3.TextButton(onClick = onClick,
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 0.dp)) {
+        Text(if (open) "Hide" else label)
+        Icon(if (open) Icons.Filled.KeyboardArrowUp else Icons.Filled.KeyboardArrowDown, contentDescription = null)
     }
 }
 

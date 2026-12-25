@@ -7,6 +7,8 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
@@ -25,6 +27,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -50,6 +53,8 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
@@ -62,7 +67,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.input.ImeAction
@@ -82,7 +91,9 @@ import com.feidbo.marathon.core.Prescription
 import com.feidbo.marathon.core.RunKind
 import com.feidbo.marathon.core.RunLog
 import com.feidbo.marathon.core.SessionOptions
+import com.feidbo.marathon.core.SetFlow
 import com.feidbo.marathon.core.SetLog
+import com.feidbo.marathon.core.SetRef
 import com.feidbo.marathon.core.StrengthKind
 import com.feidbo.marathon.core.Tip
 import com.feidbo.marathon.core.TipLevel
@@ -294,7 +305,15 @@ fun LogScreen(
             (0 until rounds).flatMap { r -> block.filter { it.sets.size > r }.map { it to r } }
         }
     }
-    fun nextSet() = order.firstOrNull { (e, i) -> !e.skipped && !(hasPullChoice && hiddenPull(e)) && !e.sets[i].done }
+    // Follows how you train: the circuit, or all sets of one exercise first (SetFlow.kt).
+    var lastTicked by rememberSaveable { mutableStateOf<String?>(null) }
+    var oneAtATime by rememberSaveable { mutableStateOf(false) }
+    fun setsLeft() = order.filter { (e, i) -> !e.skipped && !(hasPullChoice && hiddenPull(e)) && !e.sets[i].done }
+    fun nextSet(): Pair<ExerciseEntry, Int>? {
+        val left = setsLeft()
+        val next = SetFlow.next(left.map { (e, i) -> SetRef(e.ex.id, i) }, lastTicked, oneAtATime) ?: return null
+        return left.firstOrNull { (e, i) -> e.ex.id == next.exerciseId && i == next.set }
+    }
     fun nextUp(): String? = nextSet()?.let { (e, i) -> "${e.ex.nameFor(e.bodyweight)}, set ${i + 1} of ${e.sets.size}" }
 
     // Ask once for notification permission (Android 13+) so rest alerts can show when the app is closed.
@@ -303,6 +322,32 @@ fun LogScreen(
         if (Build.VERSION.SDK_INT >= 33 &&
             ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
         ) notifPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+    }
+
+    // After a tick, the page moves to the next set by itself. Where things are, measured down the page:
+    val scroll = rememberScrollState()
+    var page by remember { mutableStateOf<LayoutCoordinates?>(null) }
+    val exerciseAt = remember { mutableStateMapOf<String, LayoutCoordinates>() }
+    val setAt = remember { mutableStateMapOf<SetRef, LayoutCoordinates>() }
+    var moveToNext by remember { mutableIntStateOf(if (draft != null && draft.exercises.any { d -> d.sets.any { it.done } }) 1 else 0) }
+    val density = LocalDensity.current
+    LaunchedEffect(moveToNext) {
+        if (moveToNext == 0) return@LaunchedEffect
+        kotlinx.coroutines.delay(250) // the keyboard closes and the tick shows first
+        val next = nextSet()
+        val root = page?.takeIf { it.isAttached }
+        val target = if (next == null) scroll.maxValue else {
+            fun top(c: LayoutCoordinates?) = c?.takeIf { it.isAttached && root != null }?.let { root!!.localPositionOf(it, Offset.Zero).y }
+            val row = setAt[SetRef(next.first.ex.id, next.second)]
+            val rowTop = top(row) ?: return@LaunchedEffect
+            val gap = with(density) { 12.dp.toPx() }
+            val restBar = with(density) { 88.dp.toPx() }
+            val name = top(exerciseAt[next.first.ex.id]) ?: rowTop
+            // Show the exercise from its name down when the set still fits above the rest bar, else centre the set.
+            val fits = rowTop + row!!.size.height - name + gap < scroll.viewportSize - restBar
+            (if (fits) name - gap else rowTop - scroll.viewportSize * 0.4f).toInt()
+        }
+        scroll.animateScrollTo(target.coerceIn(0, scroll.maxValue), tween(300))
     }
 
     fun leave() {
@@ -327,7 +372,8 @@ fun LogScreen(
                     .fillMaxSize()
                     .windowInsetsPadding(bottomInsets)
                     .pointerInput(Unit) { detectTapGestures(onTap = { focus.clearFocus() }) }
-                    .verticalScroll(rememberScrollState())
+                    .verticalScroll(scroll)
+                    .onGloballyPositioned { page = it }
                     .padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
@@ -381,27 +427,35 @@ fun LogScreen(
                     SectionCard {
                         Text("🏋️  Strength", style = MaterialTheme.typography.titleLarge)
                         Text(session.effort, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        Spacer(Modifier.height(6.dp))
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             fun mmss(sec: Int) = fmt("%d:%02d", sec / 60, sec % 60)
                             Text(
-                                "Tap ✓ after each set to start your rest. " + if (sameRest == switchRest) "Rest: ${mmss(sameRest)}"
-                                    else "Rest: ${mmss(switchRest)} when you move to the next exercise, ${mmss(sameRest)} before the same one again",
+                                if (sameRest == switchRest) "Rest ${mmss(sameRest)}"
+                                    else "Rest ${mmss(switchRest)}, or ${mmss(sameRest)} before the same exercise",
                                 style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f),
                             )
                             TextButton(onClick = { if (switchRest > 15 && sameRest > 30) restAdj -= 15 }) { Text("−15s") }
                             TextButton(onClick = { if (sameRest < 300) restAdj += 15 }) { Text("+15s") }
                         }
-                        if (session.switchRestSec < session.restSec) {
+                        if (setsLeft().size == order.count { (e, _) -> !e.skipped && !(hasPullChoice && hiddenPull(e)) }) {
+                            Text("Warm up first with a light set of split squats and single-leg RDLs.", style = MaterialTheme.typography.bodySmall)
+                        }
+                        var howItWorks by rememberSaveable { mutableStateOf(false) }
+                        MoreButton(howItWorks, "How this works") { howItWorks = !howItWorks }
+                        if (howItWorks) Text("Tap ✓ after each set: your rest starts and the page moves to the next set, which has an outline. " +
+                            "Doing all sets of one exercise first? Tick two in a row and it follows you.",
+                            style = MaterialTheme.typography.bodySmall)
+                        if (howItWorks && session.switchRestSec < session.restSec) {
                             Text("Each exercise gets several minutes between its own sets while you do the others. Longer rests " +
                                 "than 90 s showed no clear extra muscle (Singer 2024), and supersets kept the strength and muscle " +
                                 "gains in shorter sessions (Zhang 2025).",
                                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
-                        Text(
+                        if (howItWorks) Text(
                             "Order: one set of each exercise in a block, then repeat the block. " +
-                                blocks.mapIndexed { i, b -> "Block ${i + 1}: " + b.filter { !(hasPullChoice && hiddenPull(it)) }.joinToString(" → ") { it.ex.nameFor(it.bodyweight) } }
-                                    .joinToString(". ") + ". Warm up first with a light set of split squats and single-leg RDLs.",
+                                blocks.map { b -> b.filter { !(hasPullChoice && hiddenPull(it)) } }.filter { it.isNotEmpty() }
+                                    .mapIndexed { i, b -> "Block ${i + 1}: " + b.joinToString(" → ") { it.ex.nameFor(it.bodyweight) } }
+                                    .joinToString(". ") + ".",
                             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                         if (injured) {
@@ -417,6 +471,7 @@ fun LogScreen(
                             Text("Pogo hops join once your calf passes its hop test (Calf card).",
                                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
                         }
+                        val upNext = nextSet()
                         entries.forEach { e ->
                             // The pick-one switch sits at whichever pulling exercise comes first (the row, in the dumbbell block).
                             if (hasPullChoice && e === entries.first { it.ex.id in pullIds }) {
@@ -431,10 +486,16 @@ fun LogScreen(
                                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                             if (hasPullChoice && hiddenPull(e)) return@forEach
-                            ExerciseEditor(state, dayIndex, e, onChange = ::saveDraft) { nowDone ->
+                            ExerciseEditor(state, dayIndex, e, nextSet = upNext?.takeIf { it.first === e }?.second,
+                                onPlaced = { i, at -> if (i == null) exerciseAt[e.ex.id] = at else setAt[SetRef(e.ex.id, i)] = at },
+                                onChange = ::saveDraft) { nowDone ->
                                 focus.clearFocus() // put the keyboard away so the rest timer is in view
                                 saveDraft()
                                 if (!nowDone) return@ExerciseEditor
+                                oneAtATime = SetFlow.oneAtATime(oneAtATime, lastTicked, e.ex.id, upNext?.first?.ex?.id,
+                                    setsLeft().any { it.first.ex.id == lastTicked })
+                                lastTicked = e.ex.id
+                                moveToNext++
                                 val next = nextUp()
                                 // Rest after every set, except after the very last one; shorter when the next set is
                                 // a different exercise.
@@ -484,6 +545,8 @@ private fun ExerciseEditor(
     state: UiState,
     dayIndex: Int,
     e: ExerciseEntry,
+    nextSet: Int?, // the set to do next, when it's one of this exercise's
+    onPlaced: (set: Int?, at: LayoutCoordinates) -> Unit, // where the exercise (null) and each set ended up on the page
     onChange: () -> Unit,
     onSetToggled: (nowDone: Boolean) -> Unit,
 ) {
@@ -499,7 +562,7 @@ private fun ExerciseEditor(
     val perSide = ex.perSideFor(e.bodyweight)
     // Full instructions open right here, since this is the screen that's up during a session (your request, Dec 2026).
     var howTo by rememberSaveable(ex.id) { mutableStateOf(false) }
-    Column(Modifier.padding(top = 16.dp)) {
+    Column(Modifier.onGloballyPositioned { onPlaced(null, it) }.padding(top = 16.dp)) {
         HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
         Spacer(Modifier.height(10.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -509,9 +572,10 @@ private fun ExerciseEditor(
             Spacer(Modifier.width(8.dp))
             Column(Modifier.weight(1f)) {
                 Text(
-                    "${if (allDone) "✅ " else ""}${ex.nameFor(e.bodyweight)} · ${rx.doseShown(e.bodyweight, fail?.reps)}",
+                    "${if (allDone) "✅ " else ""}${ex.nameFor(e.bodyweight)}",
                     style = MaterialTheme.typography.titleMedium,
                 )
+                Text(rx.doseShown(e.bodyweight, fail?.reps), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
                 Text(
                     last?.let { "Last: ${setsText(it.log)}" }
                         ?: if (!e.weighted) "Reps only — no weight to log"
@@ -574,14 +638,16 @@ private fun ExerciseEditor(
                 Row(
                     Modifier
                         .fillMaxWidth()
+                        .onGloballyPositioned { onPlaced(i, it) }
                         .padding(top = 6.dp)
+                        .border(2.dp, if (i == nextSet) MaterialTheme.colorScheme.primary else Color.Transparent, RoundedCornerShape(14.dp))
                         .clip(RoundedCornerShape(14.dp))
                         .background(if (set.done) StatusColors.done.copy(alpha = 0.10f) else Color.Transparent)
-                        .padding(horizontal = 6.dp, vertical = 2.dp),
+                        .padding(start = 8.dp, end = 6.dp, top = 4.dp, bottom = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    Text("Set ${i + 1}", style = MaterialTheme.typography.labelLarge, modifier = Modifier.width(44.dp))
+                    Text("Set ${i + 1}", style = MaterialTheme.typography.labelLarge, modifier = Modifier.widthIn(min = 44.dp), softWrap = false)
                     if (e.weighted) {
                         NumberField(set.weight, { e.setWeight(i, it) },
                             when {

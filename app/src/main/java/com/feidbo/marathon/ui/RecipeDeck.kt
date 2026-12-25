@@ -65,6 +65,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.font.FontWeight
@@ -95,6 +96,13 @@ private const val NEW = "🆕"
 
 /** Look of each recipe group on the deck. */
 internal data class StyleLook(val emoji: String, val band: Color)
+
+/** The cuisine colour behind a recipe's title; in the dark theme only a hint of it, so it doesn't glare. */
+@Composable
+internal fun StyleLook.shown(): Color {
+    val surface = MaterialTheme.colorScheme.surface
+    return if (surface.luminance() < 0.5f) androidx.compose.ui.graphics.lerp(surface, band, 0.18f) else band
+}
 
 internal fun lookOf(style: String): StyleLook = when (style) {
     "Tex-Mex & Latin" -> StyleLook("🌮", Color(0xFFFFE1D2))
@@ -180,7 +188,7 @@ internal fun RecipesPage(state: UiState, prep: PrepWeek, actions: FoodActions, w
             Text(if (prep.isNext) "Next week's lunches & dinners" else "This week's lunches & dinners",
                 style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
             Text("${picks.size}/${MealPrep.MAX_PICKS} picked", style = MaterialTheme.typography.labelLarge,
-                color = if (picks.isEmpty()) MaterialTheme.colorScheme.onSurfaceVariant else StatusColors.done)
+                color = if (picks.isEmpty()) MaterialTheme.colorScheme.onSurfaceVariant else com.feidbo.marathon.ui.theme.StatusText.good)
         }
         weekChips()
         // One scrolling row: list/swipe toggle, then the cuisines.
@@ -397,13 +405,13 @@ private fun RecipeCard(r: Recipe, state: UiState, week: Int, modifier: Modifier,
     ) {
         Box {
             Column {
-                Box(Modifier.fillMaxWidth().background(look.band).padding(horizontal = 18.dp, vertical = 14.dp)) {
+                Box(Modifier.fillMaxWidth().background(look.shown()).padding(horizontal = 18.dp, vertical = 14.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(look.emoji, style = MaterialTheme.typography.displaySmall)
                         Spacer(Modifier.width(12.dp))
                         Column {
-                            Text(r.style.uppercase(), style = MaterialTheme.typography.labelMedium, color = Color(0xFF3A3A3A), fontWeight = FontWeight.Bold)
-                            Text(timeAndYield(r), style = MaterialTheme.typography.labelMedium, color = Color(0xFF3A3A3A))
+                            Text(r.style.uppercase(), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, fontWeight = FontWeight.Bold)
+                            Text(timeAndYield(r), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                 }
@@ -501,9 +509,9 @@ internal fun RecipeDialog(
     Dialog(onDismissRequest = onClose, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             Column(Modifier.fillMaxSize()) {
-                Row(Modifier.fillMaxWidth().background(lookOf(r.style).band).padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
-                    IconButton(onClick = onClose) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = Color(0xFF222222)) }
-                    Text(r.title, style = MaterialTheme.typography.titleMedium, color = Color(0xFF222222), modifier = Modifier.weight(1f), maxLines = 2)
+                Row(Modifier.fillMaxWidth().background(lookOf(r.style).shown()).padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
+                    IconButton(onClick = onClose) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = MaterialTheme.colorScheme.onSurface) }
+                    Text(r.title, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.weight(1f), maxLines = 2)
                     Text(lookOf(r.style).emoji, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.padding(end = 12.dp))
                 }
                 Column(

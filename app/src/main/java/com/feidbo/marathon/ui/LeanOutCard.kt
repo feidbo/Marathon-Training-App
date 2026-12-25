@@ -22,7 +22,7 @@ import com.feidbo.marathon.core.LeanOut
 import com.feidbo.marathon.core.PlannedDay
 import com.feidbo.marathon.core.WeighIn
 import com.feidbo.marathon.core.fmt
-import com.feidbo.marathon.ui.theme.StatusColors
+import com.feidbo.marathon.ui.theme.StatusText
 
 /**
  * Lean-out (your goal, Dec 19 2026): type in the morning weight from your scale, see this week's average against
@@ -42,6 +42,7 @@ fun LeanOutCard(
     var text by rememberSaveable(day.index) { mutableStateOf("") }
     val trend = LeanOut.trend(weighIns, day.index)
     val advice = LeanOut.advice(trend, day, goalLb)
+    var more by rememberSaveable { mutableStateOf(false) }
     SectionCard {
         Text("🔥 Lean-out · 1% a week", style = MaterialTheme.typography.titleMedium)
         Spacer(Modifier.height(6.dp))
@@ -73,10 +74,20 @@ fun LeanOutCard(
         }
         Text(advice.text, style = MaterialTheme.typography.bodyMedium,
             color = when (advice.status) {
-                LeanOut.Status.ON_TRACK, LeanOut.Status.GOAL_REACHED -> StatusColors.done
+                LeanOut.Status.ON_TRACK, LeanOut.Status.GOAL_REACHED -> StatusText.good
                 LeanOut.Status.SLOW, LeanOut.Status.FAST -> MaterialTheme.colorScheme.primary
                 else -> MaterialTheme.colorScheme.onSurface
             })
+        // The one line about the injury stays in view; the food lists and studies open on request.
+        if (injured) {
+            Text(
+                "Injury mode: in male runners, eating too little for the training is linked to weaker bone and more " +
+                    "bone stress injuries. If the foot isn't improving, ease toward 0.7% a week.",
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary,
+            )
+        }
+        MoreButton(more, "Protein, food and sleep tips") { more = !more }
+        if (!more) return@SectionCard
         val weight = trend?.avgLb ?: weighIns.maxByOrNull { it.dayIndex }?.lb
         weight?.let { ProteinPlan(it) }
         val avg = trend?.avgLb
@@ -96,11 +107,8 @@ fun LeanOutCard(
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         if (injured) {
-            Text(
-                "Injury mode: in male runners, eating too little for the training is linked to weaker bone and more " +
-                    "bone stress injuries (Kraus 2019; Haines 2023). If the foot isn't improving, ease toward 0.7% a week.",
-                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary,
-            )
+            Text("Injury note: Kraus 2019; Haines 2023.",
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }

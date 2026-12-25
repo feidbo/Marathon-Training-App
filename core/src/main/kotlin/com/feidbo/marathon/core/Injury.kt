@@ -159,8 +159,9 @@ object InjuryMode {
         return n
     }
 
+    /** Enough pain-free days in a row, that day's own check-in included: running never starts before today's pain is known. */
     fun canStartLadder(inj: Injury, dayIndex: Int): Boolean =
-        inj.ladderDay == null && painFreeStreak(inj, dayIndex) >= PAIN_FREE_DAYS && (!inj.everTender || inj.cleared)
+        inj.ladderDay == null && inj.checkOn(dayIndex) != null && painFreeStreak(inj, dayIndex) >= PAIN_FREE_DAYS && (!inj.everTender || inj.cleared)
 
     /** A session hurt if you said so, or if the next day's check-in had any pain or a tender spot. */
     fun hurt(inj: Injury, s: WalkRunLog): Boolean =
